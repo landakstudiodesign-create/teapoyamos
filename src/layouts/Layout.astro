@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets';
+import FloatingActions from '../components/FloatingActions.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import ThemeBar from '../components/ThemeBar.astro';
@@ -69,5 +70,6 @@ const fullTitle = title ? `${title} · ${site.name}` : site.title;
       <slot />
     </main>
     <Footer />
+    <FloatingActions />
   </body>
 </html>

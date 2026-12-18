@@ -1,0 +1,28 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<nav aria-label="Contacto rápido" class="fixed right-4 bottom-4 z-30 flex flex-col items-end gap-2 sm:right-6 sm:bottom-6">
+  <a href={site.instagram} class="fab bg-bg text-primary ring-1 ring-line-strong">
+    <Icon name="instagram-logo" class="size-6" /><span class="sr-only">Instagram</span>
+  </a>
+  <a href={site.whatsapp} class="fab bg-secondary text-white">
+    <Icon name="whatsapp-logo" class="size-6" /><span class="sr-only">WhatsApp</span>
+  </a>
+  <a href="/apoyanos" class="fab gap-2 bg-accent px-4 font-bold text-on-accent">
+    <Icon name="hand-heart" class="size-6" /> Apóyanos
+  </a>
+</nav>
+
+<style>
+  .fab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.14);
+  }
+</style>
