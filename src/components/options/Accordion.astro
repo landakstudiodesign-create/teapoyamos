@@ -1,0 +1,23 @@
+---
+import Icon from '../Icon.astro';
+
+interface Props {
+  items: { title: string; text: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="grid gap-3">
+  {
+    items.map((item) => (
+      <details class="accordion group rounded-theme-lg border border-line bg-bg">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+          {item.title}
+          <Icon name="caret-down" class="size-5 text-primary group-open:rotate-180" />
+        </summary>
+        <p class="px-6 pb-5 leading-relaxed text-muted">{item.text}</p>
+      </details>
+    ))
+  }
+</div>

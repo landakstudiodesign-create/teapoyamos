@@ -4,31 +4,32 @@ import { facts, mission, researchLines } from '../../data/foundation';
 import { nav, site } from '../../data/site';
 import type { IconName } from '../../lib/icons';
 import Icon from '../Icon.astro';
+import ActionCards from '../options/ActionCards.astro';
 import Photo from '../Photo.astro';
 import BlogTeasers from './BlogTeasers.astro';
 
-const paths: { who: string; need: string; href: string; icon: IconName }[] = [
+const paths: { title: string; text: string; href: string; icon: IconName }[] = [
   {
-    who: 'Soy familia',
-    need: 'Acabamos de recibir un diagnóstico, tenemos dudas sobre el colegio o el PIAR, o buscamos una red.',
+    title: 'Soy familia',
+    text: 'Acabamos de recibir un diagnóstico, tenemos dudas sobre el colegio o el PIAR, o buscamos una red.',
     href: '/que-hacemos/familias',
     icon: 'users-three',
   },
   {
-    who: 'Soy docente o colegio',
-    need: 'Queremos medir nuestra capacidad inclusiva, formar al equipo o implementar Ruta Inclusión.',
+    title: 'Soy docente o colegio',
+    text: 'Queremos medir nuestra capacidad inclusiva, formar al equipo o implementar Ruta Inclusión.',
     href: '/que-hacemos/inclusion-educativa',
     icon: 'student',
   },
   {
-    who: 'Soy profesional',
-    need: 'Busco formación, supervisión de casos o actualización normativa en inclusión y autismo.',
+    title: 'Soy profesional',
+    text: 'Busco formación, supervisión de casos o actualización normativa en inclusión y autismo.',
     href: '/que-hacemos/asesorias',
     icon: 'chalkboard-teacher',
   },
   {
-    who: 'Quiero investigar con ustedes',
-    need: 'Universidades, semilleros y entidades que quieren investigar con las familias como coinvestigadoras.',
+    title: 'Quiero investigar con ustedes',
+    text: 'Universidades, semilleros y entidades que quieren investigar con las familias como coinvestigadoras.',
     href: '/investigacion',
     icon: 'flask',
   },
@@ -79,27 +80,7 @@ const resources = (nav.find((n) => n.href === '/recursos')?.children ?? []).filt
         empezar.
       </p>
     </div>
-    <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {
-        paths.map((p) => (
-          <li>
-            <a
-              href={p.href}
-              class="path-card flex h-full flex-col rounded-theme-lg border border-line bg-bg p-6 text-ink no-underline"
-            >
-              <span class="grid size-12 place-items-center rounded-full bg-soft text-primary">
-                <Icon name={p.icon} class="size-6" />
-              </span>
-              <span class="mt-5 text-xl font-bold">{p.who}</span>
-              <span class="mt-2 leading-snug text-muted">{p.need}</span>
-              <span class="mt-auto inline-flex items-center gap-2 pt-5 font-semibold text-primary">
-                Empezar aquí <Icon name="arrow-right" class="path-arrow size-5" />
-              </span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <div class="mt-10"><ActionCards items={paths} /></div>
     <p class="mt-6 flex flex-wrap items-center gap-2 text-muted">
       <Icon name="whatsapp-logo" class="size-5 text-secondary" />
       ¿Prefieres hablar con alguien?
@@ -152,7 +133,7 @@ const resources = (nav.find((n) => n.href === '/recursos')?.children ?? []).filt
           <li class="w-[16rem] shrink-0">
             <a
               href={r.href}
-              class="path-card flex h-full flex-col gap-4 rounded-theme-lg border border-line bg-bg p-6 text-ink no-underline"
+              class="action-card flex h-full flex-col gap-4 rounded-theme-lg border border-line bg-bg p-6 text-ink no-underline"
             >
               <span class="grid size-11 place-items-center rounded-full bg-soft text-primary">
                 <Icon name={resourceIcons[r.href] ?? 'book-open-text'} class="size-6" />
@@ -272,26 +253,6 @@ const resources = (nav.find((n) => n.href === '/recursos')?.children ?? []).filt
   .rail-btn:hover {
     border-color: var(--t-primary);
     color: var(--t-primary);
-  }
-  .path-card:hover,
-  .path-card:focus-visible {
-    border-color: var(--t-primary);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .path-card,
-    .path-card :global(.path-arrow) {
-      transition:
-        transform 220ms var(--ease-out),
-        border-color 220ms var(--ease-out),
-        box-shadow 220ms var(--ease-out);
-    }
-    .path-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 14px 28px -18px rgb(35 50 79 / 0.4);
-    }
-    .path-card:hover :global(.path-arrow) {
-      transform: translateX(4px);
-    }
   }
 </style>
 

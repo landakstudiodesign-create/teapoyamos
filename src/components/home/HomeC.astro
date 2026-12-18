@@ -46,7 +46,7 @@ const milestones = timeline.filter((t) => ['2017', '2018', '2019', 'Oct 2023', '
 
   <section id="c-mosaico" aria-labelledby="c-mosaico-t" class="mx-auto max-w-content px-4 sm:px-6">
     <h2 id="c-mosaico-t" class="sr-only">Todo TEApoyamos de un vistazo</h2>
-    <ul class="bento grid gap-4">
+    <ul class="bento bento-home">
       {
         [familias, inclusion, investigacion, recursos].map(
           (p) =>
@@ -66,7 +66,7 @@ const milestones = timeline.filter((t) => ['2017', '2018', '2019', 'Oct 2023', '
             ),
         )
       }
-      <li class="tile tile-photo reveal">
+      <li class="tile tile-media tile-photo reveal">
         <Photo
           src={familiesPhoto}
           alt="Familias, niñas, niños y equipo de TEApoyamos al aire libre con la pancarta de la fundación."
@@ -74,11 +74,11 @@ const milestones = timeline.filter((t) => ['2017', '2018', '2019', 'Oct 2023', '
           sizes="(min-width: 1024px) 50vw, 100vw"
         />
       </li>
-      <li class="tile tile-fact reveal">
+      <li class="tile tile-soft tile-fact reveal">
         <p class="num text-4xl font-bold text-primary">2018</p>
         <p class="mt-2 text-muted">Constituida en Cali por familias de personas autistas</p>
       </li>
-      <li class="tile tile-fact2 reveal">
+      <li class="tile tile-soft tile-fact2 reveal">
         <p class="num text-4xl font-bold text-primary">6</p>
         <p class="mt-2 text-muted">Universidades aliadas</p>
       </li>
@@ -152,11 +152,11 @@ const milestones = timeline.filter((t) => ['2017', '2018', '2019', 'Oct 2023', '
 </div>
 
 <style>
-  .bento {
+  .bento-home {
     grid-template-columns: 1fr;
   }
   @media (min-width: 40rem) {
-    .bento {
+    .bento-home {
       grid-template-columns: repeat(2, 1fr);
     }
     .tile-photo,
@@ -166,7 +166,7 @@ const milestones = timeline.filter((t) => ['2017', '2018', '2019', 'Oct 2023', '
   }
   /* Desktop mosaic: the photo anchors the left, areas and small facts pack around it. */
   @media (min-width: 64rem) {
-    .bento {
+    .bento-home {
       grid-template-columns: repeat(4, 1fr);
       grid-template-areas:
         "photo photo familias inclusion"
@@ -206,52 +206,8 @@ const milestones = timeline.filter((t) => ['2017', '2018', '2019', 'Oct 2023', '
     }
   }
 
-  .tile {
-    border: 1px solid var(--t-line);
-    border-radius: var(--t-radius-lg);
-    background: var(--t-bg);
-    min-height: 11rem;
-  }
-  .tile:not(:has(.tile-link), .tile-photo) {
-    padding: 1.5rem;
-  }
-  .tile-photo {
-    border: 0;
-    overflow: hidden;
-  }
   .tile-photo :global(.photo) {
     border-radius: inherit;
-  }
-  .tile-fact,
-  .tile-fact2 {
-    background: var(--t-surface);
-    border-color: transparent;
-  }
-  .tile-link {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    padding: 1.5rem;
-    color: var(--t-ink);
-    text-decoration: none;
-    border-radius: inherit;
-  }
-  .tile:has(.tile-link:hover),
-  .tile:has(.tile-link:focus-visible) {
-    border-color: var(--t-primary);
-  }
-  .tile-icon {
-    display: grid;
-    place-items: center;
-    width: 3rem;
-    height: 3rem;
-    border-radius: 999px;
-    background: var(--t-soft);
-    color: var(--t-primary);
-  }
-  .tile-icon-accent {
-    background: color-mix(in oklab, var(--t-accent) 30%, white);
-    color: var(--t-ink);
   }
   .milestones {
     scroll-snap-type: x proximity;
@@ -259,15 +215,5 @@ const milestones = timeline.filter((t) => ['2017', '2018', '2019', 'Oct 2023', '
   }
   .milestones > li {
     scroll-snap-align: start;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .tile {
-      transition:
-        transform 220ms var(--ease-out),
-        border-color 220ms var(--ease-out);
-    }
-    .tile:has(.tile-link:hover) {
-      transform: translateY(-2px);
-    }
   }
 </style>

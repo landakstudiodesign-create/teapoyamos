@@ -1,7 +1,7 @@
 # teapoyamos
 
-Demo del nuevo sitio de la Fundación TEApoyamos (Cali): migración desde Wix a Astro con tres direcciones de marca
-intercambiables. Análisis en `docs/rebranding-analisis.md`; contexto de producto en `PRODUCT.md`.
+Demo del nuevo sitio de la Fundación TEApoyamos (Cali): migración desde Wix a Astro con tres estructuras de página
+sobre la marca actual. Spec y plan en `docs/spec-modernizacion.md`; contexto de producto en `PRODUCT.md`.
 
 ## Stack
 
@@ -14,15 +14,17 @@ pnpm lint    # Biome
 pnpm build   # astro check + build
 ```
 
-## Direcciones de marca
+## Opciones de estructura
 
-La barra superior cambia entre A · Rigor con calidez, B · Red de familias y C · Espectro, y activa el modo de baja
-estimulación. El tema se guarda en `localStorage` y se puede compartir con `?tema=a|b|c`. `/direcciones` presenta la
-comparativa.
+La barra superior cambia entre Opción A · Documento, Opción B · Rutas y Opción C · Mosaico, y activa el modo de baja
+estimulación. La opción se guarda en `localStorage` y se comparte con `?opcion=a|b|c`. `/opciones` presenta la
+comparativa (`/direcciones` redirige ahí).
 
-- Tokens por tema: `src/styles/global.css` (`[data-theme="a|b|c"]`, `[data-calm="on"]`).
-- Portadas distintas por tema: `src/components/home/HomeA|B|C.astro`; solo la activa queda visible.
-- Datos de las direcciones: `src/data/directions.ts`.
+- Paleta única y movimiento: `src/styles/global.css` (`[data-layout]`, `[data-calm="on"]`, `.reveal`, `.bento`).
+- Piezas compartidas: `src/components/options/` (`DocLayout`, `Chapter`, `ActionCards`, `Accordion`).
+- Portadas: `src/components/home/HomeA|B|C.astro`. Páginas con estructura propia: Quiénes somos, Acompañamiento a
+  familias, Investigación y Recursos (bloques `.only-a|b|c`).
+- Datos de las opciones: `src/data/options.ts`.
 
 ## Contenido
 

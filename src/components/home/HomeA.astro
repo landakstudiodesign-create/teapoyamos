@@ -2,6 +2,8 @@
 import familiesPhoto from '../../assets/wix/inicio/hero-grupo-familias-pancarta-teapoyamos.jpeg';
 import { mission, pillars, principles, researchLines, timeline, vision } from '../../data/foundation';
 import Icon from '../Icon.astro';
+import Chapter from '../options/Chapter.astro';
+import DocLayout from '../options/DocLayout.astro';
 import Photo from '../Photo.astro';
 import AlliesList from './AlliesList.astro';
 import BlogTeasers from './BlogTeasers.astro';
@@ -22,7 +24,6 @@ const chapters = [
   { id: 'a-aliados', title: 'Aliados' },
   { id: 'a-publicaciones', title: 'Publicaciones' },
 ];
-const number = (i: number) => String(i + 1).padStart(2, '0');
 const work = pillars.filter((p) => p.id !== 'apoyo');
 ---
 
@@ -54,42 +55,9 @@ const work = pillars.filter((p) => p.id !== 'apoyo');
     </div>
   </section>
 
-  <div class="mx-auto max-w-content px-4 sm:px-6 lg:grid lg:grid-cols-[13rem_1fr] lg:gap-16">
-    <nav aria-label="En esta página" class="doc-index">
-      <details class="mt-8 rounded-theme border border-line lg:hidden">
-        <summary class="cursor-pointer px-4 py-3 font-semibold">En esta página</summary>
-        <ol class="grid gap-1 px-4 pb-4">
-          {
-            chapters.map((c, i) => (
-              <li>
-                <a href={`#${c.id}`} class="block py-1 text-muted no-underline">
-                  <span class="num">{number(i)}</span> {c.title}
-                </a>
-              </li>
-            ))
-          }
-        </ol>
-      </details>
-      <ol class="sticky top-28 mt-20 hidden gap-1 border-l border-line lg:grid" data-doc-index>
-        {
-          chapters.map((c, i) => (
-            <li>
-              <a
-                href={`#${c.id}`}
-                class="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-muted no-underline hover:text-ink aria-[current=location]:border-primary aria-[current=location]:font-semibold aria-[current=location]:text-ink"
-              >
-                <span class="num mr-1.5 text-sm">{number(i)}</span>{c.title}
-              </a>
-            </li>
-          ))
-        }
-      </ol>
-    </nav>
-
-    <div class="min-w-0">
-      <section id="a-somos" aria-labelledby="a-somos-t" class="chapter reveal">
-        <p class="chapter-no num">01</p>
-        <h2 id="a-somos-t" class="chapter-title">Quiénes somos</h2>
+  <div class="mx-auto mt-8 max-w-content px-4 sm:px-6">
+    <DocLayout chapters={chapters}>
+      <Chapter id="a-somos" n={1} title="Quiénes somos">
         <p class="mt-6 max-w-[68ch] text-lg leading-relaxed">{mission}</p>
         <p class="mt-4 max-w-[68ch] leading-relaxed text-muted"><strong class="text-ink">Visión 2032.</strong> {vision}</p>
         <h3 class="mt-12 text-xl">Cinco principios</h3>
@@ -106,11 +74,9 @@ const work = pillars.filter((p) => p.id !== 'apoyo');
             ))
           }
         </ol>
-      </section>
+      </Chapter>
 
-      <section id="a-hacemos" aria-labelledby="a-hacemos-t" class="chapter reveal">
-        <p class="chapter-no num">02</p>
-        <h2 id="a-hacemos-t" class="chapter-title">Lo que hacemos</h2>
+      <Chapter id="a-hacemos" n={2} title="Lo que hacemos">
         <ul class="mt-8 border-t border-line">
           {
             work.map((p) => (
@@ -129,11 +95,9 @@ const work = pillars.filter((p) => p.id !== 'apoyo');
             ))
           }
         </ul>
-      </section>
+      </Chapter>
 
-      <section id="a-investigacion" aria-labelledby="a-investigacion-t" class="chapter reveal">
-        <p class="chapter-no num">03</p>
-        <h2 id="a-investigacion-t" class="chapter-title">Investigación con las familias, no sobre ellas</h2>
+      <Chapter id="a-investigacion" n={3} title="Investigación con las familias, no sobre ellas">
         <div class="mt-8 grid items-start gap-10 xl:grid-cols-[1fr_1.1fr]">
           <div>
             <p class="text-lg leading-relaxed">
@@ -161,11 +125,9 @@ const work = pillars.filter((p) => p.id !== 'apoyo');
             class="aspect-[4/3]"
           />
         </div>
-      </section>
+      </Chapter>
 
-      <section id="a-trayectoria" aria-labelledby="a-trayectoria-t" class="chapter reveal">
-        <p class="chapter-no num">04</p>
-        <h2 id="a-trayectoria-t" class="chapter-title">De un conversatorio entre familias a un centro de investigación</h2>
+      <Chapter id="a-trayectoria" n={4} title="De un conversatorio entre familias a un centro de investigación">
         <div class="relative mt-10">
           <span class="draw-y absolute top-2 bottom-2 left-[0.4rem] w-0.5 bg-primary" aria-hidden="true"></span>
           <ol class="grid gap-8">
@@ -180,25 +142,19 @@ const work = pillars.filter((p) => p.id !== 'apoyo');
             }
           </ol>
         </div>
-      </section>
+      </Chapter>
 
-      <section id="a-aliados" aria-labelledby="a-aliados-t" class="chapter reveal">
-        <p class="chapter-no num">05</p>
-        <h2 id="a-aliados-t" class="chapter-title">Trabajamos con</h2>
+      <Chapter id="a-aliados" n={5} title="Trabajamos con">
         <AlliesList />
-      </section>
+      </Chapter>
 
-      <section id="a-publicaciones" aria-labelledby="a-publicaciones-t" class="chapter reveal">
-        <p class="chapter-no num">06</p>
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <h2 id="a-publicaciones-t" class="chapter-title">Publicaciones y guías</h2>
-          <a href="/blog" class="inline-flex items-center gap-2 font-semibold text-primary">
-            Todas las publicaciones <Icon name="arrow-right" />
-          </a>
-        </div>
+      <Chapter id="a-publicaciones" n={6} title="Publicaciones y guías">
         <BlogTeasers limit={3} />
-      </section>
-    </div>
+        <a href="/blog" class="mt-8 inline-flex items-center gap-2 font-semibold text-primary">
+          Todas las publicaciones <Icon name="arrow-right" />
+        </a>
+      </Chapter>
+    </DocLayout>
   </div>
 
   <section aria-labelledby="a-cta" class="mx-auto mt-24 max-w-content px-4 sm:px-6">
@@ -219,18 +175,6 @@ const work = pillars.filter((p) => p.id !== 'apoyo');
 </div>
 
 <style>
-  .chapter {
-    padding-top: 5rem;
-  }
-  .chapter-no {
-    font-weight: 700;
-    color: var(--t-primary);
-  }
-  .chapter-title {
-    margin-top: 0.25rem;
-    max-width: 30ch;
-    font-size: clamp(1.8rem, 3.2vw, 2.5rem);
-  }
   @media (prefers-reduced-motion: no-preference) {
     .home-a :global(.row-arrow) {
       transition: transform 200ms var(--ease-out);
@@ -240,22 +184,3 @@ const work = pillars.filter((p) => p.id !== 'apoyo');
     }
   }
 </style>
-
-<script>
-  const links = document.querySelectorAll<HTMLAnchorElement>('[data-doc-index] a');
-  const byId = new Map([...links].map((a) => [a.hash.slice(1), a]));
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        for (const a of links) a.removeAttribute('aria-current');
-        byId.get(entry.target.id)?.setAttribute('aria-current', 'location');
-      }
-    },
-    { rootMargin: '-30% 0px -60% 0px' },
-  );
-  for (const id of byId.keys()) {
-    const section = document.getElementById(id);
-    if (section) observer.observe(section);
-  }
-</script>

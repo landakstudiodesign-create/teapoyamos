@@ -306,3 +306,101 @@ a {
     background: color-mix(in oklab, currentColor 8%, transparent);
   }
 }
+
+/* Shared building blocks of the three options: action cards (B) and mosaic tiles (C). */
+@layer components {
+  .action-card:hover,
+  .action-card:focus-visible {
+    border-color: var(--t-primary);
+  }
+
+  .bento {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    grid-auto-flow: dense;
+  }
+
+  .tile {
+    min-height: 11rem;
+    border: 1px solid var(--t-line);
+    border-radius: var(--t-radius-lg);
+    background: var(--t-bg);
+  }
+
+  .tile:not(:has(.tile-link), .tile-media) {
+    padding: 1.5rem;
+  }
+
+  .tile-soft {
+    border-color: transparent;
+    background: var(--t-surface);
+  }
+
+  .tile-media {
+    overflow: hidden;
+    border: 0;
+  }
+
+  .tile-link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.5rem;
+    border-radius: inherit;
+    color: var(--t-ink);
+    text-decoration: none;
+  }
+
+  .tile:has(.tile-link:hover),
+  .tile:has(.tile-link:focus-visible) {
+    border-color: var(--t-primary);
+  }
+
+  .tile-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    background: var(--t-soft);
+    color: var(--t-primary);
+  }
+
+  .tile-icon-accent {
+    background: color-mix(in oklab, var(--t-accent) 30%, white);
+    color: var(--t-ink);
+  }
+
+  .accordion[open] {
+    border-color: var(--t-line-strong);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .action-card,
+    .tile {
+      transition:
+        transform 220ms var(--ease-out),
+        border-color 220ms var(--ease-out),
+        box-shadow 220ms var(--ease-out);
+    }
+
+    .action-card .action-arrow,
+    .accordion summary .size-5 {
+      transition: transform 220ms var(--ease-out);
+    }
+
+    .action-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px -18px rgb(35 50 79 / 0.4);
+    }
+
+    .action-card:hover .action-arrow {
+      transform: translateX(4px);
+    }
+
+    .tile:has(.tile-link:hover) {
+      transform: translateY(-2px);
+    }
+  }
+}

@@ -10,7 +10,7 @@ web
 
 Astro (fully static) · TypeScript strict · Tailwind CSS 4 · Biome · pnpm, copied from the owner's other Astro
 projects (finca-HunabKu, djeddy). Demo deploys to Vercel with `noindex`; production host still open (Cloudflare Pages
-recommended in `docs/rebranding-analisis.md` §5.2). CMS (Keystatic) deferred until a direction is chosen.
+recommended in `docs/rebranding-analisis.md` §5.2). CMS (Keystatic) deferred until an option is chosen.
 
 ## Users
 
@@ -21,13 +21,13 @@ recommended in `docs/rebranding-analisis.md` §5.2). CMS (Keystatic) deferred un
 - **Academia, funders and public bodies** (universities, MinCiencias, cooperation agencies, education and health
   secretariats) evaluating the CIIS and the AINCU research group as partners.
 - **Immediate audience of this demo:** the foundation's leadership (Gina Motta, Betsy Velásquez), who will compare
-  three brand directions and pick one.
+  three page structures and pick one.
 
 ## Product Purpose
 
 Website of Fundación TEApoyamos, a non-profit founded in 2018 by families of autistic people. It accompanies families,
 advises on educational inclusion and does research through its own centre (CIIS) and MinCiencias-registered group
-(AINCU). Replaces a Wix site. Success: the foundation picks a direction with confidence, families find help fast, and
+(AINCU). Replaces a Wix site. Success: the foundation picks an option with confidence, families find help fast, and
 academic partners read it as a credible research organisation.
 
 ## Positioning
@@ -37,8 +37,8 @@ Rights-based and explicitly non-assistentialist: it does not offer therapies or 
 
 ## Operating Context
 
-The demo is one Astro site with a top switcher between three brand directions (A · Rigor con calidez, B · Red de
-familias, C · Espectro), shareable per direction via URL, plus a low-stimulation toggle. Content is migrated from the
+The demo is one Astro site with a top switcher between three page structures (Opción A · Documento, B · Rutas,
+C · Mosaico) on the existing brand, shareable via `?opcion=`, plus a low-stimulation toggle. Content is migrated from the
 current Wix site as completely as possible (pages, 7 blog posts, hidden resource pages). Donations stay on the external
 Davivienda payment portal.
 
@@ -48,13 +48,14 @@ Davivienda payment portal.
 - "Conócenos" statistics are filler on the current site and use outdated categories: do not migrate them as data.
 - "Proyectos" list is missing on the current site: pending content from the foundation.
 - Contact form not wired in the demo; WhatsApp (+57 321 415 3026) and email are the real channels.
-- Undecided: final host, CMS, own-domain email, which direction wins.
+- Undecided: final host, CMS, own-domain email, which option wins.
 
 ## Brand Commitments
 
 - Name "TEApoyamos" plays on TEA (Trastorno del Espectro Autista); keep the wordplay.
 - Keep and evolve the multicolour petal/butterfly symbol; never use the puzzle piece.
-- Three pinned directions with palettes and type defined in `docs/rebranding-analisis.md` §6.
+- Keep the logo and the current site's colors (`docs/spec-modernizacion.md` §2.1); this is a modernisation, not a
+  rebrand. The three options differ in structure only.
 - Voice: rights not charity, respectful current language ("personas autistas"), warm but rigorous, acronyms spelled
   out on first use (TEA, PIAR, CAA, CIIS, AINCU).
 
@@ -75,4 +76,4 @@ with consent: do not fabricate these; use labelled placeholders.
 ## Accessibility & Inclusion
 
 WCAG 2.2 AA minimum (4.5:1 text contrast, full keyboard use, real alt text, `prefers-reduced-motion`), Lighthouse ≥ 95,
-home under 200 KB transferred, readable typefaces (Source Sans 3, Nunito Sans, Lexend; Atkinson Hyperlegible was dropped because its slashed zero hurts the many dates in the content), optional low-stimulation mode.
+home under 200 KB transferred, one readable typeface (Figtree; Atkinson Hyperlegible was dropped because its slashed zero hurts the many dates in the content), optional low-stimulation mode.
