@@ -1,29 +1,24 @@
 ---
-import { directions } from '../data/directions';
+import { options } from '../data/options';
 ---
 
 <div class="theme-bar bg-[#14141f] text-[#f3f2f7]">
   <div class="mx-auto flex max-w-content flex-wrap items-center gap-x-5 gap-y-2 px-4 py-2 text-sm sm:px-6">
     <a
-      href="/direcciones"
+      href="/opciones"
       class="hidden font-semibold text-white underline decoration-white/40 hover:decoration-white sm:inline"
     >
-      Propuesta de marca
+      Comparar opciones
     </a>
-    <fieldset class="flex items-center gap-1" data-theme-picker>
-      <legend class="sr-only">Dirección de marca</legend>
+    <fieldset class="flex items-center gap-1" data-option-picker>
+      <legend class="sr-only">Opción de diseño</legend>
       {
-        directions.map((d) => (
-          <label class="theme-option relative cursor-pointer">
-            <input type="radio" name="tema" value={d.id} class="peer sr-only" />
-            <span class="flex items-center gap-2 rounded-full px-2.5 py-1.5 sm:px-3 text-[#c9c8d6] transition-colors peer-checked:bg-white peer-checked:text-[#14141f] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white hover:text-white peer-checked:hover:text-[#14141f]">
-              <span class="flex" aria-hidden="true">
-                {d.swatch.map((c) => (
-                  <span class="-ml-1 size-3 rounded-full ring-2 ring-[#14141f] first:ml-0" style={`background:${c}`} />
-                ))}
-              </span>
-              <span class="font-semibold">{d.letter}</span>
-              <span class="hidden md:inline">· {d.name}</span>
+        options.map((o) => (
+          <label class="relative cursor-pointer">
+            <input type="radio" name="opcion" value={o.id} class="peer sr-only" />
+            <span class="block rounded-full px-3 py-1.5 text-[#c9c8d6] transition-colors peer-checked:bg-white peer-checked:text-[#14141f] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white hover:text-white peer-checked:hover:text-[#14141f]">
+              <span class="font-semibold">{o.label}</span>
+              <span class="hidden md:inline">· {o.name}</span>
             </span>
           </label>
         ))
@@ -43,17 +38,18 @@ import { directions } from '../data/directions';
 
 <script>
   const root = document.documentElement;
-  const radios = document.querySelectorAll<HTMLInputElement>('[data-theme-picker] input');
+  const radios = document.querySelectorAll<HTMLInputElement>('[data-option-picker] input');
   const calm = document.querySelector<HTMLInputElement>('[data-calm-toggle]');
 
   for (const radio of radios) {
-    radio.checked = radio.value === root.dataset.theme;
+    radio.checked = radio.value === root.dataset.layout;
     radio.addEventListener('change', () => {
-      root.dataset.theme = radio.value;
-      localStorage.setItem('tema', radio.value);
+      root.dataset.layout = radio.value;
+      localStorage.setItem('opcion', radio.value);
       const url = new URL(location.href);
-      url.searchParams.set('tema', radio.value);
+      url.searchParams.set('opcion', radio.value);
       history.replaceState(null, '', url);
+      window.scrollTo({ top: 0 });
     });
   }
 

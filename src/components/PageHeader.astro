@@ -10,15 +10,15 @@ interface Props {
   section?: string;
 }
 
-const { title, lead, area = 'neutral', section } = Astro.props;
+const { title, lead, section } = Astro.props;
 const parent = nav.find((link) => link.href === section);
 const path = Astro.url.pathname.replace(/\/$/, '');
 ---
 
-<div class="page-header" data-area={area}>
+<div class="page-header">
   <div class="mx-auto max-w-content px-4 pt-12 pb-10 sm:px-6 sm:pt-16">
     <h1 class="max-w-4xl text-[clamp(2.2rem,5vw,3.9rem)]">{title}</h1>
-    {lead && <p class="mt-5 max-w-3xl text-lg leading-relaxed sm:text-xl">{lead}</p>}
+    {lead && <p class="mt-5 max-w-3xl text-lg leading-relaxed text-muted sm:text-xl">{lead}</p>}
   </div>
   {
     parent?.children && (
@@ -43,68 +43,13 @@ const path = Astro.url.pathname.replace(/\/$/, '');
 
 <style>
   .page-header {
-    --area: var(--t-primary);
-    --on: var(--t-on-primary);
+    background: var(--t-surface);
+    border-bottom: 1px solid var(--t-line);
   }
-  .page-header[data-area="familias"] {
-    --area: var(--area-familias);
-    --on: var(--on-area-familias);
+  .page-subnav a {
+    color: var(--t-muted);
   }
-  .page-header[data-area="inclusion"] {
-    --area: var(--area-inclusion);
-    --on: var(--on-area-inclusion, var(--on-area));
-  }
-  .page-header[data-area="investigacion"] {
-    --area: var(--area-investigacion);
-    --on: var(--on-area);
-  }
-  .page-header[data-area="recursos"] {
-    --area: var(--area-recursos);
-    --on: var(--on-area-recursos, var(--on-area));
-  }
-  .page-header[data-area="apoyo"] {
-    --area: var(--area-apoyo);
-    --on: var(--on-area);
-  }
-
-  /* A: institutional band in the primary ink, thin rule. */
-  :global([data-theme="a"]) .page-header {
-    background: var(--t-primary);
-    color: var(--t-on-primary);
-  }
-  :global([data-theme="a"]) .page-subnav {
-    border-top: 1px solid rgb(255 255 255 / 0.2);
-  }
-
-  /* B: warm soft field, title in terracota. */
-  :global([data-theme="b"]) .page-header {
-    background: var(--t-soft);
-  }
-  :global([data-theme="b"]) .page-header h1 {
+  .page-subnav a[aria-current="page"] {
     color: var(--t-primary);
-  }
-  :global([data-theme="b"]) .page-subnav a {
-    color: var(--t-ink);
-  }
-
-  /* C: each section owns its spectrum color. */
-  :global([data-theme="c"]) .page-header {
-    background:
-      radial-gradient(30rem 22rem at 92% 0%, rgb(255 255 255 / 0.12), transparent 70%),
-      var(--area);
-    color: var(--on);
-  }
-  :global([data-theme="c"]) .page-header h1 {
-    font-size: clamp(2.6rem, 6vw, 4.8rem);
-    line-height: 1;
-  }
-  :global([data-theme="c"]) .page-subnav {
-    background: color-mix(in oklab, var(--area) 86%, black);
-  }
-  :global([data-theme="c"]) .page-header:is([data-area="familias"], [data-area="inclusion"], [data-area="recursos"]) .page-subnav {
-    background: color-mix(in oklab, var(--area) 78%, white);
-  }
-  :global([data-calm="on"]) .page-header {
-    background: var(--area);
   }
 </style>
