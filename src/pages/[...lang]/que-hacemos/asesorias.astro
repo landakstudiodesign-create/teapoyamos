@@ -1,0 +1,61 @@
+---
+export { getStaticPaths } from '../../../lib/i18n';
+
+import professionalsPhoto from '../../../assets/wix/asesorias/grupo-profesionales-chatgpt.png';
+import Icon from '../../../components/Icon.astro';
+import Photo from '../../../components/Photo.astro';
+import Page from '../../../layouts/Page.astro';
+import { getLang, localize } from '../../../lib/i18n';
+
+const lang = getLang(Astro.url);
+const es = {
+  title: 'Asesorías',
+  lead: 'Acompañamos a familias, colegios y profesionales a pasar de la buena intención a la práctica. Nuestras asesorías no parten de fórmulas generales: se apoyan en investigación propia sobre las barreras reales que enfrentan los estudiantes con autismo en las aulas de Cali y el Valle del Cauca.',
+  photoAlt: 'Grupo de profesionales de pie en un espacio interior; al centro, una persona en silla de ruedas.',
+  heading: 'Revisa las opciones que tenemos',
+  educational: 'Educativa',
+  educationalText: 'Inclusión educativa para familias, colegios y profesionales.',
+  specialized: 'Especializada',
+  specializedText:
+    'Pendiente: la fundación debe definir qué incluye y a quién va dirigida. En el sitio actual el botón no lleva a ninguna página.',
+};
+const en: typeof es = {
+  title: 'Advisory services',
+  lead: 'We help families, schools and professionals turn good intentions into real practice. Our advice is not based on one-size-fits-all formulas. It draws on our own research into the real barriers that autistic students face in classrooms in Cali and Valle del Cauca.',
+  photoAlt: 'A group of professionals standing in an indoor space; in the center, a person in a wheelchair.',
+  heading: 'See the options we offer',
+  educational: 'Educational',
+  educationalText: 'Inclusive education for families, schools and professionals.',
+  specialized: 'Specialized',
+  specializedText:
+    'Pending: the foundation still needs to define what this includes and who it is for. On the current site the button does not lead to any page.',
+};
+const t = { es, en }[lang];
+---
+
+<Page title={t.title} lead={t.lead} area="inclusion" section="/que-hacemos">
+  <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+    <Photo src={professionalsPhoto} aiGenerated alt={t.photoAlt} class="aspect-[4/3]" />
+    <div>
+      <h2 class="text-3xl">{t.heading}</h2>
+      <ul class="mt-8 grid gap-5">
+        <li>
+          <a
+            href={localize('/que-hacemos/inclusion-educativa', lang)}
+            class="flex items-center justify-between gap-4 rounded-theme-lg bg-soft p-6 text-ink no-underline hover:text-primary"
+          >
+            <span>
+              <span class="display block text-2xl">{t.educational}</span>
+              <span class="mt-1 block text-muted">{t.educationalText}</span>
+            </span>
+            <Icon name="arrow-right" class="size-6" />
+          </a>
+        </li>
+        <li class="rounded-theme-lg border-2 border-dashed border-line p-6">
+          <span class="display block text-2xl">{t.specialized}</span>
+          <span class="mt-1 block text-muted">{t.specializedText}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</Page>

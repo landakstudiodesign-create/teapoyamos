@@ -1,0 +1,45 @@
+---
+export { getStaticPaths } from '../../../lib/i18n';
+
+import Icon from '../../../components/Icon.astro';
+import { foundation } from '../../../data/foundation';
+import Page from '../../../layouts/Page.astro';
+import { getLang, localize } from '../../../lib/i18n';
+
+const lang = getLang(Astro.url);
+const { pillars } = foundation[lang];
+const es = {
+  title: 'Qué hacemos',
+  lead: 'Lo que empezó como un espacio de intercambio entre familias hoy funciona sobre tres ejes: acompañar, formar e investigar. Siempre desde el derecho y no desde la caridad.',
+  more: 'Ver más',
+};
+const en: typeof es = {
+  title: 'What we do',
+  lead: 'We started as a place where families could share with each other. Today our work rests on three pillars: support, training and research. We always work from rights, not from charity.',
+  more: 'Learn more',
+};
+const t = { es, en }[lang];
+---
+
+<Page title={t.title} lead={t.lead} area="familias" section="/que-hacemos">
+  <ul class="grid gap-x-12 gap-y-14 md:grid-cols-2">
+    {
+      pillars.map((p) => (
+        <li class="group relative border-t-2 border-primary pt-6">
+          <h2 class="text-3xl">
+            <a
+              href={localize(p.href, lang)}
+              class="text-ink no-underline after:absolute after:inset-0 group-hover:text-primary"
+            >
+              {p.title}
+            </a>
+          </h2>
+          <p class="mt-3 max-w-lg text-lg leading-relaxed text-muted">{p.text}</p>
+          <span class="mt-4 inline-flex items-center gap-2 font-semibold text-primary">
+            {t.more} <Icon name="arrow-right" />
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</Page>

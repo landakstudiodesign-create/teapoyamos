@@ -1,5 +1,6 @@
 ---
 import type { Person } from '../data/team';
+import { getLang } from '../lib/i18n';
 
 interface Props {
   person: Person;
@@ -7,6 +8,10 @@ interface Props {
 }
 
 const { person, research = false } = Astro.props;
+const photoLabel = {
+  es: `Espacio para la foto real de ${person.name}`,
+  en: `Placeholder for ${person.name}’s real photo`,
+}[getLang(Astro.url)];
 const initials = person.name
   .split(' ')
   .filter((part) => part.length > 2)
@@ -18,7 +23,7 @@ const initials = person.name
 <article class="grid grid-cols-[5.5rem_1fr] gap-5 border-t border-line pt-6 sm:grid-cols-[7rem_1fr]">
   <figure
     class="flex aspect-[4/5] items-center justify-center rounded-theme-lg border-2 border-dashed border-line bg-soft"
-    aria-label={`Espacio para la foto real de ${person.name}`}
+    aria-label={photoLabel}
   >
     <span class="display text-2xl text-muted" aria-hidden="true">{initials}</span>
   </figure>

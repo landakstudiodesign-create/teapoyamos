@@ -1,24 +1,29 @@
 ---
 import { nav } from '../data/site';
+import { getLang, localize, stripLang, switchLang, ui } from '../lib/i18n';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const lang = getLang(Astro.url);
+const t = ui[lang];
+const other = lang === 'es' ? 'en' : 'es';
+const otherHref = switchLang(Astro.url.pathname, other);
+const path = stripLang(Astro.url.pathname.replace(/\/$/, ''));
 const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
 
 <header class="site-header sticky top-0 z-30 border-b border-line bg-bg/95 backdrop-blur-sm">
-  <div class="mx-auto flex max-w-content items-center gap-6 px-4 py-3 sm:px-6">
+  <div class="mx-auto flex max-w-content items-center gap-4 xl:gap-6 px-4 py-3 sm:px-6">
     <Logo />
-    <nav aria-label="Principal" class="ml-auto hidden lg:block">
+    <nav aria-label={t.mainNav} class="ml-auto hidden lg:block">
       <ul class="flex items-center gap-1">
         {
-          nav.map((link) => (
+          nav[lang].map((link) => (
             <li>
               <a
-                href={link.href}
+                href={localize(link.href, lang)}
                 aria-current={isCurrent(link.href) ? 'page' : undefined}
-                class="nav-link block rounded-theme px-3 py-2 font-semibold text-ink no-underline hover:bg-soft aria-[current=page]:text-primary"
+                class="nav-link block rounded-theme px-2.5 py-2 whitespace-nowrap xl:px-3 font-semibold text-ink no-underline hover:bg-soft aria-[current=page]:text-primary"
               >
                 {link.label}
               </a>
@@ -27,34 +32,46 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
         }
       </ul>
     </nav>
-    <a href="/apoyanos" class="btn btn-accent hidden sm:inline-flex">
-      <Icon name="hand-heart" class="size-5" />
-      Apóyanos
+    <a
+      href={otherHref}
+      hreflang={other}
+      lang={other}
+      title={t.switchLabel}
+      data-set-lang={other}
+      class="lang-switch ml-auto inline-flex h-11 items-center gap-1.5 rounded-theme px-2.5 font-semibold text-ink no-underline hover:bg-soft lg:ml-0"
+    >
+      <Icon name="globe" class="size-5" />
+      <span class="uppercase">{other}</span>
+      <span class="sr-only">· {t.switchTo}</span>
     </a>
-    <details class="mobile-menu ml-auto sm:ml-0 lg:hidden">
+    <a href={localize('/apoyanos', lang)} class="btn btn-accent hidden sm:inline-flex lg:hidden xl:inline-flex">
+      <Icon name="hand-heart" class="size-5" />
+      {t.support}
+    </a>
+    <details class="mobile-menu lg:hidden">
       <summary
         class="flex size-11 cursor-pointer list-none items-center justify-center rounded-theme text-ink hover:bg-soft [&::-webkit-details-marker]:hidden"
       >
         <Icon name="list" class="size-7 menu-open" />
         <Icon name="x" class="size-7 menu-close" />
-        <span class="sr-only">Menú</span>
+        <span class="sr-only">{t.menu}</span>
       </summary>
       <nav
-        aria-label="Principal (móvil)"
+        aria-label={t.mainNavMobile}
         class="absolute inset-x-0 top-full max-h-[80dvh] overflow-y-auto border-b border-line bg-bg px-4 pt-2 pb-6 shadow-[0_18px_30px_-18px_rgb(0_0_0/0.35)] sm:px-6"
       >
         <ul class="grid gap-x-8 gap-y-5 sm:grid-cols-2">
           {
-            nav.map((link) => (
+            nav[lang].map((link) => (
               <li>
-                <a href={link.href} class="display block py-1 text-xl text-ink no-underline">
+                <a href={localize(link.href, lang)} class="display block py-1 text-xl text-ink no-underline">
                   {link.label}
                 </a>
                 {link.children && (
                   <ul class="mt-1 grid gap-1 border-l border-line pl-3">
                     {link.children.map((child) => (
                       <li>
-                        <a href={child.href} class="block py-1 text-muted no-underline hover:text-primary">
+                        <a href={localize(child.href, lang)} class="block py-1 text-muted no-underline hover:text-primary">
                           {child.label}
                         </a>
                       </li>
@@ -65,9 +82,9 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
             ))
           }
         </ul>
-        <a href="/apoyanos" class="btn btn-accent mt-6 sm:hidden">
+        <a href={localize('/apoyanos', lang)} class="btn btn-accent mt-6 sm:hidden">
           <Icon name="hand-heart" class="size-5" />
-          Apóyanos
+          {t.support}
         </a>
       </nav>
     </details>
@@ -83,3 +100,13 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
     display: inline-flex;
   }
 </style>
+
+<script>
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-set-lang]')) {
+    link.addEventListener('click', () => {
+      try {
+        localStorage.setItem('lang', link.dataset.setLang ?? 'es');
+      } catch {}
+    });
+  }
+</script>

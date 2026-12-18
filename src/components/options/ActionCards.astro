@@ -1,4 +1,5 @@
 ---
+import { getLang, localize, ui } from '../../lib/i18n';
 import type { IconName } from '../../lib/icons';
 import Icon from '../Icon.astro';
 
@@ -8,20 +9,21 @@ interface Props {
 }
 
 const { items, class: className = 'sm:grid-cols-2 lg:grid-cols-4' } = Astro.props;
+const lang = getLang(Astro.url);
 ---
 
 <ul class:list={['grid gap-4', className]}>
   {
     items.map((item) => (
       <li>
-        <a href={item.href} class="action-card flex h-full flex-col rounded-theme-lg border border-line bg-bg p-6 text-ink no-underline">
+        <a href={localize(item.href, lang)} class="action-card flex h-full flex-col rounded-theme-lg border border-line bg-bg p-6 text-ink no-underline">
           <span class="grid size-12 place-items-center rounded-full bg-soft text-primary">
             <Icon name={item.icon} class="size-6" />
           </span>
           <span class="mt-5 text-xl font-bold">{item.title}</span>
           <span class="mt-2 leading-snug text-muted">{item.text}</span>
           <span class="mt-auto inline-flex items-center gap-2 pt-5 font-semibold text-primary">
-            {item.cta ?? 'Empezar aquí'} <Icon name="arrow-right" class="action-arrow size-5" />
+            {item.cta ?? ui[lang].startHere} <Icon name="arrow-right" class="action-arrow size-5" />
           </span>
         </a>
       </li>

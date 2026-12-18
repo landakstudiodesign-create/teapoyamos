@@ -1,60 +1,166 @@
 ---
 import familiesPhoto from '../../assets/wix/inicio/hero-grupo-familias-pancarta-teapoyamos.jpeg';
-import { facts, mission, researchLines } from '../../data/foundation';
+import { foundation } from '../../data/foundation';
 import { nav, site } from '../../data/site';
+import { getLang, localize } from '../../lib/i18n';
 import type { IconName } from '../../lib/icons';
 import Icon from '../Icon.astro';
 import ActionCards from '../options/ActionCards.astro';
 import Photo from '../Photo.astro';
 import BlogTeasers from './BlogTeasers.astro';
 
-const paths: { title: string; text: string; href: string; icon: IconName }[] = [
-  {
-    title: 'Soy familia',
-    text: 'Acabamos de recibir un diagnóstico, tenemos dudas sobre el colegio o el PIAR, o buscamos una red.',
-    href: '/que-hacemos/familias',
-    icon: 'users-three',
-  },
-  {
-    title: 'Soy docente o colegio',
-    text: 'Queremos medir nuestra capacidad inclusiva, formar al equipo o implementar Ruta Inclusión.',
-    href: '/que-hacemos/inclusion-educativa',
-    icon: 'student',
-  },
-  {
-    title: 'Soy profesional',
-    text: 'Busco formación, supervisión de casos o actualización normativa en inclusión y autismo.',
-    href: '/que-hacemos/asesorias',
-    icon: 'chalkboard-teacher',
-  },
-  {
-    title: 'Quiero investigar con ustedes',
-    text: 'Universidades, semilleros y entidades que quieren investigar con las familias como coinvestigadoras.',
-    href: '/investigacion',
-    icon: 'flask',
-  },
-];
+const lang = getLang(Astro.url);
+const { facts, mission, researchLines } = foundation[lang];
 
-const steps = [
-  {
-    title: 'Conoce tus derechos',
-    text: 'La Ley 1618 de 2013 y el Decreto 1421 de 2017 garantizan la educación inclusiva y los ajustes razonables del PIAR.',
-    href: '/que-hacemos/inclusion-educativa',
-    cta: 'Marco legal',
-  },
-  {
-    title: 'Habla con el colegio',
-    text: 'Te orientamos para construir el PIAR y, si hace falta, mediamos con el colegio.',
-    href: '/que-hacemos/familias',
-    cta: 'Acompañamiento',
-  },
-  {
-    title: 'No lo vivas sola ni solo',
-    text: 'Únete a la red de familias: encuentros, orientación y personas que entienden lo que vives.',
-    href: site.whatsapp,
-    cta: 'Escríbenos',
-  },
-];
+type Path = { title: string; text: string; href: string; icon: IconName };
+
+const es = {
+  eyebrow: 'Fundación TEApoyamos · Cali',
+  heading: '¿Cómo te podemos ayudar?',
+  lead: 'Somos familias de personas autistas que desde 2018 nos acompañamos. Elige lo que te trae y te mostramos por dónde empezar.',
+  paths: [
+    {
+      title: 'Soy familia',
+      text: 'Acabamos de recibir un diagnóstico, tenemos dudas sobre el colegio o el PIAR, o buscamos una red.',
+      href: '/que-hacemos/familias',
+      icon: 'users-three',
+    },
+    {
+      title: 'Soy docente o colegio',
+      text: 'Queremos medir nuestra capacidad inclusiva, formar al equipo o implementar Ruta Inclusión.',
+      href: '/que-hacemos/inclusion-educativa',
+      icon: 'student',
+    },
+    {
+      title: 'Soy profesional',
+      text: 'Busco formación, supervisión de casos o actualización normativa en inclusión y autismo.',
+      href: '/que-hacemos/asesorias',
+      icon: 'chalkboard-teacher',
+    },
+    {
+      title: 'Quiero investigar con ustedes',
+      text: 'Universidades, semilleros y entidades que quieren investigar con las familias como coinvestigadoras.',
+      href: '/investigacion',
+      icon: 'flask',
+    },
+  ] as Path[],
+  talkPrompt: '¿Prefieres hablar con alguien?',
+  talkCta: 'Escríbenos por WhatsApp',
+  stepsTitle: 'Primeros pasos después de un diagnóstico',
+  steps: [
+    {
+      title: 'Conoce tus derechos',
+      text: 'La Ley 1618 de 2013 y el Decreto 1421 de 2017 garantizan la educación inclusiva y los ajustes razonables del PIAR.',
+      href: '/que-hacemos/inclusion-educativa',
+      cta: 'Marco legal',
+    },
+    {
+      title: 'Habla con el colegio',
+      text: 'Te orientamos para construir el PIAR y, si hace falta, mediamos con el colegio.',
+      href: '/que-hacemos/familias',
+      cta: 'Acompañamiento',
+    },
+    {
+      title: 'No lo vivas sola ni solo',
+      text: 'Únete a la red de familias: encuentros, orientación y personas que entienden lo que vives.',
+      href: site.whatsapp,
+      cta: 'Escríbenos',
+    },
+  ],
+  resourcesTitle: 'Recursos para el día a día',
+  resourcesLead: 'Gratuitos. Desliza para ver más.',
+  prevResources: 'Recursos anteriores',
+  nextResources: 'Más recursos',
+  allResources: 'Todos los recursos',
+  researchTitle: 'También investigamos',
+  researchText:
+    'El Centro de Investigación e Innovación Social (CIIS) y el grupo AINCU estudian lo que viven las familias, con ellas como coinvestigadoras.',
+  researchCta: 'Conoce el CIIS',
+  guidesTitle: 'Guías para cuidadores',
+  blogCta: 'Ir al blog',
+  photoAlt: 'Familias, niñas, niños y equipo de TEApoyamos al aire libre con la pancarta de la fundación.',
+  aboutTitle: 'Quiénes somos, en una pantalla',
+  aboutCta: 'Conoce la fundación',
+  supportTitle: 'Sostener esta red depende de todas y todos',
+  supportText:
+    'Cada aporte se convierte en orientación para familias, formación para docentes e investigación con la comunidad.',
+  supportCta: 'Apóyanos',
+};
+
+const en: typeof es = {
+  eyebrow: 'TEApoyamos Foundation · Cali',
+  heading: 'How can we help you?',
+  lead: 'We are families of autistic people who have supported each other since 2018. Choose what brings you here and we will show you where to start.',
+  paths: [
+    {
+      title: 'I am a family member',
+      text: 'We just got a diagnosis, we have questions about school or the PIAR (individual reasonable-adjustments plan), or we are looking for a network.',
+      href: '/que-hacemos/familias',
+      icon: 'users-three',
+    },
+    {
+      title: 'I am a teacher or a school',
+      text: 'We want to measure how inclusive we are, train our staff or put Ruta Inclusión into practice.',
+      href: '/que-hacemos/inclusion-educativa',
+      icon: 'student',
+    },
+    {
+      title: 'I am a professional',
+      text: 'I am looking for training, case supervision or updates on the law about inclusion and autism.',
+      href: '/que-hacemos/asesorias',
+      icon: 'chalkboard-teacher',
+    },
+    {
+      title: 'I want to research with you',
+      text: 'Universities, student research groups and organizations that want to do research with families as co-researchers.',
+      href: '/investigacion',
+      icon: 'flask',
+    },
+  ],
+  talkPrompt: 'Would you rather talk to someone?',
+  talkCta: 'Message us on WhatsApp',
+  stepsTitle: 'First steps after a diagnosis',
+  steps: [
+    {
+      title: 'Know your rights',
+      text: 'In Colombia, Law 1618 of 2013 and Decree 1421 of 2017 guarantee inclusive education and the reasonable adjustments in the PIAR.',
+      href: '/que-hacemos/inclusion-educativa',
+      cta: 'Legal framework',
+    },
+    {
+      title: 'Talk to the school',
+      text: 'We help you build the PIAR and, if needed, we mediate with the school.',
+      href: '/que-hacemos/familias',
+      cta: 'Family support',
+    },
+    {
+      title: 'You are not alone',
+      text: 'Join the family network: meetings, guidance and people who understand what you are going through.',
+      href: site.whatsapp,
+      cta: 'Message us',
+    },
+  ],
+  resourcesTitle: 'Resources for everyday life',
+  resourcesLead: 'Free. Scroll to see more.',
+  prevResources: 'Previous resources',
+  nextResources: 'More resources',
+  allResources: 'All resources',
+  researchTitle: 'We also do research',
+  researchText:
+    'The Center for Social Research and Innovation (CIIS) and the AINCU group study what families live through, with families as co-researchers.',
+  researchCta: 'About CIIS',
+  guidesTitle: 'Guides for caregivers',
+  blogCta: 'Go to the blog',
+  photoAlt: 'Families, children and the TEApoyamos team outdoors with the foundation’s banner.',
+  aboutTitle: 'About us, on one screen',
+  aboutCta: 'About the foundation',
+  supportTitle: 'This network depends on all of us',
+  supportText:
+    'Every contribution becomes guidance for families, training for teachers and research with the community.',
+  supportCta: 'Support us',
+};
+
+const t = { es, en }[lang];
 
 const resourceIcons: Record<string, IconName> = {
   '/recursos/comunicacion-caa': 'chat-circle-dots',
@@ -67,42 +173,39 @@ const resourceIcons: Record<string, IconName> = {
   '/recursos/videos': 'play-circle',
   '/recursos/apps': 'device-mobile',
 };
-const resources = (nav.find((n) => n.href === '/recursos')?.children ?? []).filter((r) => r.href in resourceIcons);
+const resources = (nav[lang].find((n) => n.href === '/recursos')?.children ?? []).filter(
+  (r) => r.href in resourceIcons,
+);
 ---
 
 <div class="home-b">
   <section class="mx-auto max-w-content px-4 pt-14 pb-16 sm:px-6 lg:pt-20">
     <div class="max-w-3xl">
-      <p class="font-semibold text-primary">Fundación TEApoyamos · Cali</p>
-      <h1 class="mt-3 text-[clamp(2.3rem,5vw,3.5rem)]">¿Cómo te podemos ayudar?</h1>
-      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-        Somos familias de personas autistas que desde 2018 nos acompañamos. Elige lo que te trae y te mostramos por dónde
-        empezar.
-      </p>
+      <p class="font-semibold text-primary">{t.eyebrow}</p>
+      <h1 class="mt-3 text-[clamp(2.3rem,5vw,3.5rem)]">{t.heading}</h1>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{t.lead}</p>
     </div>
-    <div class="mt-10"><ActionCards items={paths} /></div>
+    <div class="mt-10"><ActionCards items={t.paths} /></div>
     <p class="mt-6 flex flex-wrap items-center gap-2 text-muted">
       <Icon name="whatsapp-logo" class="size-5 text-secondary" />
-      ¿Prefieres hablar con alguien?
-      <a href={site.whatsapp} class="font-semibold text-primary">Escríbenos por WhatsApp</a>
+      {t.talkPrompt}
+      <a href={site.whatsapp} class="font-semibold text-primary">{t.talkCta}</a>
     </p>
   </section>
 
   <section aria-labelledby="b-pasos" class="bg-surface">
     <div class="mx-auto max-w-content px-4 py-20 sm:px-6">
-      <h2 id="b-pasos" class="max-w-2xl text-[clamp(1.8rem,3.4vw,2.5rem)]">
-        Primeros pasos después de un diagnóstico
-      </h2>
+      <h2 id="b-pasos" class="max-w-2xl text-[clamp(1.8rem,3.4vw,2.5rem)]">{t.stepsTitle}</h2>
       <ol class="steps mt-10 grid gap-6 md:grid-cols-3">
         {
-          steps.map((s, i) => (
+          t.steps.map((s, i) => (
             <li class="reveal relative rounded-theme-lg bg-bg p-7">
               <span class="num grid size-10 place-items-center rounded-full bg-primary font-bold text-on-primary">
                 {i + 1}
               </span>
               <h3 class="mt-5 text-xl">{s.title}</h3>
               <p class="mt-2 leading-relaxed text-muted">{s.text}</p>
-              <a href={s.href} class="mt-4 inline-flex items-center gap-2 font-semibold text-primary">
+              <a href={localize(s.href, lang)} class="mt-4 inline-flex items-center gap-2 font-semibold text-primary">
                 {s.cta} <Icon name="arrow-right" />
               </a>
             </li>
@@ -115,14 +218,14 @@ const resources = (nav.find((n) => n.href === '/recursos')?.children ?? []).filt
   <section aria-labelledby="b-recursos" class="py-20">
     <div class="mx-auto flex max-w-content flex-wrap items-end justify-between gap-4 px-4 sm:px-6">
       <div>
-        <h2 id="b-recursos" class="text-[clamp(1.8rem,3.4vw,2.5rem)]">Recursos para el día a día</h2>
-        <p class="mt-2 text-muted">Gratuitos. Desliza para ver más.</p>
+        <h2 id="b-recursos" class="text-[clamp(1.8rem,3.4vw,2.5rem)]">{t.resourcesTitle}</h2>
+        <p class="mt-2 text-muted">{t.resourcesLead}</p>
       </div>
       <div class="flex gap-2">
-        <button type="button" class="rail-btn" data-rail-step="-1" aria-controls="b-rail" aria-label="Recursos anteriores">
+        <button type="button" class="rail-btn" data-rail-step="-1" aria-controls="b-rail" aria-label={t.prevResources}>
           <Icon name="arrow-right" class="size-5 rotate-180" />
         </button>
-        <button type="button" class="rail-btn" data-rail-step="1" aria-controls="b-rail" aria-label="Más recursos">
+        <button type="button" class="rail-btn" data-rail-step="1" aria-controls="b-rail" aria-label={t.nextResources}>
           <Icon name="arrow-right" class="size-5" />
         </button>
       </div>
@@ -132,7 +235,7 @@ const resources = (nav.find((n) => n.href === '/recursos')?.children ?? []).filt
         resources.map((r) => (
           <li class="w-[16rem] shrink-0">
             <a
-              href={r.href}
+              href={localize(r.href, lang)}
               class="action-card flex h-full flex-col gap-4 rounded-theme-lg border border-line bg-bg p-6 text-ink no-underline"
             >
               <span class="grid size-11 place-items-center rounded-full bg-soft text-primary">
@@ -145,10 +248,10 @@ const resources = (nav.find((n) => n.href === '/recursos')?.children ?? []).filt
       }
       <li class="w-[16rem] shrink-0">
         <a
-          href="/recursos"
+          href={localize('/recursos', lang)}
           class="flex h-full items-center justify-center gap-2 rounded-theme-lg border border-dashed border-line-strong p-6 font-semibold text-primary no-underline"
         >
-          Todos los recursos <Icon name="arrow-right" />
+          {t.allResources} <Icon name="arrow-right" />
         </a>
       </li>
     </ul>
@@ -157,13 +260,10 @@ const resources = (nav.find((n) => n.href === '/recursos')?.children ?? []).filt
   <section aria-labelledby="b-ciis" class="bg-deep text-white">
     <div class="mx-auto grid max-w-content gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.2fr]">
       <div>
-        <h2 id="b-ciis" class="text-[clamp(1.8rem,3.4vw,2.5rem)]">También investigamos</h2>
-        <p class="mt-4 max-w-lg text-lg text-white/85">
-          El Centro de Investigación e Innovación Social (CIIS) y el grupo AINCU estudian lo que viven las familias, con
-          ellas como coinvestigadoras.
-        </p>
-        <a href="/investigacion" class="btn mt-6 bg-white text-deep hover:bg-white/90">
-          Conoce el CIIS <Icon name="arrow-right" />
+        <h2 id="b-ciis" class="text-[clamp(1.8rem,3.4vw,2.5rem)]">{t.researchTitle}</h2>
+        <p class="mt-4 max-w-lg text-lg text-white/85">{t.researchText}</p>
+        <a href={localize('/investigacion', lang)} class="btn mt-6 bg-white text-deep hover:bg-white/90">
+          {t.researchCta} <Icon name="arrow-right" />
         </a>
       </div>
       <ul class="grid gap-3">
@@ -180,9 +280,9 @@ const resources = (nav.find((n) => n.href === '/recursos')?.children ?? []).filt
 
   <section aria-labelledby="b-guias" class="mx-auto max-w-content px-4 py-20 sm:px-6">
     <div class="flex flex-wrap items-end justify-between gap-4">
-      <h2 id="b-guias" class="text-[clamp(1.8rem,3.4vw,2.5rem)]">Guías para cuidadores</h2>
-      <a href="/blog" class="inline-flex items-center gap-2 font-semibold text-primary">
-        Ir al blog <Icon name="arrow-right" />
+      <h2 id="b-guias" class="text-[clamp(1.8rem,3.4vw,2.5rem)]">{t.guidesTitle}</h2>
+      <a href={localize('/blog', lang)} class="inline-flex items-center gap-2 font-semibold text-primary">
+        {t.blogCta} <Icon name="arrow-right" />
       </a>
     </div>
     <BlogTeasers limit={3} />
@@ -192,11 +292,11 @@ const resources = (nav.find((n) => n.href === '/recursos')?.children ?? []).filt
     <div class="grid items-center gap-10 lg:grid-cols-2">
       <Photo
         src={familiesPhoto}
-        alt="Familias, niñas, niños y equipo de TEApoyamos al aire libre con la pancarta de la fundación."
+        alt={t.photoAlt}
         class="aspect-[4/3]"
       />
       <div>
-        <h2 id="b-somos" class="text-[clamp(1.8rem,3.4vw,2.5rem)]">Quiénes somos, en una pantalla</h2>
+        <h2 id="b-somos" class="text-[clamp(1.8rem,3.4vw,2.5rem)]">{t.aboutTitle}</h2>
         <p class="mt-4 leading-relaxed text-muted">{mission}</p>
         <dl class="mt-8 grid grid-cols-2 gap-4">
           {
@@ -209,8 +309,8 @@ const resources = (nav.find((n) => n.href === '/recursos')?.children ?? []).filt
             ))
           }
         </dl>
-        <a href="/quienes-somos" class="mt-6 inline-flex items-center gap-2 font-semibold text-primary">
-          Conoce la fundación <Icon name="arrow-right" />
+        <a href={localize('/quienes-somos', lang)} class="mt-6 inline-flex items-center gap-2 font-semibold text-primary">
+          {t.aboutCta} <Icon name="arrow-right" />
         </a>
       </div>
     </div>
@@ -219,13 +319,11 @@ const resources = (nav.find((n) => n.href === '/recursos')?.children ?? []).filt
   <section aria-labelledby="b-apoyo" class="mx-auto mt-20 max-w-content px-4 sm:px-6">
     <div class="grid gap-6 rounded-theme-lg bg-surface p-8 sm:p-12 md:grid-cols-[1.3fr_1fr] md:items-center">
       <div>
-        <h2 id="b-apoyo" class="text-[clamp(1.8rem,3.4vw,2.5rem)]">Sostener esta red depende de todas y todos</h2>
-        <p class="mt-3 max-w-xl text-lg text-muted">
-          Cada aporte se convierte en orientación para familias, formación para docentes e investigación con la comunidad.
-        </p>
+        <h2 id="b-apoyo" class="text-[clamp(1.8rem,3.4vw,2.5rem)]">{t.supportTitle}</h2>
+        <p class="mt-3 max-w-xl text-lg text-muted">{t.supportText}</p>
       </div>
       <div class="flex flex-wrap gap-3 md:justify-end">
-        <a href="/apoyanos" class="btn btn-accent"><Icon name="hand-heart" class="size-5" /> Apóyanos</a>
+        <a href={localize('/apoyanos', lang)} class="btn btn-accent"><Icon name="hand-heart" class="size-5" /> {t.supportCta}</a>
       </div>
     </div>
   </section>

@@ -1,0 +1,365 @@
+---
+export { getStaticPaths } from '../../../lib/i18n';
+
+import type { ImageMetadata } from 'astro';
+import caa from '../../../assets/wix/documentacion/caa-docente-tablet.png';
+import pragmatica from '../../../assets/wix/documentacion/pragmatica-ninos-marco-teapoyamos.png';
+import estilos from '../../../assets/wix/estilos-aprendizaje/que-es-padre-hijo-chocan-manos.png';
+import actividades from '../../../assets/wix/herramientas/tarjeta-actividades.png';
+import material from '../../../assets/wix/herramientas/tarjeta-material-didactico.png';
+import apps from '../../../assets/wix/herramientas/tarjeta-productos-digitales.png';
+import videos from '../../../assets/wix/herramientas/tarjeta-videos.png';
+import emociones from '../../../assets/wix/reconocimiento/popup-alegria.png';
+import situaciones from '../../../assets/wix/situaciones/situacion-ansioso.png';
+import Icon from '../../../components/Icon.astro';
+import Chapter from '../../../components/options/Chapter.astro';
+import DocLayout from '../../../components/options/DocLayout.astro';
+import Photo from '../../../components/Photo.astro';
+import Page from '../../../layouts/Page.astro';
+import { getLang, localize } from '../../../lib/i18n';
+
+interface ResourceLink {
+  title: string;
+  href: string;
+  text: string;
+  image: ImageMetadata;
+  alt: string;
+}
+
+interface Group {
+  id: string;
+  title: string;
+  need: string;
+  intro?: string;
+  links: ResourceLink[];
+}
+
+const lang = getLang(Astro.url);
+
+const esGroups: Group[] = [
+  {
+    id: 'comunicacion',
+    need: 'Comunicarnos mejor',
+    title: 'Comunicación',
+    intro:
+      'En esta sección encontrarás dos alternativas que servirán para apoyar a las personas con Trastorno del Espectro Autista (TEA), mejorar su comunicación y sus relaciones con el entorno. ¡Anímate a conocerlas!',
+    links: [
+      {
+        title: 'Comunicación Alternativa (CAA)',
+        href: '/recursos/comunicacion-caa',
+        text: 'No autoritaria que surge ante la necesidad de emplear otras modalidades (aparte del habla) para comunicar la realidad social.',
+        image: caa,
+        alt: 'Docente y niño usando una tableta de comunicación.',
+      },
+      {
+        title: 'Comunicación Pragmática',
+        href: '/recursos/comunicacion-pragmatica',
+        text: 'Descubrir los sentidos implícitos, ocultos o equívocos del acto comunicativo.',
+        image: pragmatica,
+        alt: 'Niños y adultos de la fundación posando con un marco de «Autismo TEApoyamos» al aire libre.',
+      },
+    ],
+  },
+  {
+    id: 'emociones',
+    need: 'Entender lo que sentimos',
+    title: 'Emociones',
+    links: [
+      {
+        title: 'Reconoce emociones',
+        href: '/recursos/emociones',
+        text: 'Una variedad de emociones cuidadosamente seleccionadas para su fácil reconocimiento, cada una con su descripción.',
+        image: emociones,
+        alt: 'Niño sonriente con los brazos arriba, sobre fondo celeste.',
+      },
+      {
+        title: 'Situaciones y emociones',
+        href: '/recursos/situaciones',
+        text: 'Situaciones cotidianas donde podrás identificar sensaciones y descubrir estrategias prácticas para manejarlas.',
+        image: situaciones,
+        alt: 'Niña y hombre chocando las manos sobre fondo naranja.',
+      },
+    ],
+  },
+  {
+    id: 'aprendizaje',
+    need: 'Saber cómo aprende',
+    title: 'Aprendizaje',
+    links: [
+      {
+        title: 'Estilos de aprendizaje',
+        href: '/recursos/estilos-de-aprendizaje',
+        text: 'Un espacio hecho para los padres que desean compartir sus experiencias personales en relación con el proceso de aprendizaje de sus hijos.',
+        image: estilos,
+        alt: 'Padre e hijo chocando las manos en un sofá.',
+      },
+    ],
+  },
+  {
+    id: 'en-casa',
+    need: 'Jugar y aprender en casa',
+    title: 'Para hacer en casa',
+    links: [
+      {
+        title: 'Actividades',
+        href: '/recursos/actividades',
+        text: 'Once actividades para el desarrollo de las habilidades comunicativas, motrices y sociales: puzzles, pictogramas, bingo, títeres y más.',
+        image: actividades,
+        alt: 'Familias de la fundación posando con un marco de «Autismo TEApoyamos» al aire libre.',
+      },
+      {
+        title: 'Material didáctico',
+        href: '/recursos/material-didactico',
+        text: 'Encuentra actividades y contenidos descargables como plantillas que se pueden usar en los hogares.',
+        image: material,
+        alt: 'Manos de niños manipulando figuras de cartulina sobre una mesa verde.',
+      },
+    ],
+  },
+  {
+    id: 'videos-y-apps',
+    need: 'Ver videos y usar apps',
+    title: 'Videos y apps',
+    links: [
+      {
+        title: 'Videos',
+        href: '/recursos/videos',
+        text: 'Encuentra diversos vídeos educativos que contienen actividades e información para orientar y mejorar el proceso de aprendizaje desde los hogares.',
+        image: videos,
+        alt: 'Una adulta y un niño jugando con juguetes sobre una alfombra.',
+      },
+      {
+        title: 'Apps y productos digitales',
+        href: '/recursos/apps',
+        text: 'Conoce las aplicaciones pagas y gratuitas que ofrecen distintas plataformas para que los niños, niñas y jóvenes puedan disfrutar del proceso de aprendizaje.',
+        image: apps,
+        alt: 'Niño usando una tableta.',
+      },
+    ],
+  },
+];
+
+const enGroups: Group[] = [
+  {
+    id: 'comunicacion',
+    need: 'Communicate better',
+    title: 'Communication',
+    intro:
+      'In this section you will find two approaches that support people with Autism Spectrum Disorder (ASD) and help them improve their communication and their relationships with the people around them. Take a look!',
+    links: [
+      {
+        title: 'Augmentative and Alternative Communication (AAC)',
+        href: '/recursos/comunicacion-caa',
+        text: 'A non-directive approach for when people need ways other than speech to communicate with the world around them.',
+        image: caa,
+        alt: 'A teacher and a child using a communication tablet.',
+      },
+      {
+        title: 'Pragmatic Communication',
+        href: '/recursos/comunicacion-pragmatica',
+        text: 'Finding the implied, hidden or ambiguous meanings in communication.',
+        image: pragmatica,
+        alt: 'Children and adults from the foundation posing outdoors with an “Autismo TEApoyamos” photo frame.',
+      },
+    ],
+  },
+  {
+    id: 'emociones',
+    need: 'Understand how we feel',
+    title: 'Emotions',
+    links: [
+      {
+        title: 'Recognize emotions',
+        href: '/recursos/emociones',
+        text: 'A set of emotions, carefully chosen so they are easy to recognize, each with a description.',
+        image: emociones,
+        alt: 'A smiling boy with his arms up, on a light blue background.',
+      },
+      {
+        title: 'Situations and emotions',
+        href: '/recursos/situaciones',
+        text: 'Everyday situations where you can name feelings and find practical ways to handle them.',
+        image: situaciones,
+        alt: 'A girl and a man giving each other a high five, on an orange background.',
+      },
+    ],
+  },
+  {
+    id: 'aprendizaje',
+    need: 'Know how they learn',
+    title: 'Learning',
+    links: [
+      {
+        title: 'Learning styles',
+        href: '/recursos/estilos-de-aprendizaje',
+        text: 'A space for parents who want to share their own experiences of their children’s learning.',
+        image: estilos,
+        alt: 'A father and son giving each other a high five on a sofa.',
+      },
+    ],
+  },
+  {
+    id: 'en-casa',
+    need: 'Play and learn at home',
+    title: 'Things to do at home',
+    links: [
+      {
+        title: 'Activities',
+        href: '/recursos/actividades',
+        text: 'Eleven activities to develop communication, motor and social skills: puzzles, pictograms, bingo, puppets and more.',
+        image: actividades,
+        alt: 'Families from the foundation posing outdoors with an “Autismo TEApoyamos” photo frame.',
+      },
+      {
+        title: 'Learning materials',
+        href: '/recursos/material-didactico',
+        text: 'Activities and downloadable content, such as templates, that you can use at home.',
+        image: material,
+        alt: 'Children’s hands handling cardboard shapes on a green table.',
+      },
+    ],
+  },
+  {
+    id: 'videos-y-apps',
+    need: 'Watch videos and use apps',
+    title: 'Videos and apps',
+    links: [
+      {
+        title: 'Videos',
+        href: '/recursos/videos',
+        text: 'Educational videos with activities and information to guide and improve learning at home.',
+        image: videos,
+        alt: 'A woman and a child playing with toys on a rug.',
+      },
+      {
+        title: 'Apps and digital products',
+        href: '/recursos/apps',
+        text: 'Free and paid apps from different platforms, so children and young people can enjoy learning.',
+        image: apps,
+        alt: 'A boy using a tablet.',
+      },
+    ],
+  },
+];
+
+const es = {
+  groups: esGroups,
+  title: 'Recursos para familias',
+  lead: 'El espacio de herramientas ofrece diversas actividades que se pueden realizar en casa para mejorar el desarrollo de las habilidades comunicativas, motrices y sociales en los niños, niñas y jóvenes con TEA.',
+  heading: '¡Construye nuevas experiencias!',
+  intro:
+    'Podrán encontrar vídeos tutoriales que orientarán a crear e implementar juegos que estimulan sus habilidades.',
+  needToday: '¿Qué necesitas hoy?',
+  groupNav: 'Ir a un grupo de recursos',
+};
+const en: typeof es = {
+  groups: enGroups,
+  title: 'Resources for families',
+  lead: 'This toolbox offers activities you can do at home to help children and young people with ASD develop their communication, motor and social skills.',
+  heading: 'Build new experiences!',
+  intro: 'You will find video tutorials that show you how to create and play games that build their skills.',
+  needToday: 'What do you need today?',
+  groupNav: 'Go to a group of resources',
+};
+const t = { es, en }[lang];
+const groups = t.groups.map((g) => ({ ...g, links: g.links.map((l) => ({ ...l, href: localize(l.href, lang) })) }));
+---
+
+<Page
+  title={t.title}
+  lead={t.lead}
+  section="/recursos"
+>
+  <p class="mb-12 max-w-3xl text-lg leading-relaxed">
+    <strong class="block text-2xl">{t.heading}</strong>
+    <span class="mt-2 block text-muted">{t.intro}</span>
+  </p>
+
+  <div class="only-a">
+    <DocLayout chapters={groups.map((g) => ({ id: `re-a-${g.id}`, title: g.title }))}>
+      {
+        groups.map((g, i) => (
+          <Chapter id={`re-a-${g.id}`} n={i + 1} title={g.title}>
+            {g.intro && <p class="mt-4 max-w-[68ch] leading-relaxed text-muted">{g.intro}</p>}
+            <ul class="mt-8 border-t border-line">
+              {g.links.map((l) => (
+                <li class="group relative grid items-center gap-5 border-b border-line py-5 sm:grid-cols-[10rem_1fr_auto]">
+                  <Photo src={l.image} alt={l.alt} class="aspect-[3/2]" sizes="10rem" />
+                  <span>
+                    <a href={l.href} class="text-xl font-bold text-ink no-underline after:absolute after:inset-0 group-hover:text-primary">
+                      {l.title}
+                    </a>
+                    <span class="mt-1 block leading-relaxed text-muted">{l.text}</span>
+                  </span>
+                  <Icon name="arrow-right" class="hidden size-6 text-primary sm:inline-flex" />
+                </li>
+              ))}
+            </ul>
+          </Chapter>
+        ))
+      }
+    </DocLayout>
+  </div>
+
+  <div class="only-b">
+    <h2 class="text-[clamp(1.6rem,3vw,2.2rem)]">{t.needToday}</h2>
+    <ul class="mt-6 flex flex-wrap gap-2" aria-label={t.groupNav}>
+      {
+        groups.map((g) => (
+          <li>
+            <a
+              href={`#re-b-${g.id}`}
+              class="inline-flex min-h-11 items-center rounded-full border border-line-strong px-4 font-semibold text-ink no-underline hover:border-primary hover:text-primary"
+            >
+              {g.need}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    {
+      groups.map((g) => (
+        <section id={`re-b-${g.id}`} aria-labelledby={`re-b-${g.id}-t`} class="reveal mt-16">
+          <p class="font-semibold text-primary">{g.need}</p>
+          <h2 id={`re-b-${g.id}-t`} class="mt-1 text-[clamp(1.5rem,2.6vw,2rem)]">
+            {g.title}
+          </h2>
+          <ul class="mt-6 grid gap-4 md:grid-cols-2">
+            {g.links.map((l) => (
+              <li>
+                <a href={l.href} class="action-card grid h-full grid-cols-[6rem_1fr] items-start gap-5 rounded-theme-lg border border-line bg-bg p-4 text-ink no-underline">
+                  <Photo src={l.image} alt="" class="aspect-square" sizes="6rem" />
+                  <span>
+                    <span class="block text-lg font-bold">{l.title}</span>
+                    <span class="mt-1 line-clamp-3 block text-[0.95rem] leading-snug text-muted">{l.text}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+
+  <div class="only-c">
+    <ul class="bento">
+      {
+        groups
+          .flatMap((g) => g.links.map((l) => ({ ...l, group: g.title })))
+          .map((l, i) => (
+            <li class:list={['tile reveal', i === 0 && 'sm:col-span-2 sm:row-span-2']}>
+              <a href={l.href} class="tile-link gap-4">
+                <Photo src={l.image} alt={l.alt} class="aspect-[16/9]" sizes="(min-width: 1024px) 40vw, 100vw" />
+                <span>
+                  <span class="block text-sm font-semibold text-primary">{l.group}</span>
+                  <span class="mt-1 block text-xl font-bold">{l.title}</span>
+                  <span class="mt-2 line-clamp-3 block leading-snug text-muted">{l.text}</span>
+                </span>
+              </a>
+            </li>
+          ))
+      }
+    </ul>
+  </div>
+</Page>

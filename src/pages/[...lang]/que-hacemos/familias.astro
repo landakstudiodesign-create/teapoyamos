@@ -1,0 +1,261 @@
+---
+export { getStaticPaths } from '../../../lib/i18n';
+
+import familiesPhoto from '../../../assets/wix/inicio/hero-grupo-familias-pancarta-teapoyamos.jpeg';
+import Icon from '../../../components/Icon.astro';
+import Accordion from '../../../components/options/Accordion.astro';
+import Chapter from '../../../components/options/Chapter.astro';
+import DocLayout from '../../../components/options/DocLayout.astro';
+import Photo from '../../../components/Photo.astro';
+import { foundation } from '../../../data/foundation';
+import { site } from '../../../data/site';
+import Page from '../../../layouts/Page.astro';
+import { getLang, localize } from '../../../lib/i18n';
+import type { IconName } from '../../../lib/icons';
+
+const lang = getLang(Astro.url);
+const { legalFramework } = foundation[lang];
+
+const es = {
+  title: 'Acompañamiento a familias',
+  lead: 'Orientación sobre derechos, acompañamiento en el PIAR y mediación con el colegio, para personas autistas y con otras condiciones del neurodesarrollo y sus familias, a lo largo de toda la vida.',
+  photoAlt:
+    'Familias, niñas, niños y equipo de TEApoyamos al aire libre con la pancarta Fundación TEApoyamos, Proyectos de vida para la neurodiversidad.',
+  support: [
+    {
+      title: 'Red de apoyo',
+      text: 'Encuentros entre familias, formación y acompañamiento. Nacimos así en 2017 y seguimos siéndolo.',
+      icon: 'users-three',
+    },
+    {
+      title: 'Orientación sobre derechos',
+      text: 'Qué dice la ley, qué te corresponde y cómo exigirlo, desde el modelo social de la discapacidad.',
+      icon: 'scales',
+    },
+    {
+      title: 'Acompañamiento en el PIAR',
+      text: 'El Plan Individual de Ajustes Razonables es obligatorio. Te ayudamos a que no sea solo un papel firmado.',
+      icon: 'student',
+    },
+    {
+      title: 'Mediación con el colegio',
+      text: 'Cupos negados, ajustes que no se aplican, decisiones que se toman sin escuchar a la persona: buscamos acuerdos.',
+      icon: 'chat-circle-dots',
+    },
+  ] as { title: string; text: string; icon: IconName }[],
+  legalIntro:
+    'Entre la norma y el aula sigue habiendo una distancia que las familias conocen bien. Conocer la ley es el primer paso para acortarla.',
+  chOffer: 'Qué ofrecemos',
+  chLegal: 'Marco legal',
+  chContact: 'Contacto',
+  legalTitle: 'El marco legal está de tu lado',
+  legalCaption: 'Normas sobre inclusión y discapacidad',
+  colLaw: 'Norma',
+  colWhat: 'Qué establece',
+  lawsGuide: 'Guía de leyes y decretos',
+  contactTitle: 'Cuéntanos tu caso',
+  contactText: 'Escríbenos por WhatsApp. Te orientamos y, si lo necesitas, te conectamos con la red.',
+  stepsTitle: 'Así te acompañamos, paso a paso',
+  rightsTitle: 'Tus derechos, en corto',
+  helpTitle: '¿Necesitas ayuda ahora?',
+  helpText: 'Escríbenos. Te orientamos y, si lo necesitas, te conectamos con la red.',
+  helpButton: 'Escríbenos por WhatsApp',
+  resources: 'Recursos para el día a día',
+  onBlog: 'En el blog',
+};
+const en: typeof es = {
+  title: 'Support for families',
+  lead: 'Guidance on rights, support with the PIAR and mediation with the school, for autistic people, people with other neurodevelopmental conditions and their families, at every stage of life.',
+  photoAlt:
+    'Families, children and the TEApoyamos team outdoors with the banner “Fundación TEApoyamos, Proyectos de vida para la neurodiversidad” (life projects for neurodiversity).',
+  support: [
+    {
+      title: 'Support network',
+      text: 'Meetings between families, training and support. That is how we began in 2017, and it is still who we are.',
+      icon: 'users-three',
+    },
+    {
+      title: 'Guidance on rights',
+      text: 'What the law says, what you are entitled to and how to claim it, based on the social model of disability.',
+      icon: 'scales',
+    },
+    {
+      title: 'Support with the PIAR',
+      text: 'The PIAR (individual reasonable-adjustments plan) is required by law. We help make sure it is more than a signed piece of paper.',
+      icon: 'student',
+    },
+    {
+      title: 'Mediation with the school',
+      text: 'Refused enrollment, adjustments that are not applied, decisions made without listening to the person: we look for agreements.',
+      icon: 'chat-circle-dots',
+    },
+  ],
+  legalIntro:
+    'Families know there is still a gap between the law and the classroom. Knowing the law is the first step to closing it.',
+  chOffer: 'What we offer',
+  chLegal: 'Legal framework',
+  chContact: 'Contact',
+  legalTitle: 'The law is on your side',
+  legalCaption: 'Laws on inclusion and disability',
+  colLaw: 'Law',
+  colWhat: 'What it establishes',
+  lawsGuide: 'Guide to laws and decrees',
+  contactTitle: 'Tell us about your situation',
+  contactText: 'Write to us on WhatsApp. We will guide you and, if you need it, connect you with the network.',
+  stepsTitle: 'How we support you, step by step',
+  rightsTitle: 'Your rights, in short',
+  helpTitle: 'Need help now?',
+  helpText: 'Write to us. We will guide you and, if you need it, connect you with the network.',
+  helpButton: 'Message us on WhatsApp',
+  resources: 'Resources for everyday life',
+  onBlog: 'On the blog',
+};
+const t = { es, en }[lang];
+const legalItems = legalFramework.map((l) => ({ title: l.name, text: l.text }));
+---
+
+<Page title={t.title} lead={t.lead} section="/que-hacemos">
+  <div class="only-a">
+    <DocLayout
+      chapters={[
+        { id: 'fa-a-ofrecemos', title: t.chOffer },
+        { id: 'fa-a-marco', title: t.chLegal },
+        { id: 'fa-a-contacto', title: t.chContact },
+      ]}
+    >
+      <Chapter id="fa-a-ofrecemos" n={1} title={t.chOffer}>
+        <Photo src={familiesPhoto} alt={t.photoAlt} class="mt-8 aspect-[16/9]" />
+        <dl class="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2">
+          {
+            t.support.map((s) => (
+              <div class="border-t border-line pt-4">
+                <dt class="text-xl font-bold">{s.title}</dt>
+                <dd class="mt-2 leading-relaxed text-muted">{s.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </Chapter>
+      <Chapter id="fa-a-marco" n={2} title={t.legalTitle}>
+        <p class="mt-6 max-w-[68ch] text-lg leading-relaxed text-muted">{t.legalIntro}</p>
+        <table class="mt-8 w-full border-collapse text-left">
+          <caption class="sr-only">{t.legalCaption}</caption>
+          <thead>
+            <tr class="border-b-2 border-ink">
+              <th scope="col" class="py-3 pr-6">{t.colLaw}</th>
+              <th scope="col" class="py-3">{t.colWhat}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              legalFramework.map((l) => (
+                <tr class="border-b border-line">
+                  <th scope="row" class="py-4 pr-6 align-top font-semibold">
+                    {l.name}
+                  </th>
+                  <td class="py-4 text-muted">{l.text}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <a href={localize('/blog/leyes-y-decretos', lang)} class="mt-6 inline-flex items-center gap-2 font-semibold text-primary">
+          {t.lawsGuide} <Icon name="arrow-right" />
+        </a>
+      </Chapter>
+      <Chapter id="fa-a-contacto" n={3} title={t.contactTitle}>
+        <p class="mt-6 max-w-[60ch] text-lg text-muted">
+          {t.contactText}
+        </p>
+        <a href={site.whatsapp} class="btn btn-primary mt-6"><Icon name="whatsapp-logo" /> {site.phone}</a>
+      </Chapter>
+    </DocLayout>
+  </div>
+
+  <div class="only-b">
+    <div class="grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:items-start">
+      <div>
+        <h2 class="text-[clamp(1.6rem,3vw,2.2rem)]">{t.stepsTitle}</h2>
+        <ol class="mt-8 grid gap-4">
+          {
+            t.support.map((s, i) => (
+              <li class="reveal grid grid-cols-[auto_1fr] gap-5 rounded-theme-lg border border-line p-6">
+                <span class="num grid size-10 place-items-center rounded-full bg-primary font-bold text-on-primary">
+                  {i + 1}
+                </span>
+                <span>
+                  <strong class="block text-xl">{s.title}</strong>
+                  <span class="mt-1 block leading-relaxed text-muted">{s.text}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+
+        <section aria-labelledby="fa-b-derechos" class="mt-16">
+          <h2 id="fa-b-derechos" class="text-[clamp(1.6rem,3vw,2.2rem)]">{t.rightsTitle}</h2>
+          <p class="mt-3 mb-6 text-muted">{t.legalIntro}</p>
+          <Accordion items={legalItems} />
+        </section>
+      </div>
+
+      <aside class="rounded-theme-lg bg-surface p-7 lg:sticky lg:top-28" aria-labelledby="fa-b-ayuda">
+        <span class="tile-icon"><Icon name="whatsapp-logo" class="size-6" /></span>
+        <h2 id="fa-b-ayuda" class="mt-5 text-2xl">{t.helpTitle}</h2>
+        <p class="mt-2 text-muted">{t.helpText}</p>
+        <a href={site.whatsapp} class="btn btn-primary mt-6 w-full justify-center">
+          <Icon name="whatsapp-logo" /> {t.helpButton}
+        </a>
+        <a href={localize('/recursos', lang)} class="mt-4 inline-flex items-center gap-2 font-semibold text-primary">
+          {t.resources} <Icon name="arrow-right" />
+        </a>
+      </aside>
+    </div>
+  </div>
+
+  <div class="only-c">
+    <ul class="bento">
+      <li class="tile tile-media reveal sm:col-span-2 sm:row-span-2">
+        <Photo src={familiesPhoto} alt={t.photoAlt} class="size-full min-h-72" sizes="(min-width: 1024px) 50vw, 100vw" />
+      </li>
+      {
+        t.support.map((s) => (
+          <li class="tile reveal">
+            <span class="tile-icon">
+              <Icon name={s.icon} class="size-6" />
+            </span>
+            <h2 class="mt-5 text-xl">{s.title}</h2>
+            <p class="mt-2 leading-snug text-muted">{s.text}</p>
+          </li>
+        ))
+      }
+      <li class="tile tile-soft reveal sm:col-span-2">
+        <p class="text-sm font-semibold text-primary">{t.legalTitle}</p>
+        <dl class="mt-3 grid gap-3">
+          {
+            legalFramework.map((l) => (
+              <div>
+                <dt class="font-bold">{l.name}</dt>
+                <dd class="text-muted">{l.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </li>
+      <li class="tile reveal">
+        <a href={site.whatsapp} class="tile-link">
+          <span class="tile-icon"><Icon name="whatsapp-logo" class="size-6" /></span>
+          <span class="mt-auto pt-6 text-xl font-bold">{t.contactTitle}</span>
+          <span class="mt-1 text-muted">WhatsApp {site.phone}</span>
+        </a>
+      </li>
+      <li class="tile reveal">
+        <a href={localize('/blog/leyes-y-decretos', lang)} class="tile-link">
+          <span class="tile-icon"><Icon name="book-open-text" class="size-6" /></span>
+          <span class="mt-auto pt-6 text-xl font-bold">{t.lawsGuide}</span>
+          <span class="mt-1 text-muted">{t.onBlog}</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</Page>

@@ -1,6 +1,10 @@
 ---
 import { site } from '../data/site';
+import { getLang, localize, ui } from '../lib/i18n';
 import Icon from './Icon.astro';
+
+const lang = getLang(Astro.url);
+const t = ui[lang];
 
 const socials = [
   {
@@ -27,8 +31,8 @@ const socials = [
 ] as const;
 ---
 
-<nav aria-label="Redes sociales" class="social-rail">
-  <span class="social-rail-title" aria-hidden="true">Síguenos</span>
+<nav aria-label={t.socialNav} class="social-rail">
+  <span class="social-rail-title" aria-hidden="true">{t.follow}</span>
   {
     socials.map((s) => (
       <a href={s.href} target="_blank" rel="noopener noreferrer" title={s.hint} style={`--brand: ${s.color}`}>
@@ -40,10 +44,10 @@ const socials = [
 </nav>
 
 <a
-  href="/apoyanos"
+  href={localize('/apoyanos', lang)}
   class="fixed right-4 bottom-4 z-30 inline-flex h-12 items-center gap-2 rounded-full bg-accent px-5 font-bold text-on-accent shadow-[0_4px_14px_rgb(0_0_0/0.14)] sm:right-6 sm:bottom-6"
 >
-  <Icon name="hand-heart" class="size-6" /> Apóyanos
+  <Icon name="hand-heart" class="size-6" /> {t.support}
 </a>
 
 <style>

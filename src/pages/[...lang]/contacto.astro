@@ -1,0 +1,139 @@
+---
+export { getStaticPaths } from '../../lib/i18n';
+
+import childPhoto from '../../assets/wix/contacto/nino-marco-teapoyamos.png';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import { site } from '../../data/site';
+import Page from '../../layouts/Page.astro';
+import { getLang } from '../../lib/i18n';
+
+const lang = getLang(Astro.url);
+
+const es = {
+  title: '¿Cómo podemos apoyarte?',
+  lead: 'Escríbenos. Respondemos a familias, colegios, profesionales e instituciones.',
+  name: 'Nombre completo',
+  email: 'Correo electrónico',
+  profile: 'Te escribo como',
+  profiles: ['Familia o cuidador', 'Colegio o institución', 'Profesional', 'Universidad o aliado'],
+  message: 'Cuéntanos',
+  send: 'Enviar',
+  demo: 'Formulario de demostración: aún no envía mensajes.',
+  photoAlt:
+    'Un niño sonriente sostiene un marco con la palabra TEApoyamos frente a una pared con el logo de la fundación.',
+  management: 'gerencia',
+  invalid: 'Revisa los campos: nombre, un correo válido y tu mensaje son necesarios.',
+  demoSent:
+    'Esta es una versión de demostración: el mensaje no se envió. En el sitio final llegará al correo de la fundación.',
+};
+
+const en: typeof es = {
+  title: 'How can we support you?',
+  lead: 'Write to us. We answer families, schools, professionals and institutions.',
+  name: 'Full name',
+  email: 'Email',
+  profile: 'I am writing as',
+  profiles: ['Family member or caregiver', 'School or institution', 'Professional', 'University or ally'],
+  message: 'Tell us more',
+  send: 'Send',
+  demo: 'Demo form: it does not send messages yet.',
+  photoAlt: 'A smiling boy holds a frame with the word TEApoyamos in front of a wall with the foundation’s logo.',
+  management: 'management',
+  invalid: 'Please check the fields: your name, a valid email and your message are required.',
+  demoSent:
+    'This is a demo version: your message was not sent. On the final site it will go to the foundation’s email.',
+};
+
+const t = { es, en }[lang];
+
+const fieldClass =
+  'mt-2 block w-full rounded-theme border border-line bg-surface px-4 py-3 text-ink placeholder:text-muted focus:border-primary focus:outline-2 focus:outline-offset-0 focus:outline-primary';
+---
+
+<Page title={t.title} lead={t.lead}>
+  <div class="grid gap-14 lg:grid-cols-[1.2fr_1fr]">
+    <form class="grid gap-6" data-demo-form data-invalid={t.invalid} data-sent={t.demoSent} novalidate>
+      <div>
+        <label for="nombre" class="font-semibold">{t.name}</label>
+        <input id="nombre" name="nombre" type="text" autocomplete="name" required class={fieldClass} />
+      </div>
+      <div>
+        <label for="correo" class="font-semibold">{t.email}</label>
+        <input id="correo" name="correo" type="email" autocomplete="email" required class={fieldClass} />
+      </div>
+      <fieldset>
+        <legend class="font-semibold">{t.profile}</legend>
+        <div class="mt-3 flex flex-wrap gap-2">
+          {
+            t.profiles.map((label, i) => (
+              <label class="cursor-pointer">
+                <input type="radio" name="perfil" value={label} checked={i === 0} class="peer sr-only" />
+                <span class="block rounded-theme border border-line px-4 py-2 peer-checked:border-primary peer-checked:bg-primary peer-checked:text-on-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary">
+                  {label}
+                </span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+      <div>
+        <label for="mensaje" class="font-semibold">{t.message}</label>
+        <textarea id="mensaje" name="mensaje" rows="6" required class={fieldClass}></textarea>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <button type="submit" class="btn btn-primary cursor-pointer">{t.send} <Icon name="arrow-right" /></button>
+        <p class="text-sm text-muted">{t.demo}</p>
+      </div>
+      <p role="status" class="hidden rounded-theme bg-soft px-4 py-3" data-form-status></p>
+    </form>
+
+    <aside class="grid content-start gap-8">
+      <Photo
+        src={childPhoto}
+        alt={t.photoAlt}
+        class="aspect-[4/3]"
+      />
+      <ul class="grid gap-4 text-lg">
+        <li>
+          <a href={site.whatsapp} class="inline-flex items-center gap-3 font-semibold text-primary">
+            <Icon name="whatsapp-logo" class="size-6" /> WhatsApp {site.phone}
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${site.email}`} class="inline-flex items-center gap-3 text-ink">
+            <Icon name="envelope-simple" class="size-6" /> {site.email}
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${site.managementEmail}`} class="inline-flex items-center gap-3 text-ink">
+            <Icon name="envelope-simple" class="size-6" /> {site.managementEmail} <span class="text-muted">({t.management})</span>
+          </a>
+        </li>
+        <li class="inline-flex items-center gap-3"><Icon name="map-pin" class="size-6" /> {site.location}</li>
+      </ul>
+      <div class="flex gap-3">
+        <a href={site.instagram} class="btn btn-ghost text-primary"><Icon name="instagram-logo" /> Instagram</a>
+        <a href={site.facebook} class="btn btn-ghost text-primary"><Icon name="facebook-logo" /> Facebook</a>
+      </div>
+    </aside>
+  </div>
+</Page>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-demo-form]');
+  const status = document.querySelector<HTMLElement>('[data-form-status]');
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!status) return;
+    status.hidden = false;
+    status.classList.remove('hidden');
+    if (!form.checkValidity()) {
+      status.textContent = form.dataset.invalid ?? '';
+      form.querySelector<HTMLElement>(':invalid')?.focus();
+      return;
+    }
+    status.textContent = form.dataset.sent ?? '';
+  });
+</script>

@@ -1,13 +1,17 @@
 ---
 import { allies } from '../../data/allies';
+import { getLang, localize } from '../../lib/i18n';
+
+const lang = getLang(Astro.url);
+const label = { es: 'Aliados', en: 'Partners' }[lang];
 ---
 
-<ul class="mt-8 flex flex-wrap gap-x-3 gap-y-3" aria-label="Aliados">
+<ul class="mt-8 flex flex-wrap gap-x-3 gap-y-3" aria-label={label}>
   {
-    allies.map((ally) => (
+    allies(lang).map((ally) => (
       <li>
         <a
-          href="/quienes-somos/aliados"
+          href={localize('/quienes-somos/aliados', lang)}
           title={ally.name}
           class="ally-chip block rounded-theme border border-line bg-bg px-4 py-2.5 font-semibold text-ink no-underline hover:border-primary hover:text-primary"
         >

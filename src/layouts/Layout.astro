@@ -4,7 +4,8 @@ import FloatingActions from '../components/FloatingActions.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import ThemeBar from '../components/ThemeBar.astro';
-import { site } from '../data/site';
+import { site, siteText } from '../data/site';
+import { getLang, switchLang, ui } from '../lib/i18n';
 import '../styles/global.css';
 
 interface Props {
@@ -12,12 +13,18 @@ interface Props {
   description?: string;
 }
 
-const { title, description = site.description } = Astro.props;
-const fullTitle = title ? `${title} · ${site.name}` : site.title;
+const lang = getLang(Astro.url);
+const t = ui[lang];
+const { title, description = siteText[lang].description } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : siteText[lang].title;
+const alternates = [
+  { hreflang: 'es', href: new URL(switchLang(Astro.url.pathname, 'es'), Astro.site) },
+  { hreflang: 'en', href: new URL(switchLang(Astro.url.pathname, 'en'), Astro.site) },
+];
 ---
 
 <!doctype html>
-<html lang="es-CO" data-layout="a" data-calm="off">
+<html lang={lang === 'es' ? 'es-CO' : 'en'} data-layout="a" data-calm="off">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -36,6 +43,20 @@ const fullTitle = title ? `${title} · ${site.name}` : site.title;
           if (localStorage.getItem('calma') === '1') root.dataset.calm = 'on';
         } catch {}
         if (valid.includes(option)) root.dataset.layout = option;
+
+        let lang = null;
+        try {
+          lang = localStorage.getItem('lang');
+        } catch {}
+        if (lang !== 'es' && lang !== 'en' && !/bot|crawl|spider|lighthouse/i.test(navigator.userAgent)) {
+          const preferred = (navigator.languages || [navigator.language]).map((l) => l.slice(0, 2).toLowerCase());
+          lang = preferred.find((l) => l === 'es' || l === 'en') || 'es';
+        }
+        const path = location.pathname;
+        const onEnglish = /^\/en(\/|$)/.test(path);
+        const rest = location.search + location.hash;
+        if (lang === 'en' && !onEnglish) location.replace(`/en${path === '/' ? '' : path}${rest}`);
+        else if (lang === 'es' && onEnglish) location.replace(`${path.replace(/^\/en/, '') || '/'}${rest}`);
       })();
     </script>
     <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
@@ -46,13 +67,15 @@ const fullTitle = title ? `${title} · ${site.name}` : site.title;
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es_CO" />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_CO' : 'en_US'} />
     <meta property="og:site_name" content="Fundación TEApoyamos" />
     <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
     <meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Familias de la red TEApoyamos con la pancarta de la fundación." />
+    <meta property="og:image:alt" content={t.ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <Font cssVariable="--font-figtree" preload />
   </head>
@@ -62,7 +85,7 @@ const fullTitle = title ? `${title} · ${site.name}` : site.title;
       href="#contenido"
       class="sr-only z-50 bg-primary px-4 py-2 text-on-primary focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
     >
-      Saltar al contenido
+      {t.skip}
     </a>
     <ThemeBar />
     <Header />

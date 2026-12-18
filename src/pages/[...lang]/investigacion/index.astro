@@ -1,0 +1,330 @@
+---
+export { getStaticPaths } from '../../../lib/i18n';
+
+import { Image } from 'astro:assets';
+import auditorium from '../../../assets/wix/investigacion/grupo-auditorio-chatgpt.png';
+import auditoriumIcesi from '../../../assets/wix/investigacion/grupo-auditorio-icesi-chatgpt.png';
+import professionals from '../../../assets/wix/investigacion/grupo-profesionales-chatgpt.png';
+import meeting from '../../../assets/wix/investigacion/grupo-reunion-image6.png';
+import Icon from '../../../components/Icon.astro';
+import Accordion from '../../../components/options/Accordion.astro';
+import ActionCards from '../../../components/options/ActionCards.astro';
+import Chapter from '../../../components/options/Chapter.astro';
+import DocLayout from '../../../components/options/DocLayout.astro';
+import { foundation } from '../../../data/foundation';
+import Page from '../../../layouts/Page.astro';
+import { getLang, localize } from '../../../lib/i18n';
+import type { IconName } from '../../../lib/icons';
+
+const lang = getLang(Astro.url);
+const { researchLines } = foundation[lang];
+
+const es = {
+  title: 'Centro de Investigación e Innovación Social TEApoyamos (CIIS)',
+  lead: 'Impulsamos investigación e innovación social en autismo, neurodiversidad, comunicación aumentativa y alternativa, e inclusión educativa y laboral, en alianza con universidades y organismos de cooperación, para generar conocimiento que mejore la calidad de vida de las personas con autismo y sus familias.',
+  galleryAlts: [
+    'Reunión de trabajo: adultos sentados y de pie en un salón.',
+    'Grupo numeroso en un auditorio con banderas y una pantalla de proyección.',
+    'Grupo grande sobre el escenario de un auditorio de la Universidad Icesi.',
+    'Grupo de profesionales en un espacio interior; una persona en silla de ruedas.',
+  ],
+  about: [
+    'El Centro de Investigación e Innovación Social TEApoyamos (CIIS) es el órgano permanente de la Fundación encargado de planear, ejecutar y articular las actividades de investigación científica, desarrollo tecnológico, innovación, transferencia y apropiación social del conocimiento.',
+    'Su objeto es generar, validar, transferir y apropiar conocimiento en los campos del cuidado, la discapacidad, la neurodiversidad, la salud y la inclusión, articulando la capacidad científica de la Fundación con universidades, centros de investigación, comunidades, entidades públicas y privadas y organismos de cooperación.',
+  ],
+  ethics:
+    'Toda investigación con personas, comunidades o datos se somete a la aprobación de un comité de ética en investigación, y observa el consentimiento y asentimiento informados, las salvaguardas de capacidad jurídica y el enfoque diferencial y étnico.',
+  aincu:
+    'El grupo Autonomía y apoyos, Inclusión, Neurodivergencia y Cuidado (AINCU) genera, valida y transfiere conocimiento e intervenciones basadas en evidencia para la inclusión, la autonomía, el cuidado y el ejercicio de derechos de las personas con discapacidad y neurodivergencias, y de sus familias y cuidadoras, a lo largo del curso de vida. Registrado ante el Ministerio de Ciencia, Tecnología e Innovación.',
+  partner:
+    'Buscamos alianzas con universidades, centros de investigación, organizaciones sociales y organismos de cooperación para desarrollar investigación conjunta, co-avales de grupo y proyectos de innovación social.',
+  actions: [
+    {
+      title: 'Proponer una alianza',
+      text: 'Investigación conjunta, co-avales de grupo o proyectos de innovación social.',
+      href: '/contacto',
+      icon: 'envelope-simple',
+      cta: 'Escríbenos',
+    },
+    {
+      title: 'Grupo AINCU',
+      text: 'El grupo registrado en MinCiencias, sus líneas e integrantes.',
+      href: '/investigacion/aincu',
+      icon: 'flask',
+      cta: 'Ver el grupo',
+    },
+    {
+      title: 'Producción y participaciones',
+      text: 'Investigaciones, tesis, ponencias y programas desde 2017.',
+      href: '/investigacion/produccion',
+      icon: 'book-open-text',
+      cta: 'Ver la producción',
+    },
+    {
+      title: 'Proyectos',
+      text: 'El registro de proyectos de la fundación.',
+      href: '/investigacion/proyectos',
+      icon: 'calendar-blank',
+      cta: 'Ver proyectos',
+    },
+  ] as { title: string; text: string; href: string; icon: IconName; cta: string }[],
+  chWhat: 'Qué es el CIIS',
+  chWhatTitle: '¿Qué es el CIIS?',
+  chEthics: 'Ética e integridad',
+  chAincu: 'Grupo AINCU',
+  chAincuTitle: 'Grupo de investigación AINCU',
+  chGallery: 'Galería',
+  chPartners: 'Alianzas',
+  workWithUs: 'Trabaja con nosotros',
+  moreAincu: 'Más sobre el grupo AINCU',
+  aiGenerated: 'Generada con IA',
+  proposePartner: 'Proponer una alianza',
+  seeProduction: 'Ver producción',
+  lookingFor: '¿Qué buscas?',
+  inBrief: 'El CIIS en pocas palabras',
+  linesTitle: 'Líneas de investigación del grupo AINCU',
+  writeUs: 'Escríbenos',
+  aincuLabel: 'Grupo AINCU · MinCiencias',
+  ethicsLabel: 'Ética',
+};
+const en: typeof es = {
+  title: 'TEApoyamos Center for Research and Social Innovation (CIIS)',
+  lead: 'We promote research and social innovation in autism, neurodiversity, augmentative and alternative communication (AAC), and inclusion in education and work. We partner with universities and international cooperation agencies to create knowledge that improves the quality of life of autistic people and their families.',
+  galleryAlts: [
+    'A work meeting: adults sitting and standing in a room.',
+    'A large group in an auditorium with flags and a projection screen.',
+    'A large group on the stage of an auditorium at Universidad Icesi.',
+    'A group of professionals in an indoor space; one person is in a wheelchair.',
+  ],
+  about: [
+    'The TEApoyamos Center for Research and Social Innovation (CIIS) is the Foundation’s permanent body for planning, carrying out and coordinating scientific research, technological development, innovation, knowledge transfer and the social uptake of knowledge.',
+    'Its purpose is to create, test, share and put into practice knowledge on care, disability, neurodiversity, health and inclusion. It connects the Foundation’s research capacity with universities, research centers, communities, public and private organizations and international cooperation agencies.',
+  ],
+  ethics:
+    'All research involving people, communities or data must be approved by a research ethics committee. It follows informed consent and assent, safeguards for legal capacity, and a differential and ethnic approach.',
+  aincu:
+    'The AINCU group (Autonomía y apoyos, Inclusión, Neurodivergencia y Cuidado: autonomy and supports, inclusion, neurodivergence and care) creates, tests and shares evidence-based knowledge and interventions. Its aim is the inclusion, autonomy, care and rights of people with disabilities and neurodivergent people, and of their families and caregivers, across the lifespan. It is registered with Colombia’s Ministry of Science, Technology and Innovation (MinCiencias).',
+  partner:
+    'We seek partnerships with universities, research centers, social organizations and international cooperation agencies for joint research, joint group endorsements and social innovation projects.',
+  actions: [
+    {
+      title: 'Propose a partnership',
+      text: 'Joint research, joint group endorsements or social innovation projects.',
+      href: '/contacto',
+      icon: 'envelope-simple',
+      cta: 'Write to us',
+    },
+    {
+      title: 'AINCU group',
+      text: 'The group registered with MinCiencias, its research lines and members.',
+      href: '/investigacion/aincu',
+      icon: 'flask',
+      cta: 'See the group',
+    },
+    {
+      title: 'Research output and participation',
+      text: 'Research, theses, conference talks and programs since 2017.',
+      href: '/investigacion/produccion',
+      icon: 'book-open-text',
+      cta: 'See our output',
+    },
+    {
+      title: 'Projects',
+      text: 'The foundation’s record of projects.',
+      href: '/investigacion/proyectos',
+      icon: 'calendar-blank',
+      cta: 'See projects',
+    },
+  ],
+  chWhat: 'What the CIIS is',
+  chWhatTitle: 'What is the CIIS?',
+  chEthics: 'Ethics and integrity',
+  chAincu: 'AINCU group',
+  chAincuTitle: 'AINCU research group',
+  chGallery: 'Gallery',
+  chPartners: 'Partnerships',
+  workWithUs: 'Work with us',
+  moreAincu: 'More about the AINCU group',
+  aiGenerated: 'AI-generated',
+  proposePartner: 'Propose a partnership',
+  seeProduction: 'See our output',
+  lookingFor: 'What are you looking for?',
+  inBrief: 'The CIIS in brief',
+  linesTitle: 'AINCU research lines',
+  writeUs: 'Write to us',
+  aincuLabel: 'AINCU group · MinCiencias',
+  ethicsLabel: 'Ethics',
+};
+const t = { es, en }[lang];
+
+const gallery = [
+  { src: meeting, alt: t.galleryAlts[0], ai: false },
+  { src: auditorium, alt: t.galleryAlts[1], ai: true },
+  { src: auditoriumIcesi, alt: t.galleryAlts[2], ai: true },
+  { src: professionals, alt: t.galleryAlts[3], ai: true },
+];
+const lineItems = researchLines.map((l) => ({ title: l.name, text: l.text }));
+---
+
+<Page title={t.title} lead={t.lead} section="/investigacion">
+  <div class="only-a">
+    <DocLayout
+      chapters={[
+        { id: 'ci-a-que', title: t.chWhat },
+        { id: 'ci-a-etica', title: t.chEthics },
+        { id: 'ci-a-aincu', title: t.chAincu },
+        { id: 'ci-a-galeria', title: t.chGallery },
+        { id: 'ci-a-alianzas', title: t.chPartners },
+      ]}
+    >
+      <Chapter id="ci-a-que" n={1} title={t.chWhatTitle}>
+        <div class="mt-6 grid max-w-[68ch] gap-4 text-lg leading-relaxed">
+          {t.about.map((p) => <p>{p}</p>)}
+        </div>
+      </Chapter>
+      <Chapter id="ci-a-etica" n={2} title={t.chEthics}>
+        <p class="mt-6 max-w-[68ch] text-lg leading-relaxed">{t.ethics}</p>
+      </Chapter>
+      <Chapter id="ci-a-aincu" n={3} title={t.chAincuTitle}>
+        <p class="mt-6 max-w-[68ch] leading-relaxed text-muted">{t.aincu}</p>
+        <ol class="mt-8 grid gap-6">
+          {
+            researchLines.map((l, i) => (
+              <li class="grid gap-2 border-t border-line pt-5 md:grid-cols-[3rem_1fr]">
+                <span class="num font-bold text-primary">{i + 1}.</span>
+                <span>
+                  <strong class="block text-lg">{l.name}</strong>
+                  <span class="mt-1 block text-muted">{l.text}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+        <a href={localize('/investigacion/aincu', lang)} class="mt-8 inline-flex items-center gap-2 font-semibold text-primary">
+          {t.moreAincu} <Icon name="arrow-right" />
+        </a>
+      </Chapter>
+      <Chapter id="ci-a-galeria" n={4} title={t.chGallery}>
+        <div class="mt-8 grid gap-3 sm:grid-cols-2">
+          {
+            gallery.map((g) => (
+              <figure class="relative overflow-hidden rounded-theme-lg bg-soft">
+                <Image src={g.src} alt={g.alt} widths={[400, 700]} sizes="(min-width: 1024px) 30vw, 50vw" class="aspect-[4/3] size-full object-cover" />
+                {g.ai && (
+                  <figcaption class="absolute right-2 bottom-2 rounded-theme bg-ink/80 px-2 py-1 text-xs text-bg">
+                    {t.aiGenerated}
+                  </figcaption>
+                )}
+              </figure>
+            ))
+          }
+        </div>
+      </Chapter>
+      <Chapter id="ci-a-alianzas" n={5} title={t.workWithUs}>
+        <p class="mt-6 max-w-[68ch] text-lg leading-relaxed text-muted">{t.partner}</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href={localize('/contacto', lang)} class="btn btn-primary">{t.proposePartner} <Icon name="arrow-right" /></a>
+          <a href={localize('/investigacion/produccion', lang)} class="btn btn-ghost text-ink">{t.seeProduction}</a>
+        </div>
+      </Chapter>
+    </DocLayout>
+  </div>
+
+  <div class="only-b">
+    <h2 class="text-[clamp(1.6rem,3vw,2.2rem)]">{t.lookingFor}</h2>
+    <div class="mt-6"><ActionCards items={t.actions} /></div>
+
+    <section aria-labelledby="ci-b-que" class="mt-20 grid gap-10 lg:grid-cols-[1fr_1.3fr]">
+      <div>
+        <h2 id="ci-b-que" class="text-[clamp(1.6rem,3vw,2.2rem)]">{t.inBrief}</h2>
+        <p class="mt-4 leading-relaxed text-muted">{t.about[0]}</p>
+        <p class="mt-4 leading-relaxed text-muted">{t.ethics}</p>
+      </div>
+      <div>
+        <h3 class="text-xl">{t.linesTitle}</h3>
+        <div class="mt-5"><Accordion items={lineItems} /></div>
+      </div>
+    </section>
+
+    <section aria-label={t.chGallery} class="mt-20 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        gallery.map((g) => (
+          <figure class="reveal relative overflow-hidden rounded-theme-lg bg-soft">
+            <Image src={g.src} alt={g.alt} widths={[400, 700]} sizes="(min-width: 1024px) 25vw, 50vw" class="aspect-[4/3] size-full object-cover" />
+            {g.ai && (
+              <figcaption class="absolute right-2 bottom-2 rounded-theme bg-ink/80 px-2 py-1 text-xs text-bg">
+                {t.aiGenerated}
+              </figcaption>
+            )}
+          </figure>
+        ))
+      }
+    </section>
+
+    <section class="mt-20 grid gap-6 rounded-theme-lg bg-deep p-8 text-white sm:p-12 md:grid-cols-[1fr_auto] md:items-center">
+      <div>
+        <h2 class="text-3xl">{t.workWithUs}</h2>
+        <p class="mt-3 max-w-2xl text-lg text-white/85">{t.partner}</p>
+      </div>
+      <a href={localize('/contacto', lang)} class="btn bg-white text-deep hover:bg-white/90">{t.writeUs} <Icon name="arrow-right" /></a>
+    </section>
+  </div>
+
+  <div class="only-c">
+    <ul class="bento">
+      <li class="tile reveal sm:col-span-2">
+        <p class="text-sm font-semibold text-primary">{t.chWhatTitle}</p>
+        <p class="mt-2 leading-relaxed">{t.about[0]}</p>
+      </li>
+      {
+        gallery.slice(0, 1).map((g) => (
+          <li class="tile tile-media reveal sm:col-span-2 sm:row-span-2">
+            <Image src={g.src} alt={g.alt} widths={[600, 1000]} sizes="(min-width: 1024px) 50vw, 100vw" class="size-full min-h-72 object-cover" />
+          </li>
+        ))
+      }
+      <li class="tile tile-soft reveal sm:col-span-2">
+        <p class="text-sm font-semibold text-primary">{t.aincuLabel}</p>
+        <p class="mt-2 leading-relaxed text-muted">{t.aincu}</p>
+      </li>
+      {
+        researchLines.map((l) => (
+          <li class="tile reveal">
+            <span class="tile-icon">
+              <Icon name="flask" class="size-6" />
+            </span>
+            <h2 class="mt-5 text-lg">{l.name}</h2>
+            <p class="mt-2 text-[0.95rem] leading-relaxed text-muted">{l.text}</p>
+          </li>
+        ))
+      }
+      <li class="tile reveal">
+        <p class="text-sm font-semibold text-primary">{t.ethicsLabel}</p>
+        <p class="mt-2 text-[0.95rem] leading-relaxed text-muted">{t.ethics}</p>
+      </li>
+      {
+        gallery.slice(1).map((g) => (
+          <li class="tile tile-media relative reveal">
+            <Image src={g.src} alt={g.alt} widths={[400, 700]} sizes="(min-width: 1024px) 25vw, 50vw" class="size-full min-h-44 object-cover" />
+            {g.ai && (
+              <span class="absolute right-2 bottom-2 rounded-theme bg-ink/80 px-2 py-1 text-xs text-bg">{t.aiGenerated}</span>
+            )}
+          </li>
+        ))
+      }
+      {
+        t.actions.map((a) => (
+          <li class="tile reveal">
+            <a href={localize(a.href, lang)} class="tile-link">
+              <span class="tile-icon">
+                <Icon name={a.icon} class="size-6" />
+              </span>
+              <span class="mt-auto pt-6 text-xl font-bold">{a.title}</span>
+              <span class="mt-1 text-muted">{a.text}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Page>

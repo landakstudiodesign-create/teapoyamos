@@ -1,0 +1,532 @@
+---
+export { getStaticPaths } from '../../../lib/i18n';
+
+import type { ImageMetadata } from 'astro';
+import ansiedadA from '../../../assets/wix/situaciones/ansiedad-opcion-a.png';
+import ansiedadB from '../../../assets/wix/situaciones/ansiedad-opcion-b.png';
+import ansiedadProblema from '../../../assets/wix/situaciones/ansiedad-problema.png';
+import ansiedadSolucion from '../../../assets/wix/situaciones/ansiedad-solucion.png';
+import culpaA from '../../../assets/wix/situaciones/culpa-opcion-a.png';
+import culpaB from '../../../assets/wix/situaciones/culpa-opcion-b.png';
+import culpaProblema1 from '../../../assets/wix/situaciones/culpa-problema-1.png';
+import culpaProblema2 from '../../../assets/wix/situaciones/culpa-problema-2.png';
+import culpaProblema3 from '../../../assets/wix/situaciones/culpa-problema-3.png';
+import culpaSolucion from '../../../assets/wix/situaciones/culpa-solucion.png';
+import enojoA from '../../../assets/wix/situaciones/enojo-opcion-a.png';
+import enojoB from '../../../assets/wix/situaciones/enojo-opcion-b.png';
+import enojoProblema1 from '../../../assets/wix/situaciones/enojo-problema-1.png';
+import enojoProblema2 from '../../../assets/wix/situaciones/enojo-problema-2.png';
+import enojoProblema3 from '../../../assets/wix/situaciones/enojo-problema-3.png';
+import enojoSolucion from '../../../assets/wix/situaciones/enojo-solucion.png';
+import cardAnsioso from '../../../assets/wix/situaciones/situacion-ansioso.png';
+import cardCulpa from '../../../assets/wix/situaciones/situacion-culpa.png';
+import cardEnojado from '../../../assets/wix/situaciones/situacion-enojado.png';
+import cardTriste from '../../../assets/wix/situaciones/situacion-triste.png';
+import tristezaA from '../../../assets/wix/situaciones/tristeza-opcion-a.png';
+import tristezaB from '../../../assets/wix/situaciones/tristeza-opcion-b.png';
+import tristezaProblema1 from '../../../assets/wix/situaciones/tristeza-problema-1.png';
+import tristezaProblema2 from '../../../assets/wix/situaciones/tristeza-problema-2.png';
+import tristezaProblema3 from '../../../assets/wix/situaciones/tristeza-problema-3.png';
+import tristezaSolucionA from '../../../assets/wix/situaciones/tristeza-solucion-a.png';
+import tristezaSolucionB from '../../../assets/wix/situaciones/tristeza-solucion-b.png';
+import Icon from '../../../components/Icon.astro';
+import Photo from '../../../components/Photo.astro';
+import YouTubeFacade from '../../../components/resources/YouTubeFacade.astro';
+import Page from '../../../layouts/Page.astro';
+import { getLang } from '../../../lib/i18n';
+
+interface Picture {
+  src: ImageMetadata;
+  alt: string;
+}
+
+interface Step {
+  text: string;
+  image: Picture;
+  audio?: string;
+}
+
+interface Option extends Step {
+  label: string;
+  result: Step;
+}
+
+interface Story {
+  id: string;
+  title: string;
+  card: Picture;
+  problem: { text: string; images: Picture[]; audio: string };
+  options: [Option, Option];
+}
+
+const audio = (file: string): string => `/audio/situaciones/${file}.mp3`;
+
+const lang = getLang(Astro.url);
+
+const esStories: Story[] = [
+  {
+    id: 'ansiedad',
+    title: 'Situación: Ansioso',
+    card: { src: cardAnsioso, alt: 'Niña y hombre chocando las manos sobre fondo naranja.' },
+    problem: {
+      text: 'María se preparaba para una importante presentación en público. A medida que se acercaba su turno, su corazón latía aceleradamente, la ansiedad y los nervios la invadían.',
+      images: [{ src: ansiedadProblema, alt: 'María con gesto nervioso, sobre fondo naranja.' }],
+      audio: audio('problema-s4'),
+    },
+    options: [
+      {
+        label: 'Opción A',
+        text: 'María sabe lo bien preparada que está y que es capaz de hacer muchas cosas, afrontar esta situación no será un inconveniente.',
+        image: { src: ansiedadA, alt: 'María con gesto de confianza.' },
+        audio: audio('opcion-a-s4'),
+        result: {
+          text: '¡Muy bien! ayudaste a María a automotivarse para hacer su presentación, generando más confianza y seguridad en sí misma.',
+          image: { src: ansiedadSolucion, alt: 'María contenta después de su presentación.' },
+          audio: audio('conclusion-a-s4'),
+        },
+      },
+      {
+        label: 'Opción B',
+        text: 'María hablará con una persona de confianza, para sentirse más calmada y que la ayude a motivarse',
+        image: { src: ansiedadB, alt: 'María chocando la mano con un adulto de confianza.' },
+        audio: audio('opcion-b-s4'),
+        result: {
+          text: '¡Genial! María logró tener más confianza y hacer su presentación sin ningún problema gracias a que recibió apoyo de una persona cercana y pudo sentirse más segura.',
+          image: { src: ansiedadSolucion, alt: 'María contenta después de su presentación.' },
+        },
+      },
+    ],
+  },
+  {
+    id: 'culpa',
+    title: 'Situación: Culpa',
+    card: { src: cardCulpa, alt: 'Joven con las manos en la cabeza sobre fondo verde.' },
+    problem: {
+      text: 'Juan se encontraba en el sótano, jugando con su peluche entre las viejas pertenencias familiares. De repente se chocó con la mesa que contenía un jarrón, rompiéndose en mil pedazos en el suelo. Juan se sintió muy culpable por el daño del jarrón.',
+      images: [
+        { src: culpaProblema1, alt: 'Juan jugando con su peluche junto a un jarrón.' },
+        { src: culpaProblema2, alt: 'El jarrón cae de la mesa.' },
+        { src: culpaProblema3, alt: 'Juan con las manos en la cabeza junto a los pedazos del jarrón.' },
+      ],
+      audio: audio('problema-s3'),
+    },
+    options: [
+      {
+        label: 'Opción A',
+        text: 'Juan hablará con sus padres de lo sucedido y se disculpará.',
+        image: { src: culpaA, alt: 'Juan abrazando a su madre.' },
+        audio: audio('opcion-a-s3'),
+        result: {
+          text: '¡Muy bien! ayudaste a Juan a hablar con sus padres y poder sentirse más tranquilo.',
+          image: { src: culpaSolucion, alt: 'Juan junto a sus padres.' },
+          audio: audio('conclusion-a-s3'),
+        },
+      },
+      {
+        label: 'Opción B',
+        text: 'Juan se dijo a sí mismo que todo saldrá bien, habló con sus padres y les ayudó a recoger el jarrón.',
+        image: { src: culpaB, alt: 'Juan barriendo los pedazos del jarrón.' },
+        audio: audio('opcion-b-s3'),
+        result: {
+          text: '¡Genial! ayudaste a Juan a que pudiera encontrar una solución a la situación con sus padres.',
+          image: { src: culpaSolucion, alt: 'Juan junto a sus padres.' },
+        },
+      },
+    ],
+  },
+  {
+    id: 'enojo',
+    title: 'Situación: Enojado',
+    card: { src: cardEnojado, alt: 'Joven sentada tapándose la cara sobre fondo celeste.' },
+    problem: {
+      text: 'Juanito estaba jugando en su habitación, construyendo una torre de bloques coloridos. Su hermano menor, Miguelito queriéndose unir al juego termina tumbando la torre, en donde Juanito explotó de enojo, gritó y se jaló el pelo',
+      images: [
+        { src: enojoProblema1, alt: 'Juanito construyendo una torre de bloques.' },
+        { src: enojoProblema2, alt: 'Miguelito tumba la torre de bloques.' },
+        { src: enojoProblema3, alt: 'Juanito enojado, jalándose el pelo.' },
+      ],
+      audio: audio('problema-s1'),
+    },
+    options: [
+      {
+        label: 'Opción A',
+        text: 'Expresar pacíficamente que no te gustó lo que hizo Miguel y proponer jugar juntos',
+        image: { src: enojoA, alt: 'Juanito y Miguelito chocando las manos.' },
+        audio: audio('opcion-a-s1'),
+        result: {
+          text: '¡Muy bien! ayudaste a Juanito a calmarse y lograr que pudiera dar una solución por sí mismo y mejorando la relación con su hermano menor',
+          image: { src: enojoSolucion, alt: 'Juanito, Miguelito y su mamá juntos.' },
+          audio: audio('conclusion-a-s1'),
+        },
+      },
+      {
+        label: 'Opción B',
+        text: 'Llamar a un adulto para que te ayude a dar una solución justa y equitativa',
+        image: { src: enojoB, alt: 'Una adulta conversa con los dos hermanos.' },
+        audio: audio('opcion-b-s1'),
+        result: {
+          text: '¡Genial! Juanito con la ayuda de su mamá logró llegar a un acuerdo con su hermanito, Miguelito jugará con los bloques amarillos y Juanito con los rojos.',
+          image: { src: enojoSolucion, alt: 'Juanito, Miguelito y su mamá juntos.' },
+          audio: audio('conclusion-b-s1'),
+        },
+      },
+    ],
+  },
+  {
+    id: 'tristeza',
+    title: 'Situación: Triste',
+    card: { src: cardTriste, alt: 'Adulta agachada frente a una niña sentada, sobre fondo rosado.' },
+    problem: {
+      text: 'Sarita es una bailarina que estaba en un ensayo con los músicos, y ese día Sarita se cayó, en ese momento se sintió muy triste, porque pensó que se burlaban de ella.',
+      images: [
+        { src: tristezaProblema1, alt: 'Sarita bailando.' },
+        { src: tristezaProblema2, alt: 'Sarita se cae durante el ensayo.' },
+        { src: tristezaProblema3, alt: 'Sarita sentada, triste.' },
+      ],
+      audio: audio('problema-s2'),
+    },
+    options: [
+      {
+        label: 'Opción A',
+        text: 'Sarita hablará con los músicos de forma respetuosa y tranquila, para comentarles que la situación no fue de su agrado.',
+        image: { src: tristezaA, alt: 'Una adulta conversa con Sarita.' },
+        audio: audio('opcion-a-s2'),
+        result: {
+          text: '¡Muy bien! ayudaste a Sarita a que se comunicara asertivamente, expresando sus sentimientos y que los músicos al entenderla se disculparan con ella y volvieran a estar felices.',
+          image: { src: tristezaSolucionA, alt: 'Sarita sonriente junto a dos adultos.' },
+          audio: audio('conclusion-a-s2'),
+        },
+      },
+      {
+        label: 'Opción B',
+        text: 'Sarita se dio un tiempo para pensarlo y darse cuenta que no hay que tomárselo personal y siguió con el ensayo.',
+        image: { src: tristezaB, alt: 'Sarita pensativa.' },
+        audio: audio('opcion-b-s2'),
+        result: {
+          text: '¡Genial! ayudaste a Sarita comprender sus emociones y aprender a no tomarse personal las acciones de los demás.',
+          image: { src: tristezaSolucionB, alt: 'Sarita pensativa y tranquila.' },
+          audio: audio('conclusion-b-s2'),
+        },
+      },
+    ],
+  },
+];
+
+const enStories: Story[] = [
+  {
+    id: 'ansiedad',
+    title: 'Situation: Anxious',
+    card: { src: cardAnsioso, alt: 'A girl and a man giving each other a high five, on an orange background.' },
+    problem: {
+      text: 'María was getting ready for an important presentation in front of an audience. As her turn came closer, her heart beat fast. She felt full of anxiety and nerves.',
+      images: [{ src: ansiedadProblema, alt: 'María looking nervous, on an orange background.' }],
+      audio: audio('problema-s4'),
+    },
+    options: [
+      {
+        label: 'Option A',
+        text: 'María knows how well prepared she is and that she can do many things. Facing this situation will not be a problem.',
+        image: { src: ansiedadA, alt: 'María looking confident.' },
+        audio: audio('opcion-a-s4'),
+        result: {
+          text: 'Well done! You helped María motivate herself to give her presentation. Now she feels more confident and sure of herself.',
+          image: { src: ansiedadSolucion, alt: 'María happy after her presentation.' },
+          audio: audio('conclusion-a-s4'),
+        },
+      },
+      {
+        label: 'Option B',
+        text: 'María will talk with someone she trusts, so she feels calmer and they help her feel motivated.',
+        image: { src: ansiedadB, alt: 'María giving a high five to an adult she trusts.' },
+        audio: audio('opcion-b-s4'),
+        result: {
+          text: 'Great! María felt more confident and gave her presentation with no problems. Support from someone close helped her feel safer.',
+          image: { src: ansiedadSolucion, alt: 'María happy after her presentation.' },
+        },
+      },
+    ],
+  },
+  {
+    id: 'culpa',
+    title: 'Situation: Guilty',
+    card: { src: cardCulpa, alt: 'A young person with their hands on their head, on a green background.' },
+    problem: {
+      text: 'Juan was in the basement, playing with his stuffed animal among old family belongings. Suddenly he bumped into the table that held a vase. The vase fell and broke into a thousand pieces on the floor. Juan felt very guilty about the broken vase.',
+      images: [
+        { src: culpaProblema1, alt: 'Juan playing with his stuffed animal next to a vase.' },
+        { src: culpaProblema2, alt: 'The vase falls off the table.' },
+        { src: culpaProblema3, alt: 'Juan with his hands on his head next to the pieces of the vase.' },
+      ],
+      audio: audio('problema-s3'),
+    },
+    options: [
+      {
+        label: 'Option A',
+        text: 'Juan will tell his parents what happened and say sorry.',
+        image: { src: culpaA, alt: 'Juan hugging his mother.' },
+        audio: audio('opcion-a-s3'),
+        result: {
+          text: 'Well done! You helped Juan talk with his parents and feel calmer.',
+          image: { src: culpaSolucion, alt: 'Juan with his parents.' },
+          audio: audio('conclusion-a-s3'),
+        },
+      },
+      {
+        label: 'Option B',
+        text: 'Juan told himself that everything will be OK. He talked with his parents and helped them pick up the vase.',
+        image: { src: culpaB, alt: 'Juan sweeping up the pieces of the vase.' },
+        audio: audio('opcion-b-s3'),
+        result: {
+          text: 'Great! You helped Juan find a solution together with his parents.',
+          image: { src: culpaSolucion, alt: 'Juan with his parents.' },
+        },
+      },
+    ],
+  },
+  {
+    id: 'enojo',
+    title: 'Situation: Angry',
+    card: { src: cardEnojado, alt: 'A seated young woman covering her face, on a light blue background.' },
+    problem: {
+      text: 'Juanito was playing in his room, building a tower of colorful blocks. His little brother, Miguelito, wanted to join the game and knocked the tower down. Juanito exploded with anger. He shouted and pulled his hair.',
+      images: [
+        { src: enojoProblema1, alt: 'Juanito building a tower of blocks.' },
+        { src: enojoProblema2, alt: 'Miguelito knocks down the tower of blocks.' },
+        { src: enojoProblema3, alt: 'Juanito angry, pulling his hair.' },
+      ],
+      audio: audio('problema-s1'),
+    },
+    options: [
+      {
+        label: 'Option A',
+        text: 'Calmly say that you did not like what Miguel did, and suggest playing together.',
+        image: { src: enojoA, alt: 'Juanito and Miguelito giving each other a high five.' },
+        audio: audio('opcion-a-s1'),
+        result: {
+          text: 'Well done! You helped Juanito calm down and find a solution by himself. He also got along better with his little brother.',
+          image: { src: enojoSolucion, alt: 'Juanito, Miguelito and their mom together.' },
+          audio: audio('conclusion-a-s1'),
+        },
+      },
+      {
+        label: 'Option B',
+        text: 'Call an adult to help you find a fair solution.',
+        image: { src: enojoB, alt: 'A woman talks with the two brothers.' },
+        audio: audio('opcion-b-s1'),
+        result: {
+          text: 'Great! With his mom’s help, Juanito reached an agreement with his little brother. Miguelito will play with the yellow blocks and Juanito with the red ones.',
+          image: { src: enojoSolucion, alt: 'Juanito, Miguelito and their mom together.' },
+          audio: audio('conclusion-b-s1'),
+        },
+      },
+    ],
+  },
+  {
+    id: 'tristeza',
+    title: 'Situation: Sad',
+    card: { src: cardTriste, alt: 'A woman crouching in front of a seated girl, on a pink background.' },
+    problem: {
+      text: 'Sarita is a dancer. One day she was rehearsing with the musicians and she fell. She felt very sad, because she thought they were laughing at her.',
+      images: [
+        { src: tristezaProblema1, alt: 'Sarita dancing.' },
+        { src: tristezaProblema2, alt: 'Sarita falls during the rehearsal.' },
+        { src: tristezaProblema3, alt: 'Sarita sitting, sad.' },
+      ],
+      audio: audio('problema-s2'),
+    },
+    options: [
+      {
+        label: 'Option A',
+        text: 'Sarita will talk with the musicians in a calm and respectful way, to tell them she did not like what happened.',
+        image: { src: tristezaA, alt: 'A woman talks with Sarita.' },
+        audio: audio('opcion-a-s2'),
+        result: {
+          text: 'Well done! You helped Sarita speak up clearly and share her feelings. The musicians understood her, said sorry, and everyone was happy again.',
+          image: { src: tristezaSolucionA, alt: 'Sarita smiling next to two adults.' },
+          audio: audio('conclusion-a-s2'),
+        },
+      },
+      {
+        label: 'Option B',
+        text: 'Sarita took some time to think. She realized she should not take it personally, and she went on with the rehearsal.',
+        image: { src: tristezaB, alt: 'Sarita thinking.' },
+        audio: audio('opcion-b-s2'),
+        result: {
+          text: 'Great! You helped Sarita understand her emotions and learn not to take other people’s actions personally.',
+          image: { src: tristezaSolucionB, alt: 'Sarita thoughtful and calm.' },
+          audio: audio('conclusion-b-s2'),
+        },
+      },
+    ],
+  },
+];
+
+const breathingVideoId = 'wkyCg9-Rg7A';
+
+const es = {
+  stories: esStories,
+  title: 'Situaciones y emociones',
+  lead: 'En esta sección encontrarás una variedad de escenarios en las que pueden aparecer ciertas emociones. A través de imágenes y videos, te sumergirás en situaciones cotidianas donde podrás identificar sensaciones y descubrir estrategias prácticas para manejarlas.',
+  indexTitle: 'Situaciones en las que identificar emociones',
+  indexNote:
+    'Cada historia sigue tres momentos: el problema, una pausa para respirar y dos formas de afrontar la situación. Las narraciones en audio no se reproducen solas: usa el botón de reproducir cuando quieras escucharlas.',
+  problem: 'Problema',
+  problemAudio: (title: string) => `Narración del problema: ${title}`,
+  problemDownload: 'Descargar la narración del problema',
+  steps: 'Pasos',
+  step1: 'Paso 1:',
+  step1Text: 'Para poder encontrar una solución, primero necesitamos respirar profundamente 3 veces',
+  step2: 'Paso 2:',
+  step2Text: 'Ahora, seleccionemos una forma de afrontar la situación de la mejor manera',
+  videoTitle: '3 divertidos ejercicios de respiración para relajar a los niños',
+  videoCaption: (title: string) => `Video externo: «${title}», canal guiainfantil en YouTube.`,
+  chooseOption: 'Escoge una opción',
+  optionAudio: (label: string) => `Narración: ${label}`,
+  optionDownload: (label: string) => `Descargar la narración de la ${label}`,
+  showResult: (label: string) => `Ver qué pasa si eliges la ${label}`,
+  congrats: '¡Felicidades!',
+  resultAudio: (label: string) => `Narración del resultado de la ${label}`,
+  resultDownload: 'Descargar la narración del resultado',
+};
+const en: typeof es = {
+  stories: enStories,
+  title: 'Situations and emotions',
+  lead: 'In this section you will find different situations where certain emotions can appear. Through pictures and videos, you will explore everyday situations. You can name what you feel and find practical ways to handle it.',
+  indexTitle: 'Situations to practice naming emotions',
+  indexNote:
+    'Each story has three parts: the problem, a pause to breathe, and two ways to handle the situation. The audio narrations are in Spanish. They do not play on their own: press play when you want to listen.',
+  problem: 'Problem',
+  problemAudio: (title: string) => `Problem narration (audio in Spanish): ${title}`,
+  problemDownload: 'Download the problem narration (audio in Spanish)',
+  steps: 'Steps',
+  step1: 'Step 1:',
+  step1Text: 'To find a solution, first we need to take 3 deep breaths',
+  step2: 'Step 2:',
+  step2Text: 'Now, let’s choose the best way to handle the situation',
+  videoTitle: '3 fun breathing exercises to help children relax',
+  videoCaption: (title: string) => `External video in Spanish: “${title}”, guiainfantil channel on YouTube.`,
+  chooseOption: 'Choose an option',
+  optionAudio: (label: string) => `Narration (audio in Spanish): ${label}`,
+  optionDownload: (label: string) => `Download the narration for ${label} (audio in Spanish)`,
+  showResult: (label: string) => `See what happens if you choose ${label}`,
+  congrats: 'Well done!',
+  resultAudio: (label: string) => `Result narration for ${label} (audio in Spanish)`,
+  resultDownload: 'Download the result narration (audio in Spanish)',
+};
+const t = { es, en }[lang];
+---
+
+<Page
+  title={t.title}
+  lead={t.lead}
+  area="recursos"
+  section="/recursos"
+>
+  <nav aria-labelledby="situaciones-indice">
+    <h2 id="situaciones-indice" class="text-[clamp(1.6rem,2.6vw,2.1rem)]">{t.indexTitle}</h2>
+    <ul class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        t.stories.map((s) => (
+          <li>
+            <a href={`#${s.id}`} class="group block no-underline">
+              <Photo src={s.card.src} alt={s.card.alt} class="aspect-[2/1]" sizes="(min-width: 1024px) 25vw, 50vw" />
+              <span class="mt-3 inline-flex items-center gap-2 font-semibold text-primary group-hover:underline">
+                {s.title} <Icon name="arrow-right" />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-8 max-w-2xl text-muted">{t.indexNote}</p>
+  </nav>
+
+  {
+    t.stories.map((s) => (
+      <section id={s.id} aria-labelledby={`${s.id}-title`} class="mt-24 border-t border-line pt-12">
+        <h2 id={`${s.id}-title`} class="text-[clamp(2rem,3.6vw,2.8rem)]">
+          {s.title}
+        </h2>
+
+        <div class="mt-10">
+          <h3 class="text-2xl">{t.problem}</h3>
+          <div class:list={['mt-5 grid gap-3', s.problem.images.length > 1 ? 'sm:grid-cols-3' : 'max-w-xl']}>
+            {s.problem.images.map((img) => (
+              <Photo src={img.src} alt={img.alt} class="aspect-[29/20]" sizes="(min-width: 640px) 33vw, 100vw" />
+            ))}
+          </div>
+          <p class="mt-5 max-w-[68ch] text-lg leading-relaxed">{s.problem.text}</p>
+          <audio controls preload="none" src={s.problem.audio} class="mt-4 w-full max-w-md" aria-label={t.problemAudio(s.title)}>
+            <a href={s.problem.audio}>{t.problemDownload}</a>
+          </audio>
+        </div>
+
+        <div class="mt-14 grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-start">
+          <div>
+            <h3 class="text-2xl">{t.steps}</h3>
+            <dl class="mt-5 grid gap-5 text-lg leading-relaxed">
+              <div>
+                <dt class="font-bold">{t.step1}</dt>
+                <dd>{t.step1Text}</dd>
+              </div>
+              <div>
+                <dt class="font-bold">{t.step2}</dt>
+                <dd>{t.step2Text}</dd>
+              </div>
+            </dl>
+          </div>
+          <figure>
+            <YouTubeFacade id={breathingVideoId} title={t.videoTitle} />
+            <figcaption class="mt-2 text-sm text-muted">{t.videoCaption(t.videoTitle)}</figcaption>
+          </figure>
+        </div>
+
+        <div class="mt-14">
+          <h3 class="text-2xl">{t.chooseOption}</h3>
+          <div class="mt-6 grid gap-10 md:grid-cols-2">
+            {s.options.map((o) => (
+              <div class="border-t border-line pt-6">
+                <h4 class="display text-xl">{o.label}</h4>
+                <Photo src={o.image.src} alt={o.image.alt} class="mt-4 aspect-[10/7]" sizes="(min-width: 768px) 45vw, 100vw" />
+                <p class="mt-4 text-lg leading-relaxed">{o.text}</p>
+                {o.audio && (
+                  <audio controls preload="none" src={o.audio} class="mt-3 w-full max-w-md" aria-label={t.optionAudio(o.label)}>
+                    <a href={o.audio}>{t.optionDownload(o.label)}</a>
+                  </audio>
+                )}
+                <details class="result mt-6 rounded-theme-lg border border-line bg-surface">
+                  <summary class="flex cursor-pointer items-center justify-between gap-3 px-5 py-4 font-semibold text-primary">
+                    {t.showResult(o.label)}
+                    <Icon name="caret-down" class="caret size-5" />
+                  </summary>
+                  <div class="px-5 pb-6">
+                    <p class="display text-2xl">{t.congrats}</p>
+                    <Photo src={o.result.image.src} alt={o.result.image.alt} class="mt-4 aspect-[2/1]" sizes="(min-width: 768px) 45vw, 100vw" />
+                    <p class="mt-4 text-lg leading-relaxed">{o.result.text}</p>
+                    {o.result.audio && (
+                      <audio controls preload="none" src={o.result.audio} class="mt-3 w-full" aria-label={t.resultAudio(o.label)}>
+                        <a href={o.result.audio}>{t.resultDownload}</a>
+                      </audio>
+                    )}
+                  </div>
+                </details>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+</Page>
+
+<style>
+  .result summary {
+    list-style: none;
+  }
+  .result summary::-webkit-details-marker {
+    display: none;
+  }
+  .result[open] :global(.caret) {
+    transform: rotate(180deg);
+  }
+</style>

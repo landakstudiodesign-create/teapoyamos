@@ -28,8 +28,21 @@ comparativa (`/direcciones` redirige ahí).
   familias, Investigación y Recursos (bloques `.only-a|b|c`).
 - Datos de las opciones: `src/data/options.ts`.
 
+## Idiomas
+
+Español en `/` e inglés en `/en/` (mismos slugs: `/quienes-somos` ↔ `/en/quienes-somos`), generados desde el mismo
+archivo de `src/pages/[...lang]/`.
+
+- Utilidades y textos compartidos: `src/lib/i18n.ts` (`getLang`, `localize`, `ui`). Cada página define sus textos como
+  `es` / `en: typeof es` y enlaza con `localize(href, lang)`.
+- Datos por idioma: `foundation[lang]`, `team[lang]`, `nav[lang]`, etc. Blog: `src/content/blog/es|en/` con el mismo
+  nombre de archivo.
+- Primera visita: el script del `<head>` en `Layout.astro` elige idioma según `navigator.languages` (español si no
+  hay español ni inglés) y redirige. Al usar el selector del encabezado la elección se guarda en `localStorage`
+  (`lang`) y manda sobre el navegador. Los bots no se redirigen.
+
 ## Contenido
 
 - Datos estructurados: `src/data/` (fundación, equipo, aliados, producción, recursos).
-- Blog: `src/content/blog/*.md` (colección `blog`).
+- Blog: `src/content/blog/es|en/*.md` (colección `blog`).
 - Imágenes migradas de Wix: `src/assets/wix/<página>/`; audios de Situaciones en `public/audio/situaciones/`.

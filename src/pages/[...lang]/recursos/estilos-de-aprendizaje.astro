@@ -1,0 +1,124 @@
+---
+export { getStaticPaths } from '../../../lib/i18n';
+
+import comoLoHace from '../../../assets/wix/estilos-aprendizaje/como-lo-hace-abrazo.png';
+import materiales from '../../../assets/wix/estilos-aprendizaje/materiales-camion-madera.png';
+import preparacion from '../../../assets/wix/estilos-aprendizaje/preparacion-grupo-ninos.png';
+import queEs from '../../../assets/wix/estilos-aprendizaje/que-es-padre-hijo-chocan-manos.png';
+import queSeEspera from '../../../assets/wix/estilos-aprendizaje/que-se-espera-docente-tablet.png';
+import Photo from '../../../components/Photo.astro';
+import Page from '../../../layouts/Page.astro';
+import { getLang } from '../../../lib/i18n';
+
+const lang = getLang(Astro.url);
+
+const es = {
+  title: 'Estilos de aprendizaje',
+  lead: 'Un espacio hecho para los padres que desean compartir sus experiencias personales en relación con el proceso de aprendizaje de sus hijos.',
+  cta: '¡Anímate y comparte tus experiencias para orientar a otros cuidadores!',
+  pendingTitle: 'Ejercicios de habilidades de aprendizaje',
+  pendingText:
+    'Pendiente: el test «Ejercicios de habilidades de aprendizaje» del sitio anterior funcionaba con un servicio externo que ya no está disponible, y su contenido no se pudo recuperar. Lo publicaremos de nuevo cuando la fundación lo restablezca.',
+  topics: [
+    {
+      title: '¿Qué es?',
+      text: 'Es un instrumento de evaluación, guía curricular, y el sistema de habilidades de rastreo utilizado para ayudar a guiar la instrucción de las habilidades lingüísticas y habilidades de aprendizaje críticas para los niños con autismo o con otras discapacidades del desarrollo.',
+      image: queEs,
+      alt: 'Padre e hijo chocando las manos en un sofá.',
+    },
+    {
+      title: '¿Qué se espera del test?',
+      text: 'Los resultados de la evaluación le permiten a los padres y profesionales establecer claramente los obstáculos que le han impedido a un niño la adquisición de nuevas habilidades y así pueden desarrollar un plan de estudios integral, altamente personalizado, basado en el lenguaje.',
+      image: queSeEspera,
+      alt: 'Docente y niño usando una tableta con pictogramas.',
+    },
+    {
+      title: 'Materiales',
+      text: 'Deberás también, organizar en una pequeña canasta algunos objetos complementarios como: puzles de formas simples, clasificador de formas, set de objetos idénticos, objetos con imágenes, rompecabezas de piezas interconectadas con marco, rompecabezas de piezas interconectadas sin marco, algunos cubos o bloques, un vaso, un sorbete, objetos comunes, algunos contadores manipulativos, papel, lápiz y marcadores de borrado en seco.',
+      image: materiales,
+      alt: 'Camión de juguete de madera de colores.',
+    },
+    {
+      title: '¿Cómo lo hace?',
+      text: 'Proporciona una revisión exhaustiva de 544 habilidades de 25 áreas de habilidades incluyendo el lenguaje, la interacción social, la autoayuda, y habilidades motoras académicas que los niños de desarrollo típico adquieren antes de entrar en el Jardín de infancia. Los elementos de tareas dentro de cada área de habilidad están arreglados de las tareas más simples a las tareas más complejas.',
+      image: comoLoHace,
+      alt: 'Mujer abrazando a un joven.',
+    },
+    {
+      title: 'Preparación',
+      text: 'Para utilizar este recurso solo debes tener el manual o recibir algún entrenamiento por algún profesional familiarizado con su uso.',
+      image: preparacion,
+      alt: 'Grupo de niños sonrientes.',
+    },
+  ],
+};
+
+const en: typeof es = {
+  title: 'Learning styles',
+  lead: 'A space for parents who want to share their own experiences of how their children learn.',
+  cta: 'Share your experiences and help guide other caregivers!',
+  pendingTitle: 'Learning skills exercises',
+  pendingText:
+    'Coming soon: the “Learning skills exercises” test on our old website ran on an outside service that no longer exists, and its content could not be recovered. We will publish it again once the foundation restores it.',
+  topics: [
+    {
+      title: 'What is it?',
+      text: 'It is an assessment tool, a curriculum guide and a skills-tracking system. It helps guide the teaching of language and learning skills that are key for children with autism or other developmental disabilities.',
+      image: queEs,
+      alt: 'A father and son giving each other a high five on a sofa.',
+    },
+    {
+      title: 'What can you expect from the test?',
+      text: 'The results help parents and professionals see clearly what has kept a child from learning new skills. With this, they can build a complete, highly personalized, language-based learning plan.',
+      image: queSeEspera,
+      alt: 'A teacher and a child using a tablet with pictograms.',
+    },
+    {
+      title: 'Materials',
+      text: 'You will also need a small basket with some extra objects, such as: simple shape puzzles, a shape sorter, a set of identical objects, objects with pictures, interlocking jigsaw puzzles with and without a frame, some cubes or blocks, a cup, a straw, everyday objects, some counters to handle, paper, a pencil and dry-erase markers.',
+      image: materiales,
+      alt: 'A colorful wooden toy truck.',
+    },
+    {
+      title: 'How does it work?',
+      text: 'It gives a thorough review of 544 skills across 25 skill areas. These include language, social interaction, self-help, academic and motor skills that typically developing children learn before they start kindergarten. Within each skill area, tasks go from the simplest to the most complex.',
+      image: comoLoHace,
+      alt: 'A woman hugging a young man.',
+    },
+    {
+      title: 'Getting ready',
+      text: 'To use this resource, you only need the manual, or some training from a professional who knows how to use it.',
+      image: preparacion,
+      alt: 'A group of smiling children.',
+    },
+  ],
+};
+
+const t = { es, en }[lang];
+---
+
+<Page
+  title={t.title}
+  lead={t.lead}
+  area="recursos"
+  section="/recursos"
+>
+  <p class="display text-2xl">{t.cta}</p>
+
+  <aside aria-labelledby="test-pendiente" class="mt-10 max-w-3xl rounded-theme-lg border border-line bg-soft p-6">
+    <h2 id="test-pendiente" class="text-xl">{t.pendingTitle}</h2>
+    <p class="mt-3 leading-relaxed">{t.pendingText}</p>
+  </aside>
+
+  <div class="mt-16 grid gap-x-12 gap-y-16 md:grid-cols-2">
+    {
+      t.topics.map((topic) => (
+        <article class="border-t border-line pt-8">
+          <Photo src={topic.image} alt={topic.alt} class="aspect-[16/10]" sizes="(min-width: 768px) 45vw, 100vw" />
+          <h2 class="mt-6 text-[clamp(1.6rem,2.6vw,2.1rem)]">{topic.title}</h2>
+          <p class="mt-3 max-w-[68ch] text-[1.05rem] leading-relaxed">{topic.text}</p>
+        </article>
+      ))
+    }
+  </div>
+</Page>

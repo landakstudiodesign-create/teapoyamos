@@ -1,6 +1,7 @@
 ---
 import familiesPhoto from '../../assets/wix/inicio/hero-grupo-familias-pancarta-teapoyamos.jpeg';
-import { mission, pillars, principles, researchLines, timeline, vision } from '../../data/foundation';
+import { foundation } from '../../data/foundation';
+import { getLang, localize } from '../../lib/i18n';
 import Icon from '../Icon.astro';
 import Chapter from '../options/Chapter.astro';
 import DocLayout from '../options/DocLayout.astro';
@@ -8,22 +9,92 @@ import Photo from '../Photo.astro';
 import AlliesList from './AlliesList.astro';
 import BlogTeasers from './BlogTeasers.astro';
 
-const record = [
-  { term: 'Constitución', value: '15 de marzo de 2018, Cali' },
-  { term: 'Naturaleza', value: 'Organización de familias sin ánimo de lucro' },
-  { term: 'Investigación', value: 'CIIS · Grupo AINCU, registrado en MinCiencias' },
-  { term: 'Alianzas', value: 'Seis universidades aliadas' },
-  { term: 'Visión', value: 'Ecosistema de apoyo en el Valle del Cauca, 2032' },
-];
+const lang = getLang(Astro.url);
+const { mission, pillars, principles, researchLines, timeline, vision } = foundation[lang];
 
-const chapters = [
-  { id: 'a-somos', title: 'Quiénes somos' },
-  { id: 'a-hacemos', title: 'Lo que hacemos' },
-  { id: 'a-investigacion', title: 'Investigación' },
-  { id: 'a-trayectoria', title: 'Trayectoria' },
-  { id: 'a-aliados', title: 'Aliados' },
-  { id: 'a-publicaciones', title: 'Publicaciones' },
-];
+const es = {
+  eyebrow: 'Fundación TEApoyamos · Cali, desde 2018',
+  heading: 'Familias que investigan, acompañan y transforman.',
+  lead: 'Una organización creada por familias de personas autistas. Producimos conocimiento con las personas con discapacidad y sus familias para garantizar derechos e incidir en la política pública.',
+  ciisCta: 'Conoce el CIIS',
+  familiesCta: 'Orientación para familias',
+  record: [
+    { term: 'Constitución', value: '15 de marzo de 2018, Cali' },
+    { term: 'Naturaleza', value: 'Organización de familias sin ánimo de lucro' },
+    { term: 'Investigación', value: 'CIIS · Grupo AINCU, registrado en MinCiencias' },
+    { term: 'Alianzas', value: 'Seis universidades aliadas' },
+    { term: 'Visión', value: 'Ecosistema de apoyo en el Valle del Cauca, 2032' },
+  ],
+  chapters: [
+    { id: 'a-somos', title: 'Quiénes somos' },
+    { id: 'a-hacemos', title: 'Lo que hacemos' },
+    { id: 'a-investigacion', title: 'Investigación' },
+    { id: 'a-trayectoria', title: 'Trayectoria' },
+    { id: 'a-aliados', title: 'Aliados' },
+    { id: 'a-publicaciones', title: 'Publicaciones' },
+  ],
+  aboutTitle: 'Quiénes somos',
+  workTitle: 'Lo que hacemos',
+  vision: 'Visión 2032.',
+  principles: 'Cinco principios',
+  researchTitle: 'Investigación con las familias, no sobre ellas',
+  researchText:
+    'El Centro de Investigación e Innovación Social (CIIS) y el grupo AINCU, registrado en MinCiencias, incluyen a familias y personas autistas como coinvestigadoras. Desde agosto de 2026 adelantan un estudio propio de caracterización de las familias de la red.',
+  researchCta: 'Conoce el CIIS y el grupo AINCU',
+  photoAlt: 'Familias, niñas, niños y equipo de TEApoyamos al aire libre con la pancarta de la fundación.',
+  historyTitle: 'De un conversatorio entre familias a un centro de investigación',
+  alliesTitle: 'Trabajamos con',
+  postsTitle: 'Publicaciones y guías',
+  allPosts: 'Todas las publicaciones',
+  ctaTitle: 'Investiga con nosotros',
+  ctaText:
+    'Universidades, semilleros, estudiantes de posgrado y entidades: proponemos agendas de investigación con las familias y las personas autistas como coinvestigadoras.',
+  ctaPartner: 'Proponer una alianza',
+  ctaProduction: 'Ver producción',
+};
+
+const en: typeof es = {
+  eyebrow: 'TEApoyamos Foundation · Cali, since 2018',
+  heading: 'Families who research, support and transform.',
+  lead: 'An organization founded by families of autistic people. We produce knowledge with people with disabilities and their families to protect rights and shape public policy.',
+  ciisCta: 'About CIIS',
+  familiesCta: 'Guidance for families',
+  record: [
+    { term: 'Founded', value: 'March 15, 2018, Cali' },
+    { term: 'Type', value: 'Non-profit organization run by families' },
+    { term: 'Research', value: 'CIIS · AINCU group, registered with MinCiencias' },
+    { term: 'Partners', value: 'Six partner universities' },
+    { term: 'Vision', value: 'A support ecosystem in Valle del Cauca by 2032' },
+  ],
+  chapters: [
+    { id: 'a-somos', title: 'About us' },
+    { id: 'a-hacemos', title: 'What we do' },
+    { id: 'a-investigacion', title: 'Research' },
+    { id: 'a-trayectoria', title: 'Our story' },
+    { id: 'a-aliados', title: 'Partners' },
+    { id: 'a-publicaciones', title: 'Publications' },
+  ],
+  aboutTitle: 'About us',
+  workTitle: 'What we do',
+  vision: 'Vision 2032.',
+  principles: 'Five principles',
+  researchTitle: 'Research with families, not about them',
+  researchText:
+    'The Center for Social Research and Innovation (CIIS) and the AINCU group, registered with MinCiencias (Colombia’s Ministry of Science), include families and autistic people as co-researchers. Since August 2026 they have been running their own study to describe the families in the network.',
+  researchCta: 'About CIIS and the AINCU group',
+  photoAlt: 'Families, children and the TEApoyamos team outdoors with the foundation’s banner.',
+  historyTitle: 'From a conversation between families to a research center',
+  alliesTitle: 'We work with',
+  postsTitle: 'Publications and guides',
+  allPosts: 'All publications',
+  ctaTitle: 'Research with us',
+  ctaText:
+    'Universities, student research groups, graduate students and organizations: we propose research agendas with families and autistic people as co-researchers.',
+  ctaPartner: 'Propose a partnership',
+  ctaProduction: 'See our publications',
+};
+
+const t = { es, en }[lang];
 const work = pillars.filter((p) => p.id !== 'apoyo');
 ---
 
@@ -31,20 +102,17 @@ const work = pillars.filter((p) => p.id !== 'apoyo');
   <section class="border-b border-line">
     <div class="mx-auto grid max-w-content gap-12 px-4 pt-14 pb-16 sm:px-6 lg:grid-cols-[1.3fr_1fr] lg:pt-20 lg:pb-20">
       <div>
-        <p class="font-semibold text-primary">Fundación TEApoyamos · Cali, desde 2018</p>
-        <h1 class="mt-4 text-[clamp(2.3rem,4.8vw,3.5rem)]">Familias que investigan, acompañan y transforman.</h1>
-        <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-          Una organización creada por familias de personas autistas. Producimos conocimiento con las personas con
-          discapacidad y sus familias para garantizar derechos e incidir en la política pública.
-        </p>
+        <p class="font-semibold text-primary">{t.eyebrow}</p>
+        <h1 class="mt-4 text-[clamp(2.3rem,4.8vw,3.5rem)]">{t.heading}</h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">{t.lead}</p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href="/investigacion" class="btn btn-primary">Conoce el CIIS <Icon name="arrow-right" /></a>
-          <a href="/que-hacemos/familias" class="btn btn-ghost text-ink">Orientación para familias</a>
+          <a href={localize('/investigacion', lang)} class="btn btn-primary">{t.ciisCta} <Icon name="arrow-right" /></a>
+          <a href={localize('/que-hacemos/familias', lang)} class="btn btn-ghost text-ink">{t.familiesCta}</a>
         </div>
       </div>
       <dl class="self-end rounded-theme-lg border border-line bg-surface p-6 text-[0.98rem]">
         {
-          record.map((r) => (
+          t.record.map((r) => (
             <div class="grid grid-cols-[7.5rem_1fr] gap-4 border-b border-line py-3 last:border-0">
               <dt class="text-muted">{r.term}</dt>
               <dd class="font-semibold">{r.value}</dd>
@@ -56,11 +124,11 @@ const work = pillars.filter((p) => p.id !== 'apoyo');
   </section>
 
   <div class="mx-auto mt-8 max-w-content px-4 sm:px-6">
-    <DocLayout chapters={chapters}>
-      <Chapter id="a-somos" n={1} title="Quiénes somos">
+    <DocLayout chapters={t.chapters}>
+      <Chapter id="a-somos" n={1} title={t.aboutTitle}>
         <p class="mt-6 max-w-[68ch] text-lg leading-relaxed">{mission}</p>
-        <p class="mt-4 max-w-[68ch] leading-relaxed text-muted"><strong class="text-ink">Visión 2032.</strong> {vision}</p>
-        <h3 class="mt-12 text-xl">Cinco principios</h3>
+        <p class="mt-4 max-w-[68ch] leading-relaxed text-muted"><strong class="text-ink">{t.vision}</strong> {vision}</p>
+        <h3 class="mt-12 text-xl">{t.principles}</h3>
         <ol class="mt-5 grid gap-x-10 gap-y-6 md:grid-cols-2">
           {
             principles.map((p, i) => (
@@ -76,7 +144,7 @@ const work = pillars.filter((p) => p.id !== 'apoyo');
         </ol>
       </Chapter>
 
-      <Chapter id="a-hacemos" n={2} title="Lo que hacemos">
+      <Chapter id="a-hacemos" n={2} title={t.workTitle}>
         <ul class="mt-8 border-t border-line">
           {
             work.map((p) => (
@@ -84,7 +152,7 @@ const work = pillars.filter((p) => p.id !== 'apoyo');
                 <p class="font-semibold text-primary">{p.name}</p>
                 <div>
                   <h3 class="text-xl">
-                    <a href={p.href} class="text-ink no-underline after:absolute after:inset-0">
+                    <a href={localize(p.href, lang)} class="text-ink no-underline after:absolute after:inset-0">
                       {p.title}
                     </a>
                   </h3>
@@ -97,14 +165,10 @@ const work = pillars.filter((p) => p.id !== 'apoyo');
         </ul>
       </Chapter>
 
-      <Chapter id="a-investigacion" n={3} title="Investigación con las familias, no sobre ellas">
+      <Chapter id="a-investigacion" n={3} title={t.researchTitle}>
         <div class="mt-8 grid items-start gap-10 xl:grid-cols-[1fr_1.1fr]">
           <div>
-            <p class="text-lg leading-relaxed">
-              El Centro de Investigación e Innovación Social (CIIS) y el grupo AINCU, registrado en MinCiencias, incluyen
-              a familias y personas autistas como coinvestigadoras. Desde agosto de 2026 adelantan un estudio propio de
-              caracterización de las familias de la red.
-            </p>
+            <p class="text-lg leading-relaxed">{t.researchText}</p>
             <ul class="mt-8 grid gap-5">
               {
                 researchLines.map((l) => (
@@ -115,28 +179,28 @@ const work = pillars.filter((p) => p.id !== 'apoyo');
                 ))
               }
             </ul>
-            <a href="/investigacion" class="mt-8 inline-flex items-center gap-2 font-semibold text-primary">
-              Conoce el CIIS y el grupo AINCU <Icon name="arrow-right" />
+            <a href={localize('/investigacion', lang)} class="mt-8 inline-flex items-center gap-2 font-semibold text-primary">
+              {t.researchCta} <Icon name="arrow-right" />
             </a>
           </div>
           <Photo
             src={familiesPhoto}
-            alt="Familias, niñas, niños y equipo de TEApoyamos al aire libre con la pancarta de la fundación."
+            alt={t.photoAlt}
             class="aspect-[4/3]"
           />
         </div>
       </Chapter>
 
-      <Chapter id="a-trayectoria" n={4} title="De un conversatorio entre familias a un centro de investigación">
+      <Chapter id="a-trayectoria" n={4} title={t.historyTitle}>
         <div class="relative mt-10">
           <span class="draw-y absolute top-2 bottom-2 left-[0.4rem] w-0.5 bg-primary" aria-hidden="true"></span>
           <ol class="grid gap-8">
             {
-              timeline.map((t) => (
+              timeline.map((m) => (
                 <li class="relative grid gap-1 pl-10 md:grid-cols-[8rem_1fr] md:gap-8">
                   <span class="absolute top-2 left-0 size-3.5 rounded-full border-2 border-primary bg-bg" aria-hidden="true" />
-                  <p class="num text-xl font-bold text-primary">{t.year}</p>
-                  <p class="max-w-[62ch] leading-relaxed text-muted">{t.text}</p>
+                  <p class="num text-xl font-bold text-primary">{m.year}</p>
+                  <p class="max-w-[62ch] leading-relaxed text-muted">{m.text}</p>
                 </li>
               ))
             }
@@ -144,14 +208,14 @@ const work = pillars.filter((p) => p.id !== 'apoyo');
         </div>
       </Chapter>
 
-      <Chapter id="a-aliados" n={5} title="Trabajamos con">
+      <Chapter id="a-aliados" n={5} title={t.alliesTitle}>
         <AlliesList />
       </Chapter>
 
-      <Chapter id="a-publicaciones" n={6} title="Publicaciones y guías">
+      <Chapter id="a-publicaciones" n={6} title={t.postsTitle}>
         <BlogTeasers limit={3} />
-        <a href="/blog" class="mt-8 inline-flex items-center gap-2 font-semibold text-primary">
-          Todas las publicaciones <Icon name="arrow-right" />
+        <a href={localize('/blog', lang)} class="mt-8 inline-flex items-center gap-2 font-semibold text-primary">
+          {t.allPosts} <Icon name="arrow-right" />
         </a>
       </Chapter>
     </DocLayout>
@@ -160,15 +224,12 @@ const work = pillars.filter((p) => p.id !== 'apoyo');
   <section aria-labelledby="a-cta" class="mx-auto mt-24 max-w-content px-4 sm:px-6">
     <div class="grid gap-8 rounded-theme-lg bg-deep p-10 text-white sm:p-14 md:grid-cols-[1.4fr_1fr] md:items-end">
       <div>
-        <h2 id="a-cta" class="text-[clamp(1.8rem,3.4vw,2.6rem)]">Investiga con nosotros</h2>
-        <p class="mt-4 max-w-xl text-lg text-white/85">
-          Universidades, semilleros, estudiantes de posgrado y entidades: proponemos agendas de investigación con las
-          familias y las personas autistas como coinvestigadoras.
-        </p>
+        <h2 id="a-cta" class="text-[clamp(1.8rem,3.4vw,2.6rem)]">{t.ctaTitle}</h2>
+        <p class="mt-4 max-w-xl text-lg text-white/85">{t.ctaText}</p>
       </div>
       <div class="flex flex-wrap gap-3 md:justify-end">
-        <a href="/contacto" class="btn bg-white text-deep hover:bg-white/90">Proponer una alianza</a>
-        <a href="/investigacion/produccion" class="btn btn-ghost">Ver producción</a>
+        <a href={localize('/contacto', lang)} class="btn bg-white text-deep hover:bg-white/90">{t.ctaPartner}</a>
+        <a href={localize('/investigacion/produccion', lang)} class="btn btn-ghost">{t.ctaProduction}</a>
       </div>
     </div>
   </section>
