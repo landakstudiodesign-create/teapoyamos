@@ -13,10 +13,33 @@ interface Props {
 const { title, lead, section } = Astro.props;
 const parent = nav.find((link) => link.href === section);
 const path = Astro.url.pathname.replace(/\/$/, '');
+const segments = path.split('/').filter(Boolean);
+const crumbs = [
+  { label: 'Inicio', href: '/' },
+  ...segments.slice(0, -1).map((segment, i) => {
+    const href = `/${segments.slice(0, i + 1).join('/')}`;
+    return { label: nav.find((link) => link.href === href)?.label ?? segment, href };
+  }),
+];
 ---
 
 <div class="page-header">
-  <div class="mx-auto max-w-content px-4 pt-12 pb-10 sm:px-6 sm:pt-16">
+  <div class="mx-auto max-w-content px-4 pt-8 pb-10 sm:px-6 sm:pt-10">
+    <nav aria-label="Ruta de navegación" class="mb-6 text-sm">
+      <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-muted">
+        {
+          crumbs.map((crumb) => (
+            <li class="flex items-center gap-2">
+              <a href={crumb.href} class="underline-offset-4 hover:text-primary hover:underline">
+                {crumb.label}
+              </a>
+              <span aria-hidden="true">/</span>
+            </li>
+          ))
+        }
+        <li aria-current="page" class="font-semibold text-ink">{title}</li>
+      </ol>
+    </nav>
     <h1 class="max-w-4xl text-[clamp(2.2rem,5vw,3.9rem)]">{title}</h1>
     {lead && <p class="mt-5 max-w-3xl text-lg leading-relaxed text-muted sm:text-xl">{lead}</p>}
   </div>
