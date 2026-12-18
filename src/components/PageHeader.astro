@@ -8,13 +8,11 @@ interface Props {
   title: string;
   lead?: string;
   area?: Area;
-  section?: string;
 }
 
-const { title, lead, section } = Astro.props;
+const { title, lead } = Astro.props;
 const lang = getLang(Astro.url);
 const links = nav[lang];
-const parent = links.find((link) => link.href === section);
 const path = stripLang(Astro.url.pathname.replace(/\/$/, ''));
 const segments = path.split('/').filter(Boolean);
 const crumbs = [
@@ -46,36 +44,11 @@ const crumbs = [
     <h1 class="max-w-4xl text-[clamp(2.2rem,5vw,3.9rem)]">{title}</h1>
     {lead && <p class="mt-5 max-w-3xl text-lg leading-relaxed text-muted sm:text-xl">{lead}</p>}
   </div>
-  {
-    parent?.children && (
-      <nav aria-label={parent.label} class="page-subnav">
-        <ul class="mx-auto flex max-w-content gap-1 overflow-x-auto px-4 sm:px-6">
-          {parent.children.map((child) => (
-            <li>
-              <a
-                href={localize(child.href, lang)}
-                aria-current={path === child.href ? 'page' : undefined}
-                class="block border-b-[3px] border-transparent px-3 py-3 font-semibold whitespace-nowrap no-underline aria-[current=page]:border-current"
-              >
-                {child.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    )
-  }
 </div>
 
 <style>
   .page-header {
     background: var(--t-surface);
     border-bottom: 1px solid var(--t-line);
-  }
-  .page-subnav a {
-    color: var(--t-muted);
-  }
-  .page-subnav a[aria-current="page"] {
-    color: var(--t-primary);
   }
 </style>
