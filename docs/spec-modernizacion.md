@@ -172,7 +172,11 @@ Misma marca, mismo header/footer base, mismo contenido (`src/data/*`). Cambian l
 
 ## 6. Plan de implementación
 
-**Avance (18-12-2026, rama `modernizacion-estructuras`):** Fases 0 a 5 hechas; de la Fase 6, build, lint, peso de la home, IDs únicos y documentación. Pendiente: Lighthouse, axe, prueba con teclado y lector de pantalla, celular real y revisión con familias.
+**Avance (18-12-2026, rama `modernizacion-estructuras`):** Fases 0 a 5 hechas. Fase 6 verificada en local:
+Lighthouse móvil en la home de las 3 opciones: rendimiento, accesibilidad y buenas prácticas 100 (SEO 63 solo por el
+`noindex` de la demo); accesibilidad 100 en las 4 páginas importantes y `/opciones` para A, B y C; ~50 KB transferidos
+en la home; teclado (orden de foco, selector con flechas, interruptor de calma con espacio) y modo calma comprobados en
+Chrome. Pendiente: lector de pantalla, celular real y revisión con familias o personas autistas.
 
 Cada fase termina en algo revisable. Orden pensado para validar con las directivas pronto.
 

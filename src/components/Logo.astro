@@ -8,10 +8,10 @@ interface Props {
 const { class: className } = Astro.props;
 ---
 
-<a href="/" class:list={['logo inline-flex items-center gap-2.5 no-underline', className]} aria-label="TEApoyamos, inicio">
+<a href="/" class:list={['logo inline-flex items-center gap-2.5 no-underline', className]}>
   <Butterfly class="h-10 w-11 shrink-0" />
   <span class="flex flex-col leading-none">
-    <span class="logo-word text-[1.45rem]">TEApoyamos</span>
+    <span class="logo-word text-[1.45rem]">TEApoyamos</span>{" "}
     <span class="logo-sub mt-1 text-[0.68rem] tracking-[0.08em] uppercase">Fundación</span>
   </span>
 </a>

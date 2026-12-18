@@ -116,18 +116,28 @@
   display: none;
 }
 
+/* Timelines go through variables so the minifier cannot fold them into the `animation` shorthand, which rejects them. */
 @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+  :root {
+    --view-timeline: view();
+    --root-timeline: scroll(root);
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     html:not([data-calm="on"]) .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
+      animation-name: reveal;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: var(--view-timeline);
       animation-range: entry 0% entry 55%;
     }
 
     html:not([data-calm="on"]) .draw-y {
       transform-origin: 50% 0;
-      animation: grow-y linear both;
-      animation-timeline: view();
+      animation-name: grow-y;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: var(--view-timeline);
       animation-range: entry 10% cover 60%;
     }
 
@@ -139,8 +149,10 @@
       height: 3px;
       background: var(--t-primary);
       transform-origin: 0 50%;
-      animation: grow-x linear both;
-      animation-timeline: scroll(root);
+      animation-name: grow-x;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: var(--root-timeline);
     }
   }
 }
