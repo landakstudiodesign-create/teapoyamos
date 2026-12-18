@@ -7,6 +7,7 @@ import type { IconName } from '../../lib/icons';
 import Icon from '../Icon.astro';
 import ActionCards from '../options/ActionCards.astro';
 import Photo from '../Photo.astro';
+import RailButtons from '../RailButtons.astro';
 import BlogTeasers from './BlogTeasers.astro';
 
 const lang = getLang(Astro.url);
@@ -221,14 +222,7 @@ const resources = (nav[lang].find((n) => n.href === '/recursos')?.children ?? []
         <h2 id="b-recursos" class="text-[clamp(1.8rem,3.4vw,2.5rem)]">{t.resourcesTitle}</h2>
         <p class="mt-2 text-muted">{t.resourcesLead}</p>
       </div>
-      <div class="flex gap-2">
-        <button type="button" class="rail-btn" data-rail-step="-1" aria-controls="b-rail" aria-label={t.prevResources}>
-          <Icon name="arrow-right" class="size-5 rotate-180" />
-        </button>
-        <button type="button" class="rail-btn" data-rail-step="1" aria-controls="b-rail" aria-label={t.nextResources}>
-          <Icon name="arrow-right" class="size-5" />
-        </button>
-      </div>
+      <RailButtons target="b-rail" prev={t.prevResources} next={t.nextResources} />
     </div>
     <ul id="b-rail" class="rail mx-auto mt-8 flex max-w-content gap-4 overflow-x-auto px-4 pb-4 sm:px-6">
       {
@@ -329,39 +323,4 @@ const resources = (nav[lang].find((n) => n.href === '/recursos')?.children ?? []
   </section>
 </div>
 
-<style>
-  .rail {
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: 1rem;
-    scrollbar-width: thin;
-  }
-  .rail > li {
-    scroll-snap-align: start;
-  }
-  .rail-btn {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border: 1px solid var(--t-line-strong);
-    border-radius: 999px;
-    color: var(--t-ink);
-    cursor: pointer;
-  }
-  .rail-btn:hover {
-    border-color: var(--t-primary);
-    color: var(--t-primary);
-  }
-</style>
 
-<script>
-  const rail = document.getElementById('b-rail');
-  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-rail-step]')) {
-    button.addEventListener('click', () => {
-      if (!rail) return;
-      const step = Number(button.dataset.railStep) * rail.clientWidth * 0.8;
-      const calm = document.documentElement.dataset.calm === 'on' || matchMedia('(prefers-reduced-motion: reduce)').matches;
-      rail.scrollBy({ left: step, behavior: calm ? 'auto' : 'smooth' });
-    });
-  }
-</script>

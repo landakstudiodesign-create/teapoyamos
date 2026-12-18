@@ -1,23 +1,72 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import coomeva from '../../assets/allies/coomeva.png';
+import icesi from '../../assets/allies/icesi.png';
+import javeriana from '../../assets/allies/javeriana.png';
+import uniajc from '../../assets/allies/uniajc.png';
+import univalle from '../../assets/allies/univalle.png';
+import usb from '../../assets/allies/usb.png';
 import { allies } from '../../data/allies';
 import { getLang, localize } from '../../lib/i18n';
+import Icon from '../Icon.astro';
 
 const lang = getLang(Astro.url);
-const label = { es: 'Aliados', en: 'Partners' }[lang];
+const t = {
+  es: { label: 'Aliados', all: 'Ver todos los aliados' },
+  en: { label: 'Partners', all: 'See all partners' },
+}[lang];
+const page = localize('/quienes-somos/aliados', lang);
+
+const logos: Record<string, ImageMetadata> = {
+  'Universidad Icesi': icesi,
+  'Universidad del Valle': univalle,
+  'Pontificia Universidad Javeriana Cali': javeriana,
+  'Universidad de San Buenaventura': usb,
+  'Institución Universitaria Antonio José Camacho': uniajc,
+  'Colegio Coomeva': coomeva,
+};
+
+const initials = (short: string) => short.replace(/[^A-ZÁÉÍÓÚÑ]/g, '').slice(0, 2);
+const list = allies(lang);
 ---
 
-<ul class="mt-8 flex flex-wrap gap-x-3 gap-y-3" aria-label={label}>
-  {
-    allies(lang).map((ally) => (
-      <li>
-        <a
-          href={localize('/quienes-somos/aliados', lang)}
-          title={ally.name}
-          class="ally-chip block rounded-theme border border-line bg-bg px-4 py-2.5 font-semibold text-ink no-underline hover:border-primary hover:text-primary"
-        >
-          {ally.short}
-        </a>
-      </li>
-    ))
-  }
-</ul>
+<a href={page} class="mt-8 inline-flex items-center gap-2 font-semibold text-primary">
+  {t.all} <Icon name="arrow-right" class="size-4" />
+</a>
+<div class="marquee mt-4">
+  <div class="marquee-track">
+    {
+      [false, true].map((copy) => (
+        <ul class="marquee-list" aria-label={copy ? undefined : t.label} aria-hidden={copy ? 'true' : undefined}>
+          {list.map((ally) => {
+            const logo = logos[ally.name];
+            return (
+              <li class="w-[12.5rem] shrink-0 pr-3">
+                <a
+                  href={page}
+                  title={ally.name}
+                  tabindex={copy ? -1 : undefined}
+                  class="flex h-full flex-col gap-3 rounded-theme-lg border border-line bg-bg p-5 text-ink no-underline hover:border-primary"
+                >
+                  {logo ? (
+                    <Image src={logo} alt="" width={96} height={96} class="size-11 object-contain" />
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      class="grid size-11 place-items-center rounded-full bg-soft text-sm font-bold text-primary"
+                    >
+                      {initials(ally.short)}
+                    </span>
+                  )}
+                  <span class="font-semibold leading-snug">{ally.short}</span>
+                  <span class="mt-auto text-sm text-muted">{ally.group}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      ))
+    }
+  </div>
+</div>

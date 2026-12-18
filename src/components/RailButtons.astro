@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  target: string;
+  prev: string;
+  next: string;
+}
+
+const { target, prev, next } = Astro.props;
+---
+
+<div class="flex gap-2">
+  <button type="button" class="rail-btn" data-rail-step="-1" aria-controls={target} aria-label={prev}>
+    <Icon name="arrow-right" class="size-5 rotate-180" />
+  </button>
+  <button type="button" class="rail-btn" data-rail-step="1" aria-controls={target} aria-label={next}>
+    <Icon name="arrow-right" class="size-5" />
+  </button>
+</div>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-rail-step]')) {
+    button.addEventListener('click', () => {
+      const rail = document.getElementById(button.getAttribute('aria-controls') ?? '');
+      if (!rail) return;
+      const calm = document.documentElement.dataset.calm === 'on' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      rail.scrollBy({ left: Number(button.dataset.railStep) * rail.clientWidth, behavior: calm ? 'auto' : 'smooth' });
+    });
+  }
+</script>

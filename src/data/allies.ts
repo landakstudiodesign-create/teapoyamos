@@ -174,4 +174,5 @@ export const allyGroups: Record<Lang, AllyGroup[]> = {
   ],
 };
 
-export const allies = (lang: Lang) => allyGroups[lang].flatMap((group) => group.allies);
+export const allies = (lang: Lang) =>
+  allyGroups[lang].flatMap((group) => group.allies.map((ally) => ({ ...ally, group: group.title })));

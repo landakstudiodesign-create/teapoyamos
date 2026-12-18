@@ -100,6 +100,12 @@
   }
 }
 
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @keyframes grow-x {
   from {
     transform: scaleX(0);
@@ -430,6 +436,53 @@ a {
     color: var(--t-ink);
   }
 
+  .rail {
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: thin;
+  }
+
+  .rail > li {
+    scroll-snap-align: start;
+  }
+
+  .rail-btn {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--t-line-strong);
+    border-radius: 999px;
+    color: var(--t-ink);
+    cursor: pointer;
+  }
+
+  .rail-btn:hover {
+    border-color: var(--t-primary);
+    color: var(--t-primary);
+  }
+
+  /* Ally logos: two identical lists slide left forever; the second copy is hidden from assistive tech. */
+  .marquee {
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient(90deg, transparent, black 3rem, black calc(100% - 3rem), transparent);
+  }
+
+  .marquee::-webkit-scrollbar {
+    display: none;
+  }
+
+  .marquee-track,
+  .marquee-list {
+    display: flex;
+    width: max-content;
+  }
+
+  .marquee-list[aria-hidden="true"] {
+    display: none;
+  }
+
   .accordion[open] {
     border-color: var(--t-line-strong);
   }
@@ -441,6 +494,18 @@ a {
         transform 220ms var(--ease-out),
         border-color 220ms var(--ease-out),
         box-shadow 220ms var(--ease-out);
+    }
+
+    html:not([data-calm="on"]) .marquee {
+      overflow: hidden;
+    }
+
+    html:not([data-calm="on"]) .marquee-list[aria-hidden="true"] {
+      display: flex;
+    }
+
+    html:not([data-calm="on"]) .marquee-track {
+      animation: marquee 45s linear infinite;
     }
 
     .action-card .action-arrow,
