@@ -11,31 +11,24 @@ const { class: className } = Astro.props;
 <a href="/" class:list={['logo inline-flex items-center gap-2.5 no-underline', className]} aria-label="TEApoyamos, inicio">
   <Butterfly class="h-10 w-11 shrink-0" />
   <span class="flex flex-col leading-none">
-    <span class="logo-word display text-[1.45rem] text-ink"><span class="logo-tea">TEA</span>poyamos</span>
-    <span class="logo-sub mt-1 text-[0.68rem] font-semibold tracking-[0.08em] text-muted uppercase">Fundación</span>
+    <span class="logo-word text-[1.45rem]">TEApoyamos</span>
+    <span class="logo-sub mt-1 text-[0.68rem] tracking-[0.08em] uppercase">Fundación</span>
   </span>
 </a>
 
 <style>
-  :global([data-theme="a"]) .logo-word {
+  /* The official logo is identical in every direction and in calm mode. */
+  .logo-word,
+  .logo-sub {
+    font-family: var(--font-figtree), system-ui, sans-serif;
+    color: #23232f;
+  }
+  .logo-word {
     font-weight: 600;
+    letter-spacing: -0.01em;
   }
-  :global([data-theme="a"]) .logo-sub {
-    letter-spacing: 0.14em;
-  }
-  :global([data-theme="b"]) .logo-word {
+  .logo-sub {
     font-weight: 600;
-  }
-  :global([data-theme="b"]) .logo-tea {
-    font-weight: 900;
-    color: var(--t-primary);
-  }
-  :global([data-theme="c"]) .logo-word {
-    font-weight: 600;
-    letter-spacing: -0.03em;
-  }
-  :global([data-theme="c"]) .logo-tea {
-    font-weight: 800;
-    color: var(--t-primary);
+    color: #5a5a68;
   }
 </style>

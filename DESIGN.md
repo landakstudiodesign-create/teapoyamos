@@ -249,6 +249,8 @@ Five areas: familias, inclusión, investigación, recursos, apoyo. Each maps to 
 - **Meta** (0.875rem, tabular lining numerals via `.num`): dates and years.
 
 ### Named Rules
+**The Fixed Logo Rule.** The logo (butterfly with its original gradients and the TEApoyamos wordmark in Figtree 600, #23232f) never takes theme or calm tokens. Directions change everything around it, never the logo itself.
+
 **The Accent Headroom Rule.** H1 line-height never goes below 1.05 in the serif and rounded worlds (A, B), because Spanish capitals carry accents (Á, É, Ó). World C's Bricolage Grotesque has short accents and ships display lines at 0.98–1.02; check accented capitals on every new C headline.
 **The Tabular Dates Rule.** Years, dates and records use `.num` (tabular, lining). No faces with a slashed zero: Atkinson Hyperlegible was dropped for exactly that reason.
 **The Display Class Rule.** Any non-heading text that should speak in the display voice (logo word, timeline years, tile titles, mobile nav) uses `.display` so that it inherits the world's face, weight and tracking.

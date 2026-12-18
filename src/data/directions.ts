@@ -21,7 +21,7 @@ export const directions: Direction[] = [
     personality: 'Seria, confiable y sobria, con un toque humano.',
     leads: 'El CIIS y la investigación van al frente.',
     type: 'Source Serif 4 en títulos y Source Sans 3 en el texto: una superfamilia del mismo diseñador, sobria y muy legible, con cifras tabulares para fechas y registros.',
-    logo: 'Símbolo en tonos de azul petróleo; el multicolor queda como sello. Logotipo en serif.',
+    logo: 'El logo oficial, sin cambios: la mariposa multicolor y la palabra TEApoyamos.',
     risk: 'Puede sentirse fría para las familias. Se compensa con fotografía real y cálida.',
     swatch: ['#0b3c5d', '#13756a', '#c2412a'],
     palette: [
@@ -40,7 +40,7 @@ export const directions: Direction[] = [
     personality: 'Cercana y acogedora, sin infantilizar.',
     leads: 'El acompañamiento y los recursos van al frente, con accesos por perfil.',
     type: 'Nunito en títulos y Nunito Sans en el texto: la misma familia en versión redondeada y neutra, cálida sin perder legibilidad en textos largos.',
-    logo: 'Símbolo con pétalos de color plano, sin degradado. "TEA" en negrita para reforzar el juego de palabras.',
+    logo: 'El logo oficial, sin cambios: la mariposa multicolor y la palabra TEApoyamos.',
     risk: 'Puede opacar la apuesta investigativa. Se compensa con una franja fija del CIIS en el inicio.',
     swatch: ['#b4532a', '#4a7355', '#e9a623'],
     palette: [
@@ -59,7 +59,7 @@ export const directions: Direction[] = [
     personality: 'Moderna, alegre y orgullosa. Neurodiversidad como identidad, con los colores reales del logo.',
     leads: 'La mariposa y las cinco áreas, cada una con un color puro del logo.',
     type: 'Bricolage Grotesque en títulos, con carácter y muy contemporánea; Figtree en el texto, limpia y legible.',
-    logo: 'La mariposa con los degradados del logo actual (fucsia, violeta, azul, cian y naranja), redibujada en vector.',
+    logo: 'El logo oficial, sin cambios: la mariposa multicolor y la palabra TEApoyamos.',
     risk: 'Mucho color puede sobreestimular. Fondo blanco, un color por bloque, texto siempre oscuro sobre colores claros y modo de baja estimulación.',
     swatch: ['#c2128a', '#8a24c9', '#1f4fd8', '#19a7f0', '#ffc83d'],
     palette: [
