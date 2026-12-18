@@ -9,9 +9,11 @@ Astro 7 (estático) · TypeScript estricto · Tailwind CSS 4 · Biome · pnpm. D
 (`vercel.json`, que también trae las redirecciones 301 desde las URLs de Wix).
 
 ```sh
-pnpm dev     # http://localhost:4321
-pnpm lint    # Biome
-pnpm build   # astro check + build
+pnpm dev         # http://localhost:4321
+pnpm lint        # Biome
+pnpm typecheck   # astro check
+pnpm build       # astro build
+pnpm ci:check    # lint + typecheck + build
 ```
 
 ## Opciones de estructura
