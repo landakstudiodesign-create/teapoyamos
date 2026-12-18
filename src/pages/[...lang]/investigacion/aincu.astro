@@ -1,0 +1,134 @@
+---
+export { getStaticPaths } from '../../../lib/i18n';
+
+import groupPhoto from '../../../assets/wix/aincu/grupo-familias-pancarta-teapoyamos.jpeg';
+import Icon from '../../../components/Icon.astro';
+import PersonCard from '../../../components/PersonCard.astro';
+import Photo from '../../../components/Photo.astro';
+import { team } from '../../../data/team';
+import Page from '../../../layouts/Page.astro';
+import { getLang, localize } from '../../../lib/i18n';
+
+const lang = getLang(Astro.url);
+const es = {
+  title: 'Grupo de investigación AINCU',
+  lead: 'Grupo de investigación del CIIS TEApoyamos, creado en octubre de 2023 y registrado en la plataforma GrupLAC del Sistema Nacional de Ciencia, Tecnología e Innovación.',
+  whatTitle: '¿Qué es?',
+  what: 'AINCU es el grupo de investigación del Centro de Investigación e Innovación Social TEApoyamos. Su propósito es generar, validar y transferir conocimiento e intervenciones basadas en evidencia que mejoren la calidad de vida, la autonomía, la participación y el cuidado de las personas con autismo y otras condiciones del neurodesarrollo, y de sus familias y personas cuidadoras, a lo largo de todo el curso de vida.',
+  distinctTitle: '¿Qué nos distingue?',
+  distinct: [
+    'El grupo trabaja con un enfoque participativo que vincula a las familias y a las personas autistas como coinvestigadoras, no como sujetos de estudio. Esta orientación coincide con la de referentes internacionales que han hecho de la co-producción con personas autistas un estándar de su práctica investigativa.',
+    'AINCU nace de una organización creada por familias. Esa condición, poco frecuente en el panorama investigativo colombiano, nos da acceso, confianza comunitaria y una comprensión situada de los problemas que estudiamos.',
+  ],
+  photoAlt: 'Familias, niñas, niños y equipo de TEApoyamos al aire libre con la pancarta de la fundación.',
+  linesTitle: 'Líneas de investigación',
+  line: 'Línea',
+  lines: [
+    {
+      name: 'Calidad de vida, autonomía y participación en la comunidad',
+      text: 'Estudiamos las condiciones que hacen posible una vida plena y participativa: autonomía personal, capacidad jurídica y apoyos para la toma de decisiones, inclusión educativa y laboral, recreación, y el diseño de trayectorias de vida adulta para personas con autismo. Abarca todo el espectro, incluidas las personas con altas necesidades de apoyo.',
+    },
+    {
+      name: 'Cuidado, familias y salud mental',
+      text: 'Investigamos el trabajo de cuidado y su distribución, el bienestar de las personas cuidadoras, la economía del cuidado, las redes de apoyo comunitario y la salud mental de las familias, con perspectiva interseccional y territorial.',
+    },
+    {
+      name: 'Investigación y prácticas basadas en evidencia',
+      text: 'Evaluamos y adaptamos intervenciones y prácticas, y promovemos que las decisiones clínicas, educativas y de política pública se apoyen en evidencia y no en promesas sin respaldo.',
+    },
+  ],
+  teamTitle: 'Equipo',
+  partnersTitle: 'Alianzas y trayectoria',
+  partners:
+    'AINCU cuenta con un acuerdo marco de investigación con la Universidad Icesi y desarrolla trabajo conjunto con grupos de investigación, universidades y organizaciones sociales del suroccidente colombiano.',
+  research: 'Ver investigaciones',
+  projects: 'Ver proyectos',
+  note: 'Nota para la fundación: el sitio actual desarrolla la sigla AINCU de dos formas (“Autonomía y apoyos, Inclusión, Neurodivergencia y Cuidado” y “Autismo, Inclusión y Cuidado”). Hay que confirmar cuál es la vigente.',
+};
+const en: typeof es = {
+  title: 'AINCU research group',
+  lead: 'The research group of CIIS TEApoyamos. It was created in October 2023 and is registered on GrupLAC, the platform of Colombia’s National System of Science, Technology and Innovation.',
+  whatTitle: 'What is it?',
+  what: 'AINCU is the research group of the TEApoyamos Center for Research and Social Innovation (CIIS). Its purpose is to create, test and share evidence-based knowledge and interventions that improve quality of life, autonomy, participation and care for autistic people and people with other neurodevelopmental conditions, and for their families and caregivers, across the whole lifespan.',
+  distinctTitle: 'What makes us different?',
+  distinct: [
+    'The group uses a participatory approach. Families and autistic people take part as co-researchers, not as subjects of study. This matches leading international groups that have made co-production with autistic people a standard part of how they do research.',
+    'AINCU grew out of an organization created by families. This is rare in Colombian research. It gives us access, the trust of the community and a grounded understanding of the problems we study.',
+  ],
+  photoAlt: 'Families, children and the TEApoyamos team outdoors with the foundation’s banner.',
+  linesTitle: 'Research lines',
+  line: 'Line',
+  lines: [
+    {
+      name: 'Quality of life, autonomy and participation in the community',
+      text: 'We study what makes a full and active life possible: personal autonomy, legal capacity and support for decision-making, inclusion in education and work, recreation, and planning paths into adult life for autistic people. This covers the whole spectrum, including people with high support needs.',
+    },
+    {
+      name: 'Care, families and mental health',
+      text: 'We research care work and how it is shared, the well-being of caregivers, the care economy, community support networks and the mental health of families, with an intersectional and regional perspective.',
+    },
+    {
+      name: 'Evidence-based research and practice',
+      text: 'We evaluate and adapt interventions and practices. We push for clinical, educational and public-policy decisions to rest on evidence, not on unsupported promises.',
+    },
+  ],
+  teamTitle: 'Team',
+  partnersTitle: 'Partnerships and track record',
+  partners:
+    'AINCU has a research framework agreement with Universidad Icesi and works together with research groups, universities and social organizations in southwestern Colombia.',
+  research: 'See research',
+  projects: 'See projects',
+  note: 'Note for the foundation: the current site spells out the acronym AINCU in two ways (“Autonomía y apoyos, Inclusión, Neurodivergencia y Cuidado” and “Autismo, Inclusión y Cuidado”). Please confirm which one is current.',
+};
+const t = { es, en }[lang];
+---
+
+<Page title={t.title} lead={t.lead} area="investigacion" section="/investigacion">
+  <div class="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-start">
+    <div class="prose-flow text-lg">
+      <h2 class="!mt-0">{t.whatTitle}</h2>
+      <p>{t.what}</p>
+      <h2>{t.distinctTitle}</h2>
+      {t.distinct.map((p) => <p>{p}</p>)}
+    </div>
+    <Photo src={groupPhoto} alt={t.photoAlt} class="aspect-[4/3]" />
+  </div>
+
+  <section aria-labelledby="lineas" class="mt-24">
+    <h2 id="lineas" class="text-[clamp(2rem,3.6vw,2.6rem)]">{t.linesTitle}</h2>
+    <ol class="mt-10 grid gap-10 md:grid-cols-3">
+      {
+        t.lines.map((l, i) => (
+          <li class="border-t-2 border-primary pt-5">
+            <p class="font-semibold text-secondary">
+              {t.line} {i + 1}
+            </p>
+            <h3 class="mt-1 text-2xl">{l.name}</h3>
+            <p class="mt-3 leading-relaxed text-muted">{l.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section aria-labelledby="equipo-aincu" class="mt-24">
+    <h2 id="equipo-aincu" class="text-[clamp(2rem,3.6vw,2.6rem)]">{t.teamTitle}</h2>
+    <div class="mt-8 grid gap-x-12 gap-y-10 lg:grid-cols-2">
+      {team[lang].filter((p) => p.aincu).map((person) => <PersonCard person={person} research />)}
+    </div>
+  </section>
+
+  <section aria-labelledby="alianzas-aincu" class="mt-24 grid gap-8 lg:grid-cols-[1fr_1.2fr]">
+    <h2 id="alianzas-aincu" class="text-[clamp(2rem,3.6vw,2.6rem)]">{t.partnersTitle}</h2>
+    <div>
+      <p class="text-lg leading-relaxed">{t.partners}</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href={localize('/investigacion/produccion', lang)} class="btn btn-primary">
+          {t.research} <Icon name="arrow-right" />
+        </a>
+        <a href={localize('/investigacion/proyectos', lang)} class="btn btn-ghost text-primary">{t.projects}</a>
+      </div>
+    </div>
+  </section>
+  <p class="mt-12 max-w-2xl text-sm text-muted">{t.note}</p>
+</Page>

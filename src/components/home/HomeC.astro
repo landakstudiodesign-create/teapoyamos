@@ -1,14 +1,60 @@
 ---
-import { getCollection } from 'astro:content';
 import familiesPhoto from '../../assets/wix/inicio/hero-grupo-familias-pancarta-teapoyamos.jpeg';
-import { pillars, principles, timeline } from '../../data/foundation';
+import { foundation } from '../../data/foundation';
 import { site } from '../../data/site';
 import { formatDate } from '../../lib/format';
+import { getLang, localize } from '../../lib/i18n';
 import type { IconName } from '../../lib/icons';
+import { getPosts } from '../../lib/posts';
 import Butterfly from '../Butterfly.astro';
 import Icon from '../Icon.astro';
 import Photo from '../Photo.astro';
 import AlliesList from './AlliesList.astro';
+
+const lang = getLang(Astro.url);
+const { pillars, principles, timeline } = foundation[lang];
+
+const es = {
+  heading: 'El autismo es un espectro. El apoyo también.',
+  lead: 'Somos una organización de familias de Cali. Desde 2018 acompañamos, formamos e investigamos con las personas autistas y con otras condiciones del neurodesarrollo, desde sus derechos.',
+  explore: 'Explorar',
+  write: 'Escríbenos',
+  butterfly: 'Símbolo de TEApoyamos: la mariposa',
+  mosaic: 'Todo TEApoyamos de un vistazo',
+  photoAlt: 'Familias, niñas, niños y equipo de TEApoyamos al aire libre con la pancarta de la fundación.',
+  founded: 'Constituida en Cali por familias de personas autistas',
+  universities: 'Universidades aliadas',
+  latest: 'Último en el blog',
+  talk: '¿Hablamos?',
+  give: 'Apóyanos',
+  giveText: 'Donaciones, alianzas y voluntariado',
+  principlesTitle: 'Cinco ideas que guían todo lo que hacemos',
+  historyTitle: 'El camino recorrido',
+  historyCta: 'Historia completa',
+  alliesTitle: 'Trabajamos con',
+};
+
+const en: typeof es = {
+  heading: 'Autism is a spectrum. So is support.',
+  lead: 'We are an organization of families from Cali. Since 2018 we have supported, trained and done research with autistic people and people with other neurodevelopmental conditions, based on their rights.',
+  explore: 'Explore',
+  write: 'Message us',
+  butterfly: 'TEApoyamos symbol: the butterfly',
+  mosaic: 'All of TEApoyamos at a glance',
+  photoAlt: 'Families, children and the TEApoyamos team outdoors with the foundation’s banner.',
+  founded: 'Founded in Cali by families of autistic people',
+  universities: 'Partner universities',
+  latest: 'Latest on the blog',
+  talk: 'Shall we talk?',
+  give: 'Support us',
+  giveText: 'Donations, partnerships and volunteering',
+  principlesTitle: 'Five ideas that guide everything we do',
+  historyTitle: 'Our journey so far',
+  historyCta: 'Full history',
+  alliesTitle: 'We work with',
+};
+
+const t = { es, en }[lang];
 
 const iconFor: Record<string, IconName> = {
   familias: 'users-three',
@@ -22,37 +68,34 @@ const inclusion = area('inclusion');
 const investigacion = area('investigacion');
 const recursos = area('recursos');
 
-const [latest] = (await getCollection('blog')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-const milestones = timeline.filter((t) => ['2017', '2018', '2019', 'Oct 2023', '2026', '2032'].includes(t.year));
+const [latest] = await getPosts(lang);
+const milestones = timeline.filter((m) => ['2017', '2018', '2019', 'Oct 2023', '2026', '2032'].includes(m.year));
 ---
 
 <div class="home-c">
   <section class="mx-auto grid max-w-content items-center gap-10 px-4 pt-12 pb-12 sm:px-6 lg:grid-cols-[1.3fr_1fr] lg:pt-16">
     <div>
-      <h1 class="text-[clamp(2.3rem,5vw,3.5rem)]">El autismo es un espectro. El apoyo también.</h1>
-      <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-        Somos una organización de familias de Cali. Desde 2018 acompañamos, formamos e investigamos con las personas
-        autistas y con otras condiciones del neurodesarrollo, desde sus derechos.
-      </p>
+      <h1 class="text-[clamp(2.3rem,5vw,3.5rem)]">{t.heading}</h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">{t.lead}</p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <a href="#c-mosaico" class="btn btn-primary">Explorar <Icon name="arrow-right" class="size-5 rotate-90" /></a>
-        <a href={site.whatsapp} class="btn btn-ghost text-ink"><Icon name="whatsapp-logo" /> Escríbenos</a>
+        <a href="#c-mosaico" class="btn btn-primary">{t.explore} <Icon name="arrow-right" class="size-5 rotate-90" /></a>
+        <a href={site.whatsapp} class="btn btn-ghost text-ink"><Icon name="whatsapp-logo" /> {t.write}</a>
       </div>
     </div>
     <div class="grid aspect-square max-h-[22rem] place-items-center justify-self-center rounded-theme-lg bg-surface p-10 lg:justify-self-end">
-      <Butterfly class="w-full max-w-[16rem]" title="Símbolo de TEApoyamos: la mariposa" />
+      <Butterfly class="w-full max-w-[16rem]" title={t.butterfly} />
     </div>
   </section>
 
   <section id="c-mosaico" aria-labelledby="c-mosaico-t" class="mx-auto max-w-content px-4 sm:px-6">
-    <h2 id="c-mosaico-t" class="sr-only">Todo TEApoyamos de un vistazo</h2>
+    <h2 id="c-mosaico-t" class="sr-only">{t.mosaic}</h2>
     <ul class="bento bento-home">
       {
         [familias, inclusion, investigacion, recursos].map(
           (p) =>
             p && (
               <li class:list={['tile reveal', `tile-${p.id}`]}>
-                <a href={p.href} class="tile-link">
+                <a href={localize(p.href, lang)} class="tile-link">
                   <span class="tile-icon">
                     <Icon name={iconFor[p.id] ?? 'arrow-right'} class="size-6" />
                   </span>
@@ -69,25 +112,25 @@ const milestones = timeline.filter((t) => ['2017', '2018', '2019', 'Oct 2023', '
       <li class="tile tile-media tile-photo reveal">
         <Photo
           src={familiesPhoto}
-          alt="Familias, niñas, niños y equipo de TEApoyamos al aire libre con la pancarta de la fundación."
+          alt={t.photoAlt}
           class="size-full min-h-60"
           sizes="(min-width: 1024px) 50vw, 100vw"
         />
       </li>
       <li class="tile tile-soft tile-fact reveal">
         <p class="num text-4xl font-bold text-primary">2018</p>
-        <p class="mt-2 text-muted">Constituida en Cali por familias de personas autistas</p>
+        <p class="mt-2 text-muted">{t.founded}</p>
       </li>
       <li class="tile tile-soft tile-fact2 reveal">
         <p class="num text-4xl font-bold text-primary">6</p>
-        <p class="mt-2 text-muted">Universidades aliadas</p>
+        <p class="mt-2 text-muted">{t.universities}</p>
       </li>
       {
         latest && (
           <li class="tile tile-post reveal">
-            <a href={`/blog/${latest.id}`} class="tile-link">
+            <a href={localize(`/blog/${latest.slug}`, lang)} class="tile-link">
               <span class="text-sm text-muted">
-                Último en el blog · <time datetime={latest.data.date.toISOString()}>{formatDate(latest.data.date)}</time>
+                {t.latest} · <time datetime={latest.data.date.toISOString()}>{formatDate(latest.data.date, lang)}</time>
               </span>
               <span class="mt-2 block text-xl font-bold">{latest.data.title}</span>
               <span class="mt-2 line-clamp-2 block text-muted">{latest.data.description}</span>
@@ -98,22 +141,22 @@ const milestones = timeline.filter((t) => ['2017', '2018', '2019', 'Oct 2023', '
       <li class="tile tile-talk reveal">
         <a href={site.whatsapp} class="tile-link">
           <span class="tile-icon"><Icon name="whatsapp-logo" class="size-6" /></span>
-          <span class="mt-auto pt-6 text-xl font-bold">¿Hablamos?</span>
+          <span class="mt-auto pt-6 text-xl font-bold">{t.talk}</span>
           <span class="mt-1 text-muted">WhatsApp {site.phone}</span>
         </a>
       </li>
       <li class="tile tile-give reveal">
-        <a href="/apoyanos" class="tile-link">
+        <a href={localize('/apoyanos', lang)} class="tile-link">
           <span class="tile-icon tile-icon-accent"><Icon name="hand-heart" class="size-6" /></span>
-          <span class="mt-auto pt-6 text-xl font-bold">Apóyanos</span>
-          <span class="mt-1 text-muted">Donaciones, alianzas y voluntariado</span>
+          <span class="mt-auto pt-6 text-xl font-bold">{t.give}</span>
+          <span class="mt-1 text-muted">{t.giveText}</span>
         </a>
       </li>
     </ul>
   </section>
 
   <section aria-labelledby="c-principios" class="mx-auto mt-24 max-w-content px-4 sm:px-6">
-    <h2 id="c-principios" class="text-[clamp(1.8rem,3.4vw,2.5rem)]">Cinco ideas que guían todo lo que hacemos</h2>
+    <h2 id="c-principios" class="text-[clamp(1.8rem,3.4vw,2.5rem)]">{t.principlesTitle}</h2>
     <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
       {
         principles.map((p) => (
@@ -128,17 +171,17 @@ const milestones = timeline.filter((t) => ['2017', '2018', '2019', 'Oct 2023', '
 
   <section aria-labelledby="c-camino" class="mt-24 bg-surface py-16">
     <div class="mx-auto flex max-w-content flex-wrap items-end justify-between gap-4 px-4 sm:px-6">
-      <h2 id="c-camino" class="text-[clamp(1.8rem,3.4vw,2.5rem)]">El camino recorrido</h2>
-      <a href="/quienes-somos/historia" class="inline-flex items-center gap-2 font-semibold text-primary">
-        Historia completa <Icon name="arrow-right" />
+      <h2 id="c-camino" class="text-[clamp(1.8rem,3.4vw,2.5rem)]">{t.historyTitle}</h2>
+      <a href={localize('/quienes-somos/historia', lang)} class="inline-flex items-center gap-2 font-semibold text-primary">
+        {t.historyCta} <Icon name="arrow-right" />
       </a>
     </div>
     <ol class="mx-auto mt-8 grid max-w-content gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
       {
-        milestones.map((t) => (
+        milestones.map((m) => (
           <li class="rounded-theme-lg bg-bg p-5">
-            <p class="num text-xl font-bold text-primary">{t.year}</p>
-            <p class="mt-1.5 text-[0.92rem] leading-relaxed text-muted">{t.text}</p>
+            <p class="num text-xl font-bold text-primary">{m.year}</p>
+            <p class="mt-1.5 text-[0.92rem] leading-relaxed text-muted">{m.text}</p>
           </li>
         ))
       }
@@ -146,7 +189,7 @@ const milestones = timeline.filter((t) => ['2017', '2018', '2019', 'Oct 2023', '
   </section>
 
   <section aria-labelledby="c-aliados" class="mx-auto mt-20 max-w-content px-4 sm:px-6">
-    <h2 id="c-aliados" class="text-[clamp(1.6rem,3vw,2.2rem)]">Trabajamos con</h2>
+    <h2 id="c-aliados" class="text-[clamp(1.6rem,3vw,2.2rem)]">{t.alliesTitle}</h2>
     <AlliesList />
   </section>
 </div>

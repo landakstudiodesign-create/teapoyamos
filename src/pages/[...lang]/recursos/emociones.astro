@@ -1,0 +1,163 @@
+---
+export { getStaticPaths } from '../../../lib/i18n';
+
+import type { ImageMetadata } from 'astro';
+import alegria from '../../../assets/wix/reconocimiento/popup-alegria.png';
+import asco from '../../../assets/wix/reconocimiento/popup-asco.png';
+import ira from '../../../assets/wix/reconocimiento/popup-ira.png';
+import miedo from '../../../assets/wix/reconocimiento/popup-miedo.png';
+import sorpresa from '../../../assets/wix/reconocimiento/popup-sorpresa.png';
+import tristeza from '../../../assets/wix/reconocimiento/popup-tristeza.png';
+import Icon from '../../../components/Icon.astro';
+import Photo from '../../../components/Photo.astro';
+import Page from '../../../layouts/Page.astro';
+import { getLang, localize } from '../../../lib/i18n';
+
+interface Emotion {
+  id: string;
+  name: string;
+  text: string;
+  image: ImageMetadata;
+  alt: string;
+}
+
+const lang = getLang(Astro.url);
+
+const esEmotions: Emotion[] = [
+  {
+    id: 'asco',
+    name: 'Asco',
+    text: 'Sensación de desagrado que produce alguien o algo, causando rechazo y ganas de apartarse. Puede manifestarse a través de muecas, como arrugar la nariz, ceño fruncido, el levantamiento de las mejillas. También puede experimentarse frente a determinados alimentos u olores.',
+    image: asco,
+    alt: 'Joven arrugando la cara con gesto de asco, sobre fondo verde.',
+  },
+  {
+    id: 'miedo',
+    name: 'Miedo',
+    text: 'Surge cuando se encuentra en una situación percibida como amenazante o peligrosa. Puede manifestarse a través de expresiones faciales como elevar las cejas, apertura de los labios. provocando la necesidad de protegerse y huir.',
+    image: miedo,
+    alt: 'Niño asustado con las manos en la boca, sobre fondo azul.',
+  },
+  {
+    id: 'alegria',
+    name: 'Alegría',
+    text: 'Experimenta una sensación de bienestar, optimismo y una actitud positiva hacia la vida. Pueden expresarse a través de una sonrisa en su rostro, risas, movimientos corporales animados como saltos de alegría y un tono de voz enérgico.',
+    image: alegria,
+    alt: 'Niño sonriente con los brazos arriba, sobre fondo celeste.',
+  },
+  {
+    id: 'sorpresa',
+    name: 'Sorpresa',
+    text: 'Se experimenta cuando algo inesperado sucede o se descubre algo nuevo que estaba oculto o resulta extraño. Esta emoción puede expresarse a través de un grito o mediante la expresión facial, donde las cejas se elevan, mientras los ojos y la boca se abren.',
+    image: sorpresa,
+    alt: 'Niño con cara de sorpresa y camiseta naranja, sobre fondo rosado.',
+  },
+  {
+    id: 'ira',
+    name: 'Ira',
+    text: 'Se experimenta cuando siente irritación, indignación o recibe algún daño por parte de alguien o alguna situación. Puede manifestarse con tensión en los labios, que se muestran apretados, al juntar las cejas sobre la nariz y al apretar los puños. Además, puede expresarse a través de gritos, golpear objetos, dar puñetazos o patadas.',
+    image: ira,
+    alt: 'Joven gritando con enojo, sobre fondo naranja.',
+  },
+  {
+    id: 'tristeza',
+    name: 'Tristeza',
+    text: 'Surge cuando se siente desanimado, apagado o con una sensación de pérdida, pudiendo llegar incluso a las lágrimas o al llanto. Puede manifestarse a través de acciones faciales como las comisuras de los labios que van hacia abajo. Además, en muchas personas es habitual también elevar las cejas y juntarlas.',
+    image: tristeza,
+    alt: 'Niña triste con las manos en la cara, sobre fondo azul.',
+  },
+];
+
+const enEmotions: Emotion[] = [
+  {
+    id: 'asco',
+    name: 'Disgust',
+    text: 'A feeling of dislike toward someone or something. It makes us reject it and want to move away. It can show in the face: a wrinkled nose, a frown, raised cheeks. We can also feel it with certain foods or smells.',
+    image: asco,
+    alt: 'A young person wrinkling their face in disgust, on a green background.',
+  },
+  {
+    id: 'miedo',
+    name: 'Fear',
+    text: 'It appears when we are in a situation that feels threatening or dangerous. It can show in the face: raised eyebrows, lips apart. It makes us want to protect ourselves and run away.',
+    image: miedo,
+    alt: 'A frightened boy with his hands over his mouth, on a blue background.',
+  },
+  {
+    id: 'alegria',
+    name: 'Joy',
+    text: 'A feeling of well-being, optimism and a positive attitude toward life. It can show as a smile, laughter, lively movements like jumping for joy, and an energetic tone of voice.',
+    image: alegria,
+    alt: 'A smiling boy with his arms up, on a light blue background.',
+  },
+  {
+    id: 'sorpresa',
+    name: 'Surprise',
+    text: 'We feel it when something unexpected happens, or when we discover something new, hidden or strange. It can show as a shout or in the face: the eyebrows go up while the eyes and mouth open.',
+    image: sorpresa,
+    alt: 'A boy with a surprised face and an orange T-shirt, on a pink background.',
+  },
+  {
+    id: 'ira',
+    name: 'Anger',
+    text: 'We feel it when we are irritated or outraged, or when someone or something hurts us. It can show as tight, pressed lips, eyebrows pulled together over the nose and clenched fists. It can also show as shouting, hitting objects, punching or kicking.',
+    image: ira,
+    alt: 'A young person shouting angrily, on an orange background.',
+  },
+  {
+    id: 'tristeza',
+    name: 'Sadness',
+    text: 'It appears when we feel discouraged, low or a sense of loss. It can even bring tears or crying. It can show in the face: the corners of the mouth turn down. Many people also raise their eyebrows and pull them together.',
+    image: tristeza,
+    alt: 'A sad girl with her hands on her face, on a blue background.',
+  },
+];
+
+const es = {
+  emotions: esEmotions,
+  title: 'Reconoce emociones',
+  lead: '¡En esta sección, los invitamos a sumergirse en el fascinante mundo de las emociones! Aquí encontrarán una variedad de emociones cuidadosamente seleccionadas para su fácil reconocimiento.',
+  practice:
+    '¿Quieres practicar? En Situaciones y Emociones hay cuatro historias cotidianas para identificar emociones y elegir cómo afrontarlas.',
+  goSituations: 'Ir a Situaciones',
+};
+const en: typeof es = {
+  emotions: enEmotions,
+  title: 'Recognize emotions',
+  lead: 'In this section, we invite you to explore the fascinating world of emotions! Here you will find a set of emotions, carefully chosen so they are easy to recognize.',
+  practice:
+    'Want to practice? In Situations and Emotions there are four everyday stories. You can name the emotion and choose how to handle it.',
+  goSituations: 'Go to Situations',
+};
+const t = { es, en }[lang];
+---
+
+<Page
+  title={t.title}
+  lead={t.lead}
+  area="recursos"
+  section="/recursos"
+>
+  <ul class="grid gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      t.emotions.map((e) => (
+        <li>
+          <article id={e.id} aria-labelledby={`${e.id}-title`}>
+            <Photo src={e.image} alt={e.alt} class="aspect-[4/5]" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" />
+            <h2 id={`${e.id}-title`} class="mt-6 text-[clamp(1.6rem,2.6vw,2.1rem)]">
+              {e.name}
+            </h2>
+            <p class="mt-3 leading-relaxed">{e.text}</p>
+          </article>
+        </li>
+      ))
+    }
+  </ul>
+
+  <aside class="mt-20 flex flex-wrap items-center justify-between gap-6 border-t border-line pt-8">
+    <p class="max-w-xl text-lg">{t.practice}</p>
+    <a href={localize('/recursos/situaciones', lang)} class="btn btn-primary">
+      {t.goSituations} <Icon name="arrow-right" />
+    </a>
+  </aside>
+</Page>

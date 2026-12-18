@@ -1,0 +1,240 @@
+---
+export { getStaticPaths } from '../../../lib/i18n';
+
+import eventPhoto from '../../../assets/wix/quienes-somos/evento-marco-autismo-teapoyamos.png';
+import Icon from '../../../components/Icon.astro';
+import Accordion from '../../../components/options/Accordion.astro';
+import ActionCards from '../../../components/options/ActionCards.astro';
+import Chapter from '../../../components/options/Chapter.astro';
+import DocLayout from '../../../components/options/DocLayout.astro';
+import Photo from '../../../components/Photo.astro';
+import { foundation } from '../../../data/foundation';
+import { site } from '../../../data/site';
+import Page from '../../../layouts/Page.astro';
+import { getLang, localize } from '../../../lib/i18n';
+import type { IconName } from '../../../lib/icons';
+
+const lang = getLang(Astro.url);
+const { mission, principles, vision } = foundation[lang];
+
+type MoreItem = { title: string; text: string; href: string; icon: IconName; cta: string };
+
+const es = {
+  title: '¿Quiénes somos?',
+  lead: 'TEApoyamos es una fundación sin ánimo de lucro creada en Cali en 2018 por un grupo de familias de personas con autismo. Lo que empezó como un espacio de intercambio entre padres y madres que buscaban orientación se convirtió en una organización que hoy acompaña, forma e investiga.',
+  photoAlt:
+    'Familias y equipo de TEApoyamos posan al aire libre con un marco gigante de cartón que dice Autismo, TEApoyamos.',
+  mission: 'Misión',
+  vision: 'Visión 2032',
+  principles: 'Principios',
+  fivePrinciples: 'Cinco principios',
+  moreAbout: 'Más sobre nosotros',
+  whatToKnow: '¿Qué quieres saber?',
+  missionVision: 'Misión y visión',
+  today: 'Lo que hacemos hoy',
+  heading: 'A dónde vamos',
+  howWeWork: 'Cómo trabajamos',
+  openOne: 'Cinco principios. Abre el que te interese.',
+  talk: '¿Quieres hablar con nosotros?',
+  talkText: 'Respondemos a familias, colegios, profesionales e instituciones.',
+  write: 'Escríbenos',
+  more: [
+    {
+      title: 'Nuestra historia',
+      text: 'De un conversatorio entre familias en 2017 a un centro de investigación en 2026.',
+      href: '/quienes-somos/historia',
+      icon: 'calendar-blank',
+      cta: 'Ver la línea de tiempo',
+    },
+    {
+      title: 'El equipo',
+      text: 'Las personas que acompañan, forman e investigan en la fundación.',
+      href: '/quienes-somos/equipo',
+      icon: 'users-three',
+      cta: 'Conocer al equipo',
+    },
+    {
+      title: 'Aliados y redes',
+      text: 'Universidades, sector productivo, organizaciones sociales y colegios.',
+      href: '/quienes-somos/aliados',
+      icon: 'graduation-cap',
+      cta: 'Ver aliados',
+    },
+  ] as MoreItem[],
+};
+
+const en: typeof es = {
+  title: 'About us',
+  lead: 'TEApoyamos is a non-profit foundation started in Cali in 2018 by a group of families of autistic people. It began as a place where parents looking for guidance could share experiences. Today it is an organization that supports families, trains people and does research.',
+  photoAlt: 'TEApoyamos families and team pose outdoors with a giant cardboard frame that reads Autismo, TEApoyamos.',
+  mission: 'Mission',
+  vision: 'Vision 2032',
+  principles: 'Principles',
+  fivePrinciples: 'Five principles',
+  moreAbout: 'More about us',
+  whatToKnow: 'What would you like to know?',
+  missionVision: 'Mission and vision',
+  today: 'What we do today',
+  heading: 'Where we are going',
+  howWeWork: 'How we work',
+  openOne: 'Five principles. Open the one you are interested in.',
+  talk: 'Would you like to talk to us?',
+  talkText: 'We answer families, schools, professionals and institutions.',
+  write: 'Message us',
+  more: [
+    {
+      title: 'Our story',
+      text: 'From a conversation between families in 2017 to a research center in 2026.',
+      href: '/quienes-somos/historia',
+      icon: 'calendar-blank',
+      cta: 'See the timeline',
+    },
+    {
+      title: 'The team',
+      text: 'The people who support, train and do research at the foundation.',
+      href: '/quienes-somos/equipo',
+      icon: 'users-three',
+      cta: 'Meet the team',
+    },
+    {
+      title: 'Allies and networks',
+      text: 'Universities, businesses, social organizations and schools.',
+      href: '/quienes-somos/aliados',
+      icon: 'graduation-cap',
+      cta: 'See our allies',
+    },
+  ],
+};
+
+const t = { es, en }[lang];
+const principleItems = principles.map((p) => ({ title: p.name, text: p.text }));
+---
+
+<Page
+  title={t.title}
+  lead={t.lead}
+  section="/quienes-somos"
+>
+  <div class="only-a">
+    <DocLayout
+      chapters={[
+        { id: 'qs-a-mision', title: t.mission },
+        { id: 'qs-a-vision', title: t.vision },
+        { id: 'qs-a-principios', title: t.principles },
+        { id: 'qs-a-mas', title: t.moreAbout },
+      ]}
+    >
+      <Chapter id="qs-a-mision" n={1} title={t.mission}>
+        <div class="mt-6 grid items-start gap-10 xl:grid-cols-[1.1fr_1fr]">
+          <p class="text-lg leading-relaxed">{mission}</p>
+          <Photo src={eventPhoto} alt={t.photoAlt} class="aspect-[4/3]" />
+        </div>
+      </Chapter>
+      <Chapter id="qs-a-vision" n={2} title={t.vision}>
+        <p class="mt-6 max-w-[68ch] text-lg leading-relaxed">{vision}</p>
+      </Chapter>
+      <Chapter id="qs-a-principios" n={3} title={t.fivePrinciples}>
+        <ol class="mt-8 grid gap-6">
+          {
+            principles.map((p, i) => (
+              <li class="grid gap-2 border-t border-line pt-5 md:grid-cols-[3rem_16rem_1fr] md:gap-6">
+                <span class="num font-bold text-primary">{i + 1}.</span>
+                <strong class="text-lg">{p.name}</strong>
+                <span class="leading-relaxed text-muted">{p.text}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </Chapter>
+      <Chapter id="qs-a-mas" n={4} title={t.moreAbout}>
+        <ul class="mt-8 border-t border-line">
+          {
+            t.more.map((m) => (
+              <li class="group relative grid gap-1 border-b border-line py-5 md:grid-cols-[16rem_1fr_auto] md:gap-8">
+                <a href={localize(m.href, lang)} class="font-semibold text-ink no-underline after:absolute after:inset-0 group-hover:text-primary">
+                  {m.title}
+                </a>
+                <span class="text-muted">{m.text}</span>
+                <Icon name="arrow-right" class="hidden size-6 self-center text-primary md:inline-flex" />
+              </li>
+            ))
+          }
+        </ul>
+      </Chapter>
+    </DocLayout>
+  </div>
+
+  <div class="only-b">
+    <h2 class="text-[clamp(1.6rem,3vw,2.2rem)]">{t.whatToKnow}</h2>
+    <div class="mt-6">
+      <ActionCards items={t.more} class="md:grid-cols-3" />
+    </div>
+
+    <section aria-labelledby="qs-b-proposito" class="mt-20 grid gap-6 md:grid-cols-2">
+      <h2 id="qs-b-proposito" class="sr-only">{t.missionVision}</h2>
+      <div class="reveal rounded-theme-lg bg-surface p-8">
+        <p class="font-semibold text-primary">{t.today}</p>
+        <h3 class="mt-1 text-2xl">{t.mission}</h3>
+        <p class="mt-4 leading-relaxed text-muted">{mission}</p>
+      </div>
+      <div class="reveal rounded-theme-lg bg-surface p-8">
+        <p class="font-semibold text-primary">{t.heading}</p>
+        <h3 class="mt-1 text-2xl">{t.vision}</h3>
+        <p class="mt-4 leading-relaxed text-muted">{vision}</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="qs-b-principios" class="mt-20 grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+      <div>
+        <h2 id="qs-b-principios" class="text-[clamp(1.6rem,3vw,2.2rem)]">{t.howWeWork}</h2>
+        <p class="mt-3 text-muted">{t.openOne}</p>
+      </div>
+      <Accordion items={principleItems} />
+    </section>
+
+    <section class="mt-20 grid gap-6 rounded-theme-lg border border-line p-8 sm:p-10 md:grid-cols-[1fr_auto] md:items-center">
+      <div>
+        <h2 class="text-2xl">{t.talk}</h2>
+        <p class="mt-2 text-muted">{t.talkText}</p>
+      </div>
+      <a href={site.whatsapp} class="btn btn-primary"><Icon name="whatsapp-logo" /> {t.write}</a>
+    </section>
+  </div>
+
+  <div class="only-c">
+    <ul class="bento">
+      <li class="tile tile-media reveal sm:col-span-2 sm:row-span-2">
+        <Photo src={eventPhoto} alt={t.photoAlt} class="size-full min-h-72" sizes="(min-width: 1024px) 50vw, 100vw" />
+      </li>
+      <li class="tile reveal sm:col-span-2">
+        <p class="text-sm font-semibold text-primary">{t.mission}</p>
+        <p class="mt-2 leading-relaxed">{mission}</p>
+      </li>
+      <li class="tile tile-soft reveal sm:col-span-2">
+        <p class="text-sm font-semibold text-primary">{t.vision}</p>
+        <p class="mt-2 leading-relaxed text-muted">{vision}</p>
+      </li>
+      {
+        principles.map((p) => (
+          <li class="tile reveal">
+            <h2 class="text-lg">{p.name}</h2>
+            <p class="mt-2 text-[0.95rem] leading-relaxed text-muted">{p.text}</p>
+          </li>
+        ))
+      }
+      {
+        t.more.map((m) => (
+          <li class="tile reveal">
+            <a href={localize(m.href, lang)} class="tile-link">
+              <span class="tile-icon">
+                <Icon name={m.icon} class="size-6" />
+              </span>
+              <span class="mt-auto pt-6 text-xl font-bold">{m.title}</span>
+              <span class="mt-1 text-muted">{m.text}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Page>

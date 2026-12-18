@@ -1,0 +1,31 @@
+---
+export { getStaticPaths } from '../../../lib/i18n';
+
+import PersonCard from '../../../components/PersonCard.astro';
+import { team } from '../../../data/team';
+import Page from '../../../layouts/Page.astro';
+import { getLang } from '../../../lib/i18n';
+
+const lang = getLang(Astro.url);
+
+const es = {
+  title: 'Equipo',
+  lead: 'Dedicación, experiencia y pasión.',
+  note: 'Las fotos del sitio actual son retratos de muestra de la plantilla de Wix y no corresponden a estas personas. Los espacios quedan listos para las fotos reales del equipo.',
+};
+
+const en: typeof es = {
+  title: 'Team',
+  lead: 'Dedication, experience and passion.',
+  note: 'The photos on the current site are sample portraits from the Wix template and do not show these people. The spaces are ready for the team’s real photos.',
+};
+
+const t = { es, en }[lang];
+---
+
+<Page title={t.title} lead={t.lead} section="/quienes-somos">
+  <div class="grid gap-x-12 gap-y-10 lg:grid-cols-2">
+    {team[lang].map((person) => <PersonCard person={person} />)}
+  </div>
+  <p class="mt-12 max-w-2xl text-muted">{t.note}</p>
+</Page>

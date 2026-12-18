@@ -1,0 +1,56 @@
+---
+export { getStaticPaths } from '../../../lib/i18n';
+
+import manos from '../../../assets/wix/caa/manos-ninos-recortes.png';
+import Icon from '../../../components/Icon.astro';
+import Photo from '../../../components/Photo.astro';
+import Page from '../../../layouts/Page.astro';
+import { getLang, localize } from '../../../lib/i18n';
+
+const lang = getLang(Astro.url);
+const es = {
+  title: 'Comunicación Alternativa (CAA)',
+  lead: 'Un enfoque para facilitar la comunicación de las personas con Trastorno del Espectro Autista (TEA) que tienen dificultades para el habla verbal.',
+  paragraphs: [
+    'La comunicación alternativa (CAA) es un enfoque utilizado para facilitar la comunicación de las personas con Trastorno del Espectro Autista (TEA) que tienen dificultades para el habla verbal. Consiste en el uso de diferentes sistemas, como imágenes, pictogramas, gestos, lenguaje de señas o herramientas tecnológicas, las cuales permiten que los individuos puedan comunicarse y participar en las interacciones sociales.',
+    'La CAA se adapta a las necesidades y habilidades de cada persona con TEA, proporcionándoles una forma efectiva y accesible de comunicación que les permite expresar sus pensamientos, deseos y necesidades. No solo ayuda a las personas con TEA a comunicarse, también contribuye a mejorar su calidad de vida al aumentar su autonomía y al desarrollar ciertas competencias del aprendizaje. Al proporcionarles las herramientas necesarias para expresarse, la CAA brinda la oportunidad de participar en actividades diarias, establecer relaciones sociales y acceder a la educación de manera más efectiva. Además, puede promover la construcción del lenguaje y facilitar la transición hacia formas de comunicación más complejas. Es importante destacar que cada individuo con TEA es único y requiere un enfoque personalizado en la implementación de la comunicación alternativa, teniendo en cuenta sus fortalezas, preferencias y necesidades específicas.',
+  ],
+  imageAlt: 'Manos de niños recortando y ordenando figuras de cartulina sobre una mesa verde.',
+  moreDocs: '{t.moreDocs}',
+  apps: 'Apps de comunicación',
+};
+const en: typeof es = {
+  title: 'Augmentative and Alternative Communication (AAC)',
+  lead: 'An approach that makes communication easier for people with Autism Spectrum Disorder (ASD) who find spoken language difficult.',
+  paragraphs: [
+    'Augmentative and alternative communication (AAC) is an approach that makes communication easier for people with Autism Spectrum Disorder (ASD) who find spoken language difficult. It uses different systems, such as pictures, pictograms, gestures, sign language or technology tools. These help each person communicate and take part in social interactions.',
+    'AAC is adapted to the needs and abilities of each autistic person. It gives them an effective and accessible way to express their thoughts, wishes and needs. AAC does more than help autistic people communicate. It also improves their quality of life, because it builds independence and supports some learning skills. With the right tools to express themselves, people can take part in daily activities, build relationships and access education more effectively. AAC can also support language development and help the move toward more complex forms of communication. Every autistic person is unique. Using AAC well needs a personal approach that takes into account each person’s strengths, preferences and specific needs.',
+  ],
+  imageAlt: 'Children’s hands cutting out and arranging cardboard shapes on a green table.',
+  moreDocs: 'More about AAC (PDF in Spanish, alfasaac.com)',
+  apps: 'Communication apps',
+};
+const t = { es, en }[lang];
+---
+
+<Page
+  title={t.title}
+  lead={t.lead}
+  area="recursos"
+  section="/recursos"
+>
+  <div class="grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:items-start">
+    <div class="prose-flow text-lg">
+      {t.paragraphs.map((p) => <p>{p}</p>)}
+    </div>
+    <Photo src={manos} alt={t.imageAlt} class="aspect-[16/9]" />
+  </div>
+
+  <div class="mt-12 flex flex-wrap gap-3">
+    <a href="https://alfasaac.com/wp-content/uploads/2021/01/comunicacinaumentativayalterna.pdf" rel="noopener" class="btn btn-primary">
+      {t.moreDocs}
+      <Icon name="arrow-up-right" />
+    </a>
+    <a href={localize('/recursos/apps', lang)} class="btn btn-ghost text-primary">{t.apps} <Icon name="arrow-right" /></a>
+  </div>
+</Page>

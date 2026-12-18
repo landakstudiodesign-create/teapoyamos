@@ -1,0 +1,107 @@
+---
+export { getStaticPaths } from '../../../lib/i18n';
+
+import stagePhoto from '../../../assets/wix/participaciones/grupo-auditorio-icesi-chatgpt.png';
+import Icon from '../../../components/Icon.astro';
+import Photo from '../../../components/Photo.astro';
+import { production as productionByLang } from '../../../data/production';
+import Page from '../../../layouts/Page.astro';
+import { getLang, localize, ui } from '../../../lib/i18n';
+
+const lang = getLang(Astro.url);
+const production = productionByLang[lang];
+const es = {
+  title: 'Investigación en la que hemos participado',
+  lead: 'No empezamos a investigar con la creación del Centro. El CIIS formaliza un trabajo que la Fundación viene haciendo desde hace años junto a universidades, grupos de investigación y estudiantes.',
+  intro: [
+    'Una organización de familias rara vez aparece como actor de investigación. Suele aparecer como fuente de datos, como puerta de entrada al “campo” o como destinataria de resultados que nunca vuelve a ver. TEApoyamos ha trabajado de otra manera: formulando preguntas, participando en proyectos con universidades, asesorando y dirigiendo trabajos de grado, y produciendo conocimiento propio.',
+    'Este es el registro de esa participación, diferenciando en cada caso cuál fue nuestro rol real.',
+  ],
+  photoAlt:
+    'Grupo grande de personas sobre el escenario de un auditorio; en la pantalla, el logo de la Universidad Icesi.',
+  ctaTitle: '¿Quieres investigar con nosotros?',
+  ctaText:
+    'Estamos abiertos a coformular proyectos, recibir estudiantes de pregrado y maestría, dirigir trabajos de grado y establecer alianzas de investigación con universidades y centros nacionales e internacionales.',
+  propose: 'Proponer alianza',
+  projects: 'Ver proyectos',
+};
+const en: typeof es = {
+  title: 'Research we have taken part in',
+  lead: 'We did not start doing research when the Center was created. The CIIS formalizes work the Foundation has been doing for years with universities, research groups and students.',
+  intro: [
+    'An organization of families rarely appears as a research actor. It usually appears as a source of data, as a way into “the field”, or as the recipient of results it never sees again. TEApoyamos has worked differently: asking questions, taking part in projects with universities, advising and supervising degree projects, and producing our own knowledge.',
+    'This is the record of that work. For each item, we state what our real role was.',
+  ],
+  photoAlt: 'A large group of people on an auditorium stage; the Universidad Icesi logo is on the screen.',
+  ctaTitle: 'Do you want to do research with us?',
+  ctaText:
+    'We are open to co-designing projects, hosting undergraduate and master’s students, supervising degree projects and building research partnerships with universities and centers in Colombia and abroad.',
+  propose: 'Propose a partnership',
+  projects: 'See projects',
+};
+const t = { es, en }[lang];
+---
+
+<Page title={t.title} lead={t.lead} area="investigacion" section="/investigacion">
+  <div class="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+    <div class="prose-flow text-lg">
+      {t.intro.map((p) => <p>{p}</p>)}
+    </div>
+    <Photo
+      src={stagePhoto}
+      aiGenerated
+      alt={t.photoAlt}
+      class="aspect-[4/3]"
+    />
+  </div>
+
+  <nav aria-label={ui[lang].onThisPage} class="mt-16 flex flex-wrap gap-2">
+    {
+      production.map((g) => (
+        <a href={`#${g.id}`} class="rounded-theme border border-line px-3 py-1.5 text-sm font-semibold text-ink no-underline hover:border-primary hover:text-primary">
+          {g.title}
+        </a>
+      ))
+    }
+  </nav>
+
+  <div class="mt-14 grid gap-20">
+    {
+      production.map((g) => (
+        <section id={g.id} aria-labelledby={`${g.id}-t`} class="grid gap-8 lg:grid-cols-[1fr_2fr]">
+          <div>
+            <h2 id={`${g.id}-t`} class="text-[clamp(1.7rem,3vw,2.2rem)] lg:sticky lg:top-28">
+              {g.title}
+            </h2>
+            {g.intro && <p class="mt-4 leading-relaxed text-muted">{g.intro}</p>}
+          </div>
+          <ol class="grid gap-8">
+            {g.entries.map((e) => (
+              <li class="grid gap-1 border-t border-line pt-5 sm:grid-cols-[7.5rem_1fr] sm:gap-6">
+                <p class="display num text-xl text-primary">{e.year}</p>
+                <div>
+                  <h3 class="text-xl leading-snug">{e.title}</h3>
+                  <p class="mt-1 text-sm font-semibold text-secondary">{e.where}</p>
+                  {e.text && <p class="mt-3 leading-relaxed text-muted">{e.text}</p>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))
+    }
+  </div>
+
+  <section class="mt-24 grid gap-6 rounded-theme-lg bg-primary p-8 text-on-primary sm:p-12 md:grid-cols-[1fr_auto] md:items-center">
+    <div>
+      <h2 class="text-3xl">{t.ctaTitle}</h2>
+      <p class="mt-3 max-w-2xl text-lg opacity-90">
+        {t.ctaText}
+      </p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a href={localize('/contacto', lang)} class="btn btn-accent">{t.propose} <Icon name="arrow-right" /></a>
+      <a href={localize('/investigacion/proyectos', lang)} class="btn btn-ghost">{t.projects}</a>
+    </div>
+  </section>
+</Page>

@@ -1,16 +1,19 @@
 ---
+import { getLang, ui } from '../../lib/i18n';
+
 interface Props {
   chapters: { id: string; title: string }[];
 }
 
 const { chapters } = Astro.props;
+const t = ui[getLang(Astro.url)];
 const number = (i: number) => String(i + 1).padStart(2, '0');
 ---
 
 <div class="lg:grid lg:grid-cols-[13rem_1fr] lg:gap-16">
-  <nav aria-label="En esta página">
+  <nav aria-label={t.onThisPage}>
     <details class="rounded-theme border border-line lg:hidden">
-      <summary class="cursor-pointer px-4 py-3 font-semibold">En esta página</summary>
+      <summary class="cursor-pointer px-4 py-3 font-semibold">{t.onThisPage}</summary>
       <ol class="grid gap-1 px-4 pb-4">
         {
           chapters.map((c, i) => (

@@ -1,0 +1,64 @@
+---
+export { getStaticPaths } from '../../../lib/i18n';
+
+import terapeuta from '../../../assets/wix/pragmatica/terapeuta-nino.png';
+import Icon from '../../../components/Icon.astro';
+import Photo from '../../../components/Photo.astro';
+import Page from '../../../layouts/Page.astro';
+import { getLang, localize } from '../../../lib/i18n';
+
+const lang = getLang(Astro.url);
+const es = {
+  title: 'Comunicación Pragmática',
+  lead: 'Descubrir los sentidos implícitos, ocultos o equívocos del acto comunicativo.',
+  paragraphs: [
+    'La palabra pragmática viene del término “praxi” (poner en práctica). La pragmática del lenguaje es una disciplina de la lingüística y de la comunicación. Esta se preocupa de la realización efectiva de un acto comunicativo.',
+    'El interés principal de la pragmática del lenguaje es descubrir los sentidos implícitos, ocultos o equívocos del acto comunicativo. Entendemos, entonces, que el lenguaje utiliza reglas o trampas asociadas en la puesta en práctica para esconder estos sentidos ocultos.',
+    'La comunicación pragmática en el contexto del Trastorno del Espectro Autista (TEA) se enfoca en desarrollar habilidades para entender y utilizar el lenguaje de manera funcional en situaciones sociales. Esto implica aprender a interpretar el lenguaje no verbal, comprender los turnos de conversación, adaptar el mensaje al interlocutor y utilizar estrategias de comunicación alternativas si es necesario.',
+  ],
+  imageAlt: 'Terapeuta con guantes realizando un ejercicio orofacial con un niño.',
+  moreDocs: '{t.moreDocs}',
+  caa: 'Comunicación Alternativa (CAA)',
+};
+const en: typeof es = {
+  title: 'Pragmatic Communication',
+  lead: 'Finding the implied, hidden or ambiguous meanings in communication.',
+  paragraphs: [
+    'The word pragmatics comes from the Greek “praxis” (putting into practice). Pragmatics is a field of linguistics and communication. It studies how communication actually works in real use.',
+    'The main goal of pragmatics is to find the implied, hidden or ambiguous meanings in what people say. Language follows rules, and sometimes uses tricks, that hide these meanings when we put it into practice.',
+    'For people with Autism Spectrum Disorder (ASD), pragmatic communication focuses on skills to understand and use language in a practical way in social situations. This means learning to read non-verbal language, understand turn-taking in conversation, adapt the message to the other person, and use alternative communication strategies when needed.',
+  ],
+  imageAlt: 'A therapist wearing gloves doing an oral-motor exercise with a boy.',
+  moreDocs: 'More about pragmatic communication (PDF in Spanish, idus.us.es)',
+  caa: 'Augmentative and Alternative Communication (AAC)',
+};
+const t = { es, en }[lang];
+---
+
+<Page
+  title={t.title}
+  lead={t.lead}
+  area="recursos"
+  section="/recursos"
+>
+  <div class="grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:items-start">
+    <div class="prose-flow text-lg">
+      {t.paragraphs.map((p) => <p>{p}</p>)}
+    </div>
+    <Photo src={terapeuta} alt={t.imageAlt} class="aspect-[4/3]" />
+  </div>
+
+  <div class="mt-12 flex flex-wrap gap-3">
+    <a
+      href="https://idus.us.es/bitstream/handle/11441/125741/1/TFG%20DECENA%20RODRIGUEZ%20ESPERANZA.pdf?sequence=1"
+      rel="noopener"
+      class="btn btn-primary"
+    >
+      {t.moreDocs}
+      <Icon name="arrow-up-right" />
+    </a>
+    <a href={localize('/recursos/comunicacion-caa', lang)} class="btn btn-ghost text-primary">
+      {t.caa} <Icon name="arrow-right" />
+    </a>
+  </div>
+</Page>

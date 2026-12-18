@@ -1,0 +1,115 @@
+---
+export { getStaticPaths } from '../../../lib/i18n';
+
+import classroomPhoto from '../../../assets/wix/inclusion-educativa/grupo-aula-pancarta-teapoyamos-chatgpt.png';
+import Icon from '../../../components/Icon.astro';
+import Photo from '../../../components/Photo.astro';
+import Page from '../../../layouts/Page.astro';
+import { getLang, localize } from '../../../lib/i18n';
+
+const lang = getLang(Astro.url);
+const es = {
+  title: 'Asesorías en inclusión educativa',
+  lead: 'Acompañamos a familias, colegios y profesionales a pasar de la buena intención a la práctica. Nuestras asesorías no parten de fórmulas generales: se apoyan en investigación propia sobre las barreras reales que enfrentan los estudiantes con autismo en las aulas de Cali y el Valle del Cauca.',
+  intro: [
+    'La ley colombiana garantiza el derecho a la educación inclusiva. El Decreto 1421 de 2017 y la Ley Estatutaria 1618 de 2013 establecen obligaciones concretas para las instituciones educativas, y la Ley 2628 de 2026 amplía el marco de atención al autismo. Sin embargo, entre la norma y el aula sigue habiendo una distancia que las familias conocen bien: cupos negados, PIAR que se firman pero no se implementan, docentes sin herramientas, y decisiones que se toman sin escuchar a la persona ni a su familia.',
+    'En TEApoyamos trabajamos sobre esa distancia, desde el modelo social de la discapacidad y desde la presunción de competencia de cada estudiante.',
+  ],
+  photoAlt: 'Grupo numeroso de personas reunidas en un salón con un pendón de TEApoyamos.',
+  accessesTitle: 'Tres accesos',
+  accesses: [
+    {
+      title: 'Para familias',
+      text: 'Orientación sobre derechos, acompañamiento en el PIAR y mediación con el colegio.',
+      href: '/que-hacemos/familias',
+    },
+    {
+      title: 'Para colegios e instituciones',
+      text: 'Diagnóstico de capacidad inclusiva, formación docente y el programa Ruta Inclusión.',
+      href: '#ruta-inclusion',
+    },
+    {
+      title: 'Para profesionales',
+      text: 'Formación especializada, supervisión de casos y actualización normativa.',
+      href: '/contacto',
+    },
+  ],
+  routeTitle: 'Ruta Inclusión, el programa para colegios',
+  route: [
+    'Diagnóstico institucional y acompañamiento en inclusión educativa, con producción de protocolos y formatos propios. Se implementó en 2023 en el Colegio Coomeva Cauca.',
+    'La base técnica de nuestras asesorías es la tesis de maestría de nuestra directora, Gina Carmenza Motta Urueta: <em>“Barreras institucionales y personales que obstaculizan la inclusión de niños y adolescentes con autismo en la escuela: análisis de casos en Cali”</em> (Universidad Icesi, 2025).',
+  ],
+  cta: 'Solicita información para tu institución',
+};
+const en: typeof es = {
+  title: 'Inclusive education advisory',
+  lead: 'We help families, schools and professionals turn good intentions into real practice. Our advice is not based on one-size-fits-all formulas. It draws on our own research into the real barriers that autistic students face in classrooms in Cali and Valle del Cauca.',
+  intro: [
+    'Colombian law guarantees the right to inclusive education. Decree 1421 of 2017 and Statutory Law 1618 of 2013 set clear duties for schools, and Law 2628 of 2026 widens the framework for autism care. Yet families know there is still a gap between the law and the classroom: schools that refuse to enroll a child, PIARs (individual reasonable-adjustments plans) that are signed but never put into practice, teachers without the right tools, and decisions made without listening to the person or their family.',
+    'At TEApoyamos we work to close that gap. We start from the social model of disability and from presuming every student is competent.',
+  ],
+  photoAlt: 'A large group of people gathered in a classroom with a TEApoyamos banner.',
+  accessesTitle: 'Three ways in',
+  accesses: [
+    {
+      title: 'For families',
+      text: 'Guidance on rights, support with the PIAR and mediation with the school.',
+      href: '/que-hacemos/familias',
+    },
+    {
+      title: 'For schools and institutions',
+      text: 'Assessment of inclusive capacity, teacher training and the Ruta Inclusión program.',
+      href: '#ruta-inclusion',
+    },
+    {
+      title: 'For professionals',
+      text: 'Specialized training, case supervision and updates on the law.',
+      href: '/contacto',
+    },
+  ],
+  routeTitle: 'Ruta Inclusión, our program for schools',
+  route: [
+    'An institutional assessment and support in inclusive education, including our own protocols and forms. It was carried out in 2023 at Colegio Coomeva Cauca.',
+    'The technical basis of our advice is the master’s thesis of our director, Gina Carmenza Motta Urueta: <em>“Barreras institucionales y personales que obstaculizan la inclusión de niños y adolescentes con autismo en la escuela: análisis de casos en Cali”</em> (Institutional and personal barriers to the inclusion of autistic children and adolescents in school: case analysis in Cali), Universidad Icesi, 2025.',
+  ],
+  cta: 'Request information for your institution',
+};
+const t = { es, en }[lang];
+---
+
+<Page title={t.title} lead={t.lead} area="inclusion" section="/que-hacemos">
+  <div class="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:items-center">
+    <div class="prose-flow text-lg">
+      {t.intro.map((p) => <p>{p}</p>)}
+    </div>
+    <Photo src={classroomPhoto} aiGenerated alt={t.photoAlt} class="aspect-[4/3]" />
+  </div>
+
+  <section aria-labelledby="accesos" class="mt-24">
+    <h2 id="accesos" class="text-[clamp(2rem,3.6vw,2.6rem)]">{t.accessesTitle}</h2>
+    <ul class="mt-8 grid gap-5 md:grid-cols-3">
+      {
+        t.accesses.map((a) => (
+          <li>
+            <a
+              href={localize(a.href, lang)}
+              class="flex h-full flex-col rounded-theme-lg bg-soft p-7 text-ink no-underline hover:text-primary"
+            >
+              <span class="display text-2xl">{a.title}</span>
+              <span class="mt-3 leading-relaxed text-muted">{a.text}</span>
+              <Icon name="arrow-right" class="mt-auto size-6 pt-5" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id="ruta-inclusion" aria-labelledby="ruta" class="mt-24 grid gap-10 lg:grid-cols-[1fr_1.3fr]">
+    <h2 id="ruta" class="text-[clamp(2rem,3.6vw,2.6rem)]">{t.routeTitle}</h2>
+    <div class="prose-flow text-lg">
+      {t.route.map((p) => <p set:html={p} />)}
+      <p><a href={localize('/contacto', lang)}>{t.cta}</a>.</p>
+    </div>
+  </section>
+</Page>

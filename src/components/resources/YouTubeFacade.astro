@@ -1,4 +1,5 @@
 ---
+import { getLang } from '../../lib/i18n';
 import Icon from '../Icon.astro';
 
 interface Props {
@@ -8,6 +9,10 @@ interface Props {
 }
 
 const { id, title, start } = Astro.props;
+const t = {
+  es: { play: 'Reproducir', source: 'video de YouTube' },
+  en: { play: 'Play', source: 'YouTube video' },
+}[getLang(Astro.url)];
 const watchUrl = `https://www.youtube.com/watch?v=${id}${start ? `&t=${start}s` : ''}`;
 const embedUrl = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${start ? `&start=${start}` : ''}`;
 ---
@@ -30,7 +35,7 @@ const embedUrl = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0$
     />
     <span class="relative inline-flex items-center gap-2 rounded-theme bg-ink/85 px-4 py-2 font-semibold">
       <Icon name="play-circle" class="size-6" />
-      Reproducir<span class="sr-only">: {title} (video de YouTube)</span>
+      {t.play}<span class="sr-only">: {title} ({t.source})</span>
     </span>
   </a>
 </div>
@@ -42,7 +47,7 @@ const embedUrl = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0$
       event.preventDefault();
       const iframe = document.createElement('iframe');
       iframe.src = link.dataset.embed ?? '';
-      iframe.title = link.dataset.title ?? 'Video de YouTube';
+      iframe.title = link.dataset.title ?? '';
       iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
       iframe.allowFullscreen = true;
       iframe.className = 'absolute inset-0 size-full border-0';

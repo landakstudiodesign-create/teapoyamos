@@ -10,6 +10,7 @@ import downloadSimple from '@phosphor-icons/core/regular/download-simple.svg?raw
 import envelopeSimple from '@phosphor-icons/core/regular/envelope-simple.svg?raw';
 import facebookLogo from '@phosphor-icons/core/regular/facebook-logo.svg?raw';
 import flask from '@phosphor-icons/core/regular/flask.svg?raw';
+import globe from '@phosphor-icons/core/regular/globe.svg?raw';
 import graduationCap from '@phosphor-icons/core/regular/graduation-cap.svg?raw';
 import handHeart from '@phosphor-icons/core/regular/hand-heart.svg?raw';
 import instagramLogo from '@phosphor-icons/core/regular/instagram-logo.svg?raw';
@@ -50,6 +51,7 @@ export const icons = {
   'play-circle': playCircle,
   'calendar-blank': calendarBlank,
   'caret-down': caretDown,
+  globe: globe,
   'graduation-cap': graduationCap,
   'chat-circle-dots': chatCircleDots,
   smiley: smiley,

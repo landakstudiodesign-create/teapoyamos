@@ -1,0 +1,242 @@
+---
+export { getStaticPaths } from '../../../lib/i18n';
+
+import colores from '../../../assets/wix/material-didactico/asociar-colores.png';
+import tamanos from '../../../assets/wix/material-didactico/asociar-tamanos.png';
+import comics from '../../../assets/wix/material-didactico/comics.png';
+import pictograma from '../../../assets/wix/material-didactico/pictograma.png';
+import coloresDetail from '../../../assets/wix/material-didactico/popup-asociar-colores.png';
+import tamanosDetail from '../../../assets/wix/material-didactico/popup-asociar-tamanos.png';
+import comicsDetail from '../../../assets/wix/material-didactico/popup-comics.png';
+import pictogramaDetail from '../../../assets/wix/material-didactico/popup-pictogramas.png';
+import puzlesDetail from '../../../assets/wix/material-didactico/popup-puzzles.png';
+import puzles from '../../../assets/wix/material-didactico/puzles.png';
+import titeres from '../../../assets/wix/material-didactico/titeres.png';
+import Icon from '../../../components/Icon.astro';
+import ResourceSheet, { type SheetImage } from '../../../components/resources/ResourceSheet.astro';
+import Page from '../../../layouts/Page.astro';
+import { getLang } from '../../../lib/i18n';
+
+interface Material {
+  id: string;
+  title: string;
+  text: string[];
+  download: string;
+  cover: SheetImage;
+  detail?: SheetImage;
+}
+
+const es: {
+  title: string;
+  lead: string;
+  intro: string;
+  energy: string;
+  explore: string;
+  externalNote: string;
+  download: string;
+  on: string;
+  materials: Material[];
+} = {
+  title: 'Material didáctico',
+  lead: 'Los materiales didácticos elaborados con recursos del medio proporcionan experiencias que los niños pueden aprovechar para identificar propiedades, clasificar, establecer semejanzas, diferencias, resolver problemas, entre otras.',
+  intro: 'Encuentra actividades y contenidos descargables como plantillas que se pueden usar en los hogares.',
+  energy: '¡Solo necesitan colores, tijeras, papel, pegamento y mucha energía para divertirse!',
+  explore: '¡Explora!',
+  externalNote:
+    'Las descargas llevan a sitios externos que publican el material; la fundación no aloja estos archivos.',
+  download: 'Descargar',
+  on: 'en',
+  materials: [
+    {
+      id: 'comics',
+      title: 'Comics',
+      text: [
+        'La función del cómic es comunicativa; consiste en la transmisión de sentido (función semántica) mediante la confrontación de representaciones, las del autor y las del lector.',
+      ],
+      download: 'https://historietas.net/historietas-para-completar/',
+      cover: { src: comics, alt: 'Niña pequeña armando un rompecabezas.' },
+      detail: {
+        src: comicsDetail,
+        alt: 'Página de cómic en blanco y negro con globos de diálogo vacíos para completar.',
+      },
+    },
+    {
+      id: 'asociar-colores',
+      title: 'Asociar Colores',
+      text: [
+        'Las tareas visuales motoras implican el uso de la lógica y la seriación para diferenciar patrones, formas y tamaños. Los colores permiten estimular aquellas habilidades por medio de la percepción y el desarrollo de la lateralidad para seguir secuencias de colores y relacionarlos con objetos.',
+      ],
+      download: 'http://www.mundoderukkia.com/2021/08/tarjetas-aprender-colores.html',
+      cover: { src: colores, alt: 'Manos sosteniendo un juguete sensorial de burbujas de colores.' },
+      detail: { src: coloresDetail, alt: 'Tarjeta del color amarillo con el dibujo de una abeja.' },
+    },
+    {
+      id: 'pictograma',
+      title: 'Pictograma',
+      text: [
+        'Los pictogramas son herramientas muy agradables y didácticas para que los niños aprendan a diferenciar actividades de la cotidianidad por medio de representaciones visuales fáciles de entender',
+      ],
+      download: 'https://www.imageneseducativas.com/autismo-tarjetas-con-pictogramas-para-ayudar-a-vestirse/',
+      cover: { src: pictograma, alt: 'Niño señalando tarjetas de pictogramas sobre una mesa de madera.' },
+      detail: { src: pictogramaDetail, alt: 'Niña sosteniendo un tablero de pictogramas.' },
+    },
+    {
+      id: 'asociar-tamanos',
+      title: 'Asociar Tamaños',
+      text: [
+        'Es importante desarrollar la percepción visual y el razonamiento lógico por medio del uso de material didáctico que fomenten la concentración. Se trabaja la seriación por medio de las actividades que implican la asociación de tamaños. Esta habilidad consiste en percibir las diferencias que hay entre cada objeto.',
+      ],
+      download: 'https://mega.nz/file/VFBXlDpL#mRo8yC3VeQOyOUXJXjWL_UBg2r778isMVL3t-bMBK1g',
+      cover: { src: tamanos, alt: 'Cartones de bingo con fichas de colores.' },
+      detail: { src: tamanosDetail, alt: 'Bolas de plastilina de colores ordenadas de menor a mayor tamaño.' },
+    },
+    {
+      id: 'puzles',
+      title: 'Puzles',
+      text: [
+        'Los puzzles y rompecabezas también son una buena opción para trabajar con ellos el desarrollo cognitivo y la lógica.',
+        'Empezaremos por puzzles sencillos de pocas piezas e iremos aumentando a medida que el niño o la niña se vaya sintiendo seguro.',
+      ],
+      download: 'https://www.imageneseducativas.com/puzzles-y-rompecabezas-imprimibles/',
+      cover: { src: puzles, alt: 'Camión de juguete de madera de colores.' },
+      detail: { src: puzlesDetail, alt: 'Manos de un niño armando un rompecabezas de números.' },
+    },
+    {
+      id: 'titeres',
+      title: 'Títeres',
+      text: [
+        'El desarrollo de la motricidad fina y el aprendizaje del vocabulario se puede trabajar con el uso de títeres para crear historias que se adapten al nivel de aprendizaje. La elaboración de los títeres implica desarrollar habilidades de motricidad y lógica para seguir instrucciones.',
+      ],
+      download: 'https://teatrotiteresretiro.es/wp-content/uploads/2019/11/Manualdeconstrucci%C3%B3n_TiteRRRecicla.pdf',
+      cover: { src: titeres, alt: 'Títeres de dedo hechos con papel.' },
+    },
+  ],
+};
+
+const en: typeof es = {
+  title: 'Learning materials',
+  lead: 'Learning materials made from everyday things give children experiences they can use to spot properties, sort, find similarities and differences, solve problems and more.',
+  intro:
+    'Find activities and downloadable content, like templates, that you can use at home. Most materials are in Spanish.',
+  energy: 'All you need is crayons, scissors, paper, glue and lots of energy to have fun!',
+  explore: 'Explore!',
+  externalNote:
+    'Downloads lead to outside websites that publish the material. The foundation does not host these files.',
+  download: 'Download',
+  on: 'from',
+  materials: [
+    {
+      id: 'comics',
+      title: 'Comics',
+      text: [
+        'Comics are a way to communicate. They share meaning by bringing together two points of view: the author’s and the reader’s.',
+      ],
+      download: 'https://historietas.net/historietas-para-completar/',
+      cover: { src: comics, alt: 'A little girl putting together a puzzle.' },
+      detail: { src: comicsDetail, alt: 'A black-and-white comic page with empty speech bubbles to fill in.' },
+    },
+    {
+      id: 'asociar-colores',
+      title: 'Matching colors',
+      text: [
+        'Visual-motor tasks use logic and ordering to tell patterns, shapes and sizes apart. Colors help build these skills through perception and a sense of left and right, so children can follow color sequences and link colors to objects.',
+      ],
+      download: 'http://www.mundoderukkia.com/2021/08/tarjetas-aprender-colores.html',
+      cover: { src: colores, alt: 'Hands holding a sensory toy with colorful bubbles.' },
+      detail: {
+        src: coloresDetail,
+        alt: 'A card for the color yellow, with a drawing of a bee and the Spanish word “amarillo”.',
+      },
+    },
+    {
+      id: 'pictograma',
+      title: 'Pictograms',
+      text: [
+        'Pictograms are fun, helpful learning tools. They help children tell everyday activities apart through pictures that are easy to understand.',
+      ],
+      download: 'https://www.imageneseducativas.com/autismo-tarjetas-con-pictogramas-para-ayudar-a-vestirse/',
+      cover: { src: pictograma, alt: 'A child pointing at pictogram cards on a wooden table.' },
+      detail: { src: pictogramaDetail, alt: 'A girl holding a pictogram board.' },
+    },
+    {
+      id: 'asociar-tamanos',
+      title: 'Matching sizes',
+      text: [
+        'It is important to build visual perception and logical thinking with learning materials that help children focus. Activities where children match sizes help them practice putting things in order. This skill is about noticing the differences between objects.',
+      ],
+      download: 'https://mega.nz/file/VFBXlDpL#mRo8yC3VeQOyOUXJXjWL_UBg2r778isMVL3t-bMBK1g',
+      cover: { src: tamanos, alt: 'Bingo cards with colored pieces.' },
+      detail: { src: tamanosDetail, alt: 'Colored modeling clay balls arranged from smallest to largest.' },
+    },
+    {
+      id: 'puzles',
+      title: 'Puzzles',
+      text: [
+        'Puzzles and jigsaws are also a good way to work on thinking skills and logic.',
+        'Start with simple puzzles with only a few pieces. Add more pieces as the child feels more confident.',
+      ],
+      download: 'https://www.imageneseducativas.com/puzzles-y-rompecabezas-imprimibles/',
+      cover: { src: puzles, alt: 'A colorful wooden toy truck.' },
+      detail: { src: puzlesDetail, alt: 'A child’s hands putting together a number puzzle.' },
+    },
+    {
+      id: 'titeres',
+      title: 'Puppets',
+      text: [
+        'Puppets can help with fine motor skills and learning new words. Use them to create stories that match the child’s learning level. Making the puppets also builds motor and logic skills, because children need to follow instructions.',
+      ],
+      download: 'https://teatrotiteresretiro.es/wp-content/uploads/2019/11/Manualdeconstrucci%C3%B3n_TiteRRRecicla.pdf',
+      cover: { src: titeres, alt: 'Finger puppets made of paper.' },
+    },
+  ],
+};
+
+const t = { es, en }[getLang(Astro.url)];
+
+const host = (url: string): string => new URL(url).hostname.replace(/^www\./, '');
+---
+
+<Page
+  title={t.title}
+  lead={t.lead}
+  area="recursos"
+  section="/recursos"
+>
+  <div class="prose-flow text-lg">
+    <p>{t.intro}</p>
+    <p><strong>{t.energy}</strong></p>
+  </div>
+
+  <nav aria-labelledby="material-indice" class="mt-12">
+    <h2 id="material-indice" class="text-2xl">{t.explore}</h2>
+    <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+      {
+        t.materials.map((m) => (
+          <li>
+            <a href={`#${m.id}`} class="font-semibold text-primary underline">
+              {m.title}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-4 max-w-2xl text-sm text-muted">{t.externalNote}</p>
+  </nav>
+
+  <div class="mt-14 grid gap-16">
+    {
+      t.materials.map((m) => (
+        <ResourceSheet id={m.id} title={m.title} cover={m.cover} detail={m.detail}>
+          {m.text.map((p) => (
+            <p>{p}</p>
+          ))}
+          <a slot="actions" href={m.download} rel="noopener" class="btn btn-primary">
+              <Icon name="download-simple" />
+              {t.download}<span class="sr-only">: {m.title},</span> {t.on} {host(m.download)}
+            <Icon name="arrow-up-right" />
+          </a>
+        </ResourceSheet>
+      ))
+    }
+  </div>
+</Page>

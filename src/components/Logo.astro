@@ -1,4 +1,5 @@
 ---
+import { getLang, localize } from '../lib/i18n';
 import Butterfly from './Butterfly.astro';
 
 interface Props {
@@ -8,7 +9,7 @@ interface Props {
 const { class: className } = Astro.props;
 ---
 
-<a href="/" class:list={['logo inline-flex items-center gap-2.5 no-underline', className]}>
+<a href={localize('/', getLang(Astro.url))} class:list={['logo inline-flex items-center gap-2.5 no-underline', className]}>
   <Butterfly class="h-10 w-11 shrink-0" />
   <span class="flex flex-col leading-none">
     <span class="logo-word text-[1.45rem]">TEApoyamos</span>{" "}

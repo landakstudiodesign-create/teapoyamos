@@ -1,15 +1,15 @@
 ---
-import { getCollection } from 'astro:content';
 import { formatDate } from '../../lib/format';
+import { getLang, localize } from '../../lib/i18n';
+import { getPosts } from '../../lib/posts';
 
 interface Props {
   limit?: number;
 }
 
 const { limit = 3 } = Astro.props;
-const posts = (await getCollection('blog'))
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .slice(0, limit);
+const lang = getLang(Astro.url);
+const posts = (await getPosts(lang)).slice(0, limit);
 ---
 
 <ul class="teasers mt-8 grid gap-x-8 gap-y-10 md:grid-cols-3">
@@ -17,11 +17,14 @@ const posts = (await getCollection('blog'))
     posts.map((post) => (
       <li class="group relative flex flex-col border-t border-line pt-5">
         <p class="num text-sm text-muted">
-          <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+          <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time>
           {post.data.category && <span> · {post.data.category}</span>}
         </p>
         <h3 class="mt-2 text-xl leading-snug">
-          <a href={`/blog/${post.id}`} class="text-ink no-underline after:absolute after:inset-0 group-hover:underline">
+          <a
+            href={localize(`/blog/${post.slug}`, lang)}
+            class="text-ink no-underline after:absolute after:inset-0 group-hover:underline"
+          >
             {post.data.title}
           </a>
         </h3>

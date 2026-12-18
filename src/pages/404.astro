@@ -12,7 +12,7 @@ const shortcuts = [
 ];
 ---
 
-<Layout title="Página no encontrada">
+<Layout title="Página no encontrada · Page not found">
   <div class="mx-auto grid max-w-content items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.3fr] lg:py-28">
     <Butterfly class="mx-auto w-full max-w-[18rem] opacity-90" />
     <div>
@@ -36,6 +36,14 @@ const shortcuts = [
         }
       </ul>
       <a href="/" class="btn btn-primary mt-8">Ir al inicio</a>
+
+      <div lang="en" class="mt-14 border-t border-line pt-8">
+        <h2 class="text-2xl">This page does not exist or has moved</h2>
+        <p class="mt-3 max-w-xl leading-relaxed text-muted">
+          We have redesigned the site and some addresses changed. The site is also available in English.
+        </p>
+        <a href="/en" class="btn btn-ghost mt-5 text-ink">Go to the English home page <Icon name="arrow-right" /></a>
+      </div>
     </div>
   </div>
 </Layout>

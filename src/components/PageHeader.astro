@@ -1,5 +1,6 @@
 ---
 import { nav } from '../data/site';
+import { getLang, localize, stripLang, ui } from '../lib/i18n';
 
 export type Area = 'familias' | 'inclusion' | 'investigacion' | 'recursos' | 'apoyo' | 'neutral';
 
@@ -11,21 +12,23 @@ interface Props {
 }
 
 const { title, lead, section } = Astro.props;
-const parent = nav.find((link) => link.href === section);
-const path = Astro.url.pathname.replace(/\/$/, '');
+const lang = getLang(Astro.url);
+const links = nav[lang];
+const parent = links.find((link) => link.href === section);
+const path = stripLang(Astro.url.pathname.replace(/\/$/, ''));
 const segments = path.split('/').filter(Boolean);
 const crumbs = [
-  { label: 'Inicio', href: '/' },
+  { label: ui[lang].home, href: localize('/', lang) },
   ...segments.slice(0, -1).map((segment, i) => {
     const href = `/${segments.slice(0, i + 1).join('/')}`;
-    return { label: nav.find((link) => link.href === href)?.label ?? segment, href };
+    return { label: links.find((link) => link.href === href)?.label ?? segment, href: localize(href, lang) };
   }),
 ];
 ---
 
 <div class="page-header">
   <div class="mx-auto max-w-content px-4 pt-8 pb-10 sm:px-6 sm:pt-10">
-    <nav aria-label="Ruta de navegación" class="mb-6 text-sm">
+    <nav aria-label={ui[lang].breadcrumb} class="mb-6 text-sm">
       <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-muted">
         {
           crumbs.map((crumb) => (
@@ -50,7 +53,7 @@ const crumbs = [
           {parent.children.map((child) => (
             <li>
               <a
-                href={child.href}
+                href={localize(child.href, lang)}
                 aria-current={path === child.href ? 'page' : undefined}
                 class="block border-b-[3px] border-transparent px-3 py-3 font-semibold whitespace-nowrap no-underline aria-[current=page]:border-current"
               >

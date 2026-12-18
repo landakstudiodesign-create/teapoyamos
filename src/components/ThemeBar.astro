@@ -1,19 +1,23 @@
 ---
 import { options } from '../data/options';
+import { getLang, localize, ui } from '../lib/i18n';
+
+const lang = getLang(Astro.url);
+const t = ui[lang];
 ---
 
 <div class="theme-bar bg-[#14141f] text-[#f3f2f7]">
   <div class="mx-auto flex max-w-content flex-wrap items-center gap-x-5 gap-y-2 px-4 py-2 text-sm sm:px-6">
     <a
-      href="/opciones"
+      href={localize('/opciones', lang)}
       class="hidden font-semibold text-white underline decoration-white/40 hover:decoration-white sm:inline"
     >
-      Comparar opciones
+      {t.compareOptions}
     </a>
     <fieldset class="flex items-center gap-1" data-option-picker>
-      <legend class="sr-only">Opción de diseño</legend>
+      <legend class="sr-only">{t.designOption}</legend>
       {
-        options.map((o) => (
+        options[lang].map((o) => (
           <label class="relative cursor-pointer">
             <input type="radio" name="opcion" value={o.id} class="peer sr-only" />
             <span class="block rounded-full px-3 py-1.5 text-[#c9c8d6] transition-colors peer-checked:bg-white peer-checked:text-[#14141f] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white hover:text-white peer-checked:hover:text-[#14141f]">
@@ -25,9 +29,9 @@ import { options } from '../data/options';
       }
     </fieldset>
     <label class="ml-auto flex cursor-pointer items-center gap-2.5">
-      <span class="hidden sm:inline">Baja estimulación</span>
-      <span class="sm:hidden" aria-hidden="true">Calma</span>
-      <input type="checkbox" role="switch" aria-label="Baja estimulación" data-calm-toggle class="peer sr-only" />
+      <span class="hidden sm:inline">{t.lowStimulation}</span>
+      <span class="sm:hidden" aria-hidden="true">{t.calm}</span>
+      <input type="checkbox" role="switch" aria-label={t.lowStimulation} data-calm-toggle class="peer sr-only" />
       <span
         aria-hidden="true"
         class="relative h-6 w-10 rounded-full bg-white/25 transition-colors peer-checked:bg-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white after:absolute after:top-1 after:left-1 after:size-4 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-4 peer-checked:after:bg-[#14141f]"
