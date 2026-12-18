@@ -120,14 +120,14 @@ const resources: { title: string; text: string; href: string; icon: IconName }[]
     </ul>
   </section>
 
-  <section aria-labelledby="b-ciis" class="bg-(--area-investigacion) text-white">
+  <section aria-labelledby="b-ciis" class="ciis-band bg-(--area-investigacion) text-white">
     <div class="mx-auto flex max-w-content flex-wrap items-center justify-between gap-6 px-4 py-9 sm:px-6">
       <p id="b-ciis" class="max-w-3xl text-lg">
         <strong class="display block text-2xl">También investigamos.</strong>
         Nuestro Centro de Investigación e Innovación Social (CIIS) y el grupo AINCU estudian lo que viven las familias,
         con ellas como coinvestigadoras.
       </p>
-      <a href="/investigacion" class="btn bg-white text-(--area-investigacion) hover:bg-white/90">Conoce el CIIS <Icon name="arrow-right" /></a>
+      <a href="/investigacion" class="btn bg-white text-ink hover:bg-white/90">Conoce el CIIS <Icon name="arrow-right" /></a>
     </div>
   </section>
 
@@ -187,5 +187,8 @@ const resources: { title: string; text: string; href: string; icon: IconName }[]
   }
   :global([data-calm="on"]) .path-mostaza {
     color: var(--on-area);
+  }
+  :global([data-calm="on"]) .ciis-band {
+    background: var(--t-primary);
   }
 </style>

@@ -52,7 +52,7 @@ const path = Astro.url.pathname.replace(/\/$/, '');
   }
   .page-header[data-area="inclusion"] {
     --area: var(--area-inclusion);
-    --on: var(--on-area);
+    --on: var(--on-area-inclusion, var(--on-area));
   }
   .page-header[data-area="investigacion"] {
     --area: var(--area-investigacion);
@@ -60,7 +60,7 @@ const path = Astro.url.pathname.replace(/\/$/, '');
   }
   .page-header[data-area="recursos"] {
     --area: var(--area-recursos);
-    --on: var(--on-area);
+    --on: var(--on-area-recursos, var(--on-area));
   }
   .page-header[data-area="apoyo"] {
     --area: var(--area-apoyo);
@@ -89,13 +89,22 @@ const path = Astro.url.pathname.replace(/\/$/, '');
 
   /* C: each section owns its spectrum color. */
   :global([data-theme="c"]) .page-header {
-    background: var(--area);
+    background:
+      radial-gradient(30rem 22rem at 92% 0%, rgb(255 255 255 / 0.12), transparent 70%),
+      var(--area);
     color: var(--on);
   }
-  :global([data-theme="c"]) .page-subnav {
-    background: color-mix(in oklab, var(--area) 88%, black);
+  :global([data-theme="c"]) .page-header h1 {
+    font-size: clamp(2.6rem, 6vw, 4.8rem);
+    line-height: 1;
   }
-  :global([data-theme="c"]) .page-header[data-area="familias"] .page-subnav {
-    background: color-mix(in oklab, var(--area) 85%, white);
+  :global([data-theme="c"]) .page-subnav {
+    background: color-mix(in oklab, var(--area) 86%, black);
+  }
+  :global([data-theme="c"]) .page-header:is([data-area="familias"], [data-area="inclusion"], [data-area="recursos"]) .page-subnav {
+    background: color-mix(in oklab, var(--area) 78%, white);
+  }
+  :global([data-calm="on"]) .page-header {
+    background: var(--area);
   }
 </style>
