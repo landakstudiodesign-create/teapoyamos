@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets';
+import FloatingActions from '../components/FloatingActions.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import ThemeBar from '../components/ThemeBar.astro';
@@ -16,7 +17,7 @@ const fullTitle = title ? `${title} · ${site.name}` : site.title;
 ---
 
 <!doctype html>
-<html lang="es-CO" data-theme="a" data-calm="off">
+<html lang="es-CO" data-layout="a" data-calm="off">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -26,15 +27,15 @@ const fullTitle = title ? `${title} · ${site.name}` : site.title;
         const root = document.documentElement;
         const valid = ['a', 'b', 'c'];
         const params = new URLSearchParams(location.search);
-        const fromUrl = params.get('tema');
-        let theme = valid.includes(fromUrl) ? fromUrl : null;
+        const fromUrl = params.get('opcion');
+        let option = valid.includes(fromUrl) ? fromUrl : null;
         try {
-          if (theme) localStorage.setItem('tema', theme);
-          else theme = localStorage.getItem('tema');
+          if (option) localStorage.setItem('opcion', option);
+          else option = localStorage.getItem('opcion');
           if (params.has('calma')) localStorage.setItem('calma', params.get('calma') === '1' ? '1' : '0');
           if (localStorage.getItem('calma') === '1') root.dataset.calm = 'on';
         } catch {}
-        if (valid.includes(theme)) root.dataset.theme = theme;
+        if (valid.includes(option)) root.dataset.layout = option;
       })();
     </script>
     <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
@@ -53,14 +54,10 @@ const fullTitle = title ? `${title} · ${site.name}` : site.title;
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Familias de la red TEApoyamos con la pancarta de la fundación." />
     <meta name="twitter:card" content="summary_large_image" />
-    <Font cssVariable="--font-source-sans" preload />
-    <Font cssVariable="--font-source-serif" preload />
-    <Font cssVariable="--font-nunito-sans" />
-    <Font cssVariable="--font-nunito" />
-    <Font cssVariable="--font-bricolage" />
-    <Font cssVariable="--font-figtree" />
+    <Font cssVariable="--font-figtree" preload />
   </head>
   <body class="flex min-h-dvh flex-col">
+    <div class="read-progress" aria-hidden="true"></div>
     <a
       href="#contenido"
       class="sr-only z-50 bg-primary px-4 py-2 text-on-primary focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
@@ -73,5 +70,6 @@ const fullTitle = title ? `${title} · ${site.name}` : site.title;
       <slot />
     </main>
     <Footer />
+    <FloatingActions />
   </body>
 </html>

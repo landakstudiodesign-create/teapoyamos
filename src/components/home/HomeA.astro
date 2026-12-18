@@ -1,8 +1,9 @@
 ---
 import familiesPhoto from '../../assets/wix/inicio/hero-grupo-familias-pancarta-teapoyamos.jpeg';
-import { pillars, researchLines, timeline } from '../../data/foundation';
-import Butterfly from '../Butterfly.astro';
+import { mission, pillars, principles, researchLines, timeline, vision } from '../../data/foundation';
 import Icon from '../Icon.astro';
+import Chapter from '../options/Chapter.astro';
+import DocLayout from '../options/DocLayout.astro';
 import Photo from '../Photo.astro';
 import AlliesList from './AlliesList.astro';
 import BlogTeasers from './BlogTeasers.astro';
@@ -10,36 +11,42 @@ import BlogTeasers from './BlogTeasers.astro';
 const record = [
   { term: 'Constitución', value: '15 de marzo de 2018, Cali' },
   { term: 'Naturaleza', value: 'Organización de familias sin ánimo de lucro' },
-  { term: 'Investigación', value: 'CIIS · Grupo AINCU, registrado en MinCiencias (GrupLAC)' },
-  { term: 'Alianzas académicas', value: 'Seis universidades aliadas' },
-  { term: 'Visión', value: 'Ecosistema de apoyo para las personas autistas del Valle del Cauca en 2032' },
+  { term: 'Investigación', value: 'CIIS · Grupo AINCU, registrado en MinCiencias' },
+  { term: 'Alianzas', value: 'Seis universidades aliadas' },
+  { term: 'Visión', value: 'Ecosistema de apoyo en el Valle del Cauca, 2032' },
 ];
-const three = pillars.slice(0, 3);
+
+const chapters = [
+  { id: 'a-somos', title: 'Quiénes somos' },
+  { id: 'a-hacemos', title: 'Lo que hacemos' },
+  { id: 'a-investigacion', title: 'Investigación' },
+  { id: 'a-trayectoria', title: 'Trayectoria' },
+  { id: 'a-aliados', title: 'Aliados' },
+  { id: 'a-publicaciones', title: 'Publicaciones' },
+];
+const work = pillars.filter((p) => p.id !== 'apoyo');
 ---
 
 <div class="home-a">
-  <section class="bg-primary text-on-primary">
-    <div class="mx-auto grid max-w-content gap-14 px-4 pt-16 pb-20 sm:px-6 lg:grid-cols-[1.25fr_1fr] lg:pt-24 lg:pb-24">
+  <section class="border-b border-line">
+    <div class="mx-auto grid max-w-content gap-12 px-4 pt-14 pb-16 sm:px-6 lg:grid-cols-[1.3fr_1fr] lg:pt-20 lg:pb-20">
       <div>
-        <h1 class="text-[clamp(2.6rem,5.6vw,4.4rem)] leading-[1.05]">
-          Familias que investigan, acompañan y transforman.
-        </h1>
-        <p class="mt-7 max-w-xl text-lg leading-relaxed opacity-90 sm:text-xl">
-          Fundación de Cali creada por familias de personas autistas. Producimos conocimiento con las personas con
+        <p class="font-semibold text-primary">Fundación TEApoyamos · Cali, desde 2018</p>
+        <h1 class="mt-4 text-[clamp(2.3rem,4.8vw,3.5rem)]">Familias que investigan, acompañan y transforman.</h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+          Una organización creada por familias de personas autistas. Producimos conocimiento con las personas con
           discapacidad y sus familias para garantizar derechos e incidir en la política pública.
         </p>
-        <div class="mt-9 flex flex-wrap gap-3">
-          <a href="/investigacion" class="btn bg-bg text-primary hover:bg-white">
-            Conoce el CIIS <Icon name="arrow-right" />
-          </a>
-          <a href="/que-hacemos/familias" class="btn btn-ghost">Orientación para familias</a>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/investigacion" class="btn btn-primary">Conoce el CIIS <Icon name="arrow-right" /></a>
+          <a href="/que-hacemos/familias" class="btn btn-ghost text-ink">Orientación para familias</a>
         </div>
       </div>
-      <dl class="self-end border-t border-white/35 text-[0.98rem]">
+      <dl class="self-end rounded-theme-lg border border-line bg-surface p-6 text-[0.98rem]">
         {
           record.map((r) => (
-            <div class="grid grid-cols-[9.5rem_1fr] gap-4 border-b border-white/20 py-3.5">
-              <dt class="opacity-75">{r.term}</dt>
+            <div class="grid grid-cols-[7.5rem_1fr] gap-4 border-b border-line py-3 last:border-0">
+              <dt class="text-muted">{r.term}</dt>
               <dd class="font-semibold">{r.value}</dd>
             </div>
           ))
@@ -48,109 +55,132 @@ const three = pillars.slice(0, 3);
     </div>
   </section>
 
-  <section aria-labelledby="a-ejes" class="mx-auto max-w-content px-4 py-20 sm:px-6">
-    <h2 id="a-ejes" class="max-w-3xl text-[clamp(2rem,3.6vw,2.8rem)]">
-      Tres ejes de trabajo, un mismo enfoque de derechos
-    </h2>
-    <div class="mt-12 grid gap-10 md:grid-cols-3">
-      {
-        three.map((p) => (
-          <article class="border-t-2 border-primary pt-6">
-            <h3 class="text-[1.65rem]">{p.name}</h3>
-            <p class="mt-1 font-semibold text-secondary">{p.title}</p>
-            <p class="mt-4 leading-relaxed text-muted">{p.text}</p>
-            <a href={p.href} class="mt-5 inline-flex items-center gap-2 font-semibold text-primary">
-              Ver más <Icon name="arrow-right" />
-            </a>
-          </article>
-        ))
-      }
-    </div>
-  </section>
-
-  <section aria-labelledby="a-estudio" class="bg-surface">
-    <div class="mx-auto grid max-w-content items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2">
-      <Photo
-        src={familiesPhoto}
-        alt="Familias, niñas, niños y equipo de TEApoyamos al aire libre con la pancarta de la fundación."
-        class="aspect-[5/4]"
-      />
-      <div>
-        <h2 id="a-estudio" class="text-[clamp(2rem,3.6vw,2.8rem)]">
-          Estudio de caracterización de las familias de la red, 2026
-        </h2>
-        <p class="mt-5 text-lg leading-relaxed text-muted">
-          Desde agosto de 2026 el CIIS adelanta un estudio propio para conocer a las familias que acompañamos: sus
-          necesidades, sus apoyos y sus trayectorias. Los resultados se publicarán aquí cuando estén disponibles.
-        </p>
-        <ul class="mt-8 grid gap-5">
+  <div class="mx-auto mt-8 max-w-content px-4 sm:px-6">
+    <DocLayout chapters={chapters}>
+      <Chapter id="a-somos" n={1} title="Quiénes somos">
+        <p class="mt-6 max-w-[68ch] text-lg leading-relaxed">{mission}</p>
+        <p class="mt-4 max-w-[68ch] leading-relaxed text-muted"><strong class="text-ink">Visión 2032.</strong> {vision}</p>
+        <h3 class="mt-12 text-xl">Cinco principios</h3>
+        <ol class="mt-5 grid gap-x-10 gap-y-6 md:grid-cols-2">
           {
-            researchLines.map((l) => (
-              <li class="grid grid-cols-[auto_1fr] gap-4">
-                <Butterfly class="mt-1 h-6 w-7" />
+            principles.map((p, i) => (
+              <li class="grid grid-cols-[2rem_1fr] gap-3">
+                <span class="num font-semibold text-primary">{i + 1}.</span>
                 <span>
-                  <strong class="block">{l.name}</strong>
-                  <span class="text-muted">{l.text}</span>
+                  <strong class="block">{p.name}</strong>
+                  <span class="text-muted">{p.text}</span>
                 </span>
               </li>
             ))
           }
+        </ol>
+      </Chapter>
+
+      <Chapter id="a-hacemos" n={2} title="Lo que hacemos">
+        <ul class="mt-8 border-t border-line">
+          {
+            work.map((p) => (
+              <li class="group relative grid gap-2 border-b border-line py-6 md:grid-cols-[14rem_1fr_auto] md:gap-8">
+                <p class="font-semibold text-primary">{p.name}</p>
+                <div>
+                  <h3 class="text-xl">
+                    <a href={p.href} class="text-ink no-underline after:absolute after:inset-0">
+                      {p.title}
+                    </a>
+                  </h3>
+                  <p class="mt-1 text-muted">{p.text}</p>
+                </div>
+                <Icon name="arrow-right" class="row-arrow hidden size-6 self-center text-primary md:inline-flex" />
+              </li>
+            ))
+          }
         </ul>
-      </div>
-    </div>
-  </section>
+      </Chapter>
 
-  <section aria-labelledby="a-historia" class="mx-auto max-w-content px-4 py-20 sm:px-6">
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <h2 id="a-historia" class="text-[clamp(2rem,3.6vw,2.8rem)]">De un conversatorio entre familias a un centro de investigación</h2>
-      <a href="/quienes-somos/historia" class="inline-flex items-center gap-2 font-semibold text-primary">
-        Historia completa <Icon name="arrow-right" />
-      </a>
-    </div>
-    <ol class="mt-12 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
-      {
-        timeline
-          .filter((t) => ['2017', '2018', 'Oct 2023', '2026', '2032'].includes(t.year))
-          .map((t) => (
-            <li class="border-t border-line pt-4">
-              <p class="display num text-3xl text-primary">{t.year}</p>
-              <p class="mt-3 text-[0.95rem] leading-relaxed text-muted">{t.text}</p>
-            </li>
-          ))
-      }
-    </ol>
-  </section>
+      <Chapter id="a-investigacion" n={3} title="Investigación con las familias, no sobre ellas">
+        <div class="mt-8 grid items-start gap-10 xl:grid-cols-[1fr_1.1fr]">
+          <div>
+            <p class="text-lg leading-relaxed">
+              El Centro de Investigación e Innovación Social (CIIS) y el grupo AINCU, registrado en MinCiencias, incluyen
+              a familias y personas autistas como coinvestigadoras. Desde agosto de 2026 adelantan un estudio propio de
+              caracterización de las familias de la red.
+            </p>
+            <ul class="mt-8 grid gap-5">
+              {
+                researchLines.map((l) => (
+                  <li class="border-l-2 border-primary pl-4">
+                    <strong class="block">{l.name}</strong>
+                    <span class="text-muted">{l.text}</span>
+                  </li>
+                ))
+              }
+            </ul>
+            <a href="/investigacion" class="mt-8 inline-flex items-center gap-2 font-semibold text-primary">
+              Conoce el CIIS y el grupo AINCU <Icon name="arrow-right" />
+            </a>
+          </div>
+          <Photo
+            src={familiesPhoto}
+            alt="Familias, niñas, niños y equipo de TEApoyamos al aire libre con la pancarta de la fundación."
+            class="aspect-[4/3]"
+          />
+        </div>
+      </Chapter>
 
-  <section aria-labelledby="a-aliados" class="border-y border-line bg-surface">
-    <div class="mx-auto max-w-content px-4 py-16 sm:px-6">
-      <h2 id="a-aliados" class="text-[clamp(1.8rem,3vw,2.4rem)]">Trabajamos con</h2>
-      <AlliesList />
-    </div>
-  </section>
+      <Chapter id="a-trayectoria" n={4} title="De un conversatorio entre familias a un centro de investigación">
+        <div class="relative mt-10">
+          <span class="draw-y absolute top-2 bottom-2 left-[0.4rem] w-0.5 bg-primary" aria-hidden="true"></span>
+          <ol class="grid gap-8">
+            {
+              timeline.map((t) => (
+                <li class="relative grid gap-1 pl-10 md:grid-cols-[8rem_1fr] md:gap-8">
+                  <span class="absolute top-2 left-0 size-3.5 rounded-full border-2 border-primary bg-bg" aria-hidden="true" />
+                  <p class="num text-xl font-bold text-primary">{t.year}</p>
+                  <p class="max-w-[62ch] leading-relaxed text-muted">{t.text}</p>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </Chapter>
 
-  <section aria-labelledby="a-blog" class="mx-auto max-w-content px-4 py-20 sm:px-6">
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <h2 id="a-blog" class="text-[clamp(2rem,3.6vw,2.8rem)]">Publicaciones y guías</h2>
-      <a href="/blog" class="inline-flex items-center gap-2 font-semibold text-primary">
-        Todas las publicaciones <Icon name="arrow-right" />
-      </a>
-    </div>
-    <BlogTeasers limit={3} />
-  </section>
+      <Chapter id="a-aliados" n={5} title="Trabajamos con">
+        <AlliesList />
+      </Chapter>
 
-  <section aria-labelledby="a-cta" class="mx-auto max-w-content px-4 sm:px-6">
-    <div class="grid gap-8 bg-primary p-10 text-on-primary sm:p-14 md:grid-cols-[1.4fr_1fr] md:items-end">
+      <Chapter id="a-publicaciones" n={6} title="Publicaciones y guías">
+        <BlogTeasers limit={3} />
+        <a href="/blog" class="mt-8 inline-flex items-center gap-2 font-semibold text-primary">
+          Todas las publicaciones <Icon name="arrow-right" />
+        </a>
+      </Chapter>
+    </DocLayout>
+  </div>
+
+  <section aria-labelledby="a-cta" class="mx-auto mt-24 max-w-content px-4 sm:px-6">
+    <div class="grid gap-8 rounded-theme-lg bg-deep p-10 text-white sm:p-14 md:grid-cols-[1.4fr_1fr] md:items-end">
       <div>
-        <h2 id="a-cta" class="text-[clamp(2rem,3.6vw,2.8rem)]">Investiga con nosotros</h2>
-        <p class="mt-4 max-w-xl text-lg opacity-90">
+        <h2 id="a-cta" class="text-[clamp(1.8rem,3.4vw,2.6rem)]">Investiga con nosotros</h2>
+        <p class="mt-4 max-w-xl text-lg text-white/85">
           Universidades, semilleros, estudiantes de posgrado y entidades: proponemos agendas de investigación con las
           familias y las personas autistas como coinvestigadoras.
         </p>
       </div>
       <div class="flex flex-wrap gap-3 md:justify-end">
-        <a href="/contacto" class="btn btn-accent">Proponer una alianza</a>
+        <a href="/contacto" class="btn bg-white text-deep hover:bg-white/90">Proponer una alianza</a>
         <a href="/investigacion/produccion" class="btn btn-ghost">Ver producción</a>
       </div>
     </div>
   </section>
 </div>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .home-a :global(.row-arrow) {
+      transition: transform 200ms var(--ease-out);
+    }
+    .home-a li:hover :global(.row-arrow) {
+      transform: translateX(4px);
+    }
+  }
+</style>

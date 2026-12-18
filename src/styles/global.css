@@ -8,13 +8,9 @@
   }
 }
 
-@custom-variant theme-a (:where([data-theme="a"]) &);
-@custom-variant theme-b (:where([data-theme="b"]) &);
-@custom-variant theme-c (:where([data-theme="c"]) &);
-
 @theme inline {
-  --font-display: var(--t-font-display);
-  --font-body: var(--t-font-body);
+  --font-display: var(--font-figtree);
+  --font-body: var(--font-figtree);
   --container-content: 74rem;
   --color-bg: var(--t-bg);
   --color-surface: var(--t-surface);
@@ -22,166 +18,53 @@
   --color-ink: var(--t-ink);
   --color-muted: var(--t-muted);
   --color-line: var(--t-line);
+  --color-line-strong: var(--t-line-strong);
   --color-primary: var(--t-primary);
   --color-on-primary: var(--t-on-primary);
+  --color-deep: var(--t-deep);
   --color-secondary: var(--t-secondary);
   --color-accent: var(--t-accent);
   --color-on-accent: var(--t-on-accent);
+  --color-sky: var(--t-sky);
   --radius-theme: var(--t-radius);
   --radius-theme-lg: var(--t-radius-lg);
 }
 
 /*
- * Each direction is a full token set. Text-bearing colors were darkened from docs/rebranding-analisis.md §6
- * until they pass WCAG AA (4.5:1); the original hues survive as decorative petal/deco values.
+ * One palette for every option: the colors measured on the current Wix site (docs/spec-modernizacion.md §2.1).
+ * The logo hues live only inside Butterfly.astro.
  */
-:root,
-[data-theme="a"] {
-  --t-font-display: var(--font-source-serif);
-  --t-font-body: var(--font-source-sans);
-  --t-body-size: 1.0625rem;
-  --t-display-weight: 600;
-  --t-display-tracking: -0.015em;
-  --t-bg: #f6f1e9;
-  --t-surface: #fffdf8;
-  --t-soft: #ebe3d3;
-  --t-ink: #1f2933;
-  --t-muted: #4a5763;
-  --t-line: rgb(31 41 51 / 0.16);
-  --t-primary: #0b3c5d;
-  --t-on-primary: #ffffff;
-  --t-secondary: #13756a;
-  --t-accent: #c2412a;
-  --t-on-accent: #ffffff;
-  --t-deco: #1b998b;
-  --t-radius: 2px;
-  --t-radius-lg: 4px;
-  --petal-1b: var(--petal-1);
-  --petal-2b: var(--petal-2);
-  --petal-3b: var(--petal-3);
-  --petal-4b: var(--petal-4);
-  --petal-5b: var(--petal-5);
-  --t-glow: none;
-  --area-familias: #c2412a;
-  --area-inclusion: #13756a;
-  --area-investigacion: #0b3c5d;
-  --area-recursos: #13756a;
-  --area-apoyo: #c2412a;
-  --on-area: #ffffff;
-  --on-area-familias: #ffffff;
-  --petal-1: #0b3c5d;
-  --petal-2: #1d567c;
-  --petal-3: #2f6e98;
-  --petal-4: #13756a;
-  --petal-5: #1b998b;
-}
-
-[data-theme="b"] {
-  --t-font-display: var(--font-nunito);
-  --t-font-body: var(--font-nunito-sans);
-  --t-body-size: 1.03rem;
-  --t-display-weight: 850;
-  --t-display-tracking: -0.01em;
-  --t-bg: #fff8ef;
-  --t-surface: #ffffff;
-  --t-soft: #fbe3d3;
-  --t-ink: #2e2a26;
-  --t-muted: #5e5249;
-  --t-line: rgb(46 42 38 / 0.15);
-  --t-primary: #b4532a;
-  --t-on-primary: #ffffff;
-  --t-secondary: #4a7355;
-  --t-accent: #e9a623;
-  --t-on-accent: #2e2a26;
-  --t-deco: #d9734e;
-  --t-radius: 14px;
-  --t-radius-lg: 28px;
-  --area-familias: #b4532a;
-  --area-inclusion: #4a7355;
-  --area-investigacion: #5c4033;
-  --area-recursos: #e9a623;
-  --area-apoyo: #b4532a;
-  --on-area: #ffffff;
-  --on-area-familias: #ffffff;
-  --petal-1: #d9734e;
-  --petal-2: #e9a623;
-  --petal-3: #5e8c6a;
-  --petal-4: #b4532a;
-  --petal-5: #f2a97e;
-}
-
-[data-theme="c"] {
-  --t-font-display: var(--font-bricolage);
+:root {
+  --t-font-display: var(--font-figtree);
   --t-font-body: var(--font-figtree);
-  --t-body-size: 1.06rem;
-  --t-display-weight: 750;
-  --t-display-tracking: -0.035em;
+  --t-body-size: 1.0625rem;
+  --t-display-weight: 700;
+  --t-display-tracking: -0.01em;
   --t-bg: #ffffff;
-  --t-surface: #fbf7ff;
-  --t-soft: #f6edff;
-  --t-ink: #1b0b33;
-  --t-muted: #5b5170;
-  --t-line: rgb(27 11 51 / 0.12);
-  --t-primary: #c2128a;
+  --t-surface: #f7f7f7;
+  --t-soft: #eef3fd;
+  --t-ink: #2b2b2b;
+  --t-muted: #4d4d4d;
+  --t-line: #e2e2e2;
+  --t-line-strong: #c7c7c7;
+  --t-primary: #155de9;
   --t-on-primary: #ffffff;
-  --t-secondary: #1f4fd8;
-  --t-accent: #8a24c9;
-  --t-on-accent: #ffffff;
-  --t-deco: #19a7f0;
-  --t-radius: 20px;
-  --t-radius-lg: 36px;
-  --area-familias: #f47a55;
-  --area-inclusion: #19a7f0;
-  --area-investigacion: #8a24c9;
-  --area-recursos: #ffc83d;
-  --area-apoyo: #c2128a;
-  --on-area: #ffffff;
-  --on-area-familias: #1b0b33;
-  --on-area-inclusion: #1b0b33;
-  --on-area-recursos: #1b0b33;
-  /* Petals keep the logo's pure hues as two-stop gradients (decorative, never text). */
-  --petal-1: #e0179b;
-  --petal-1b: #8a24c9;
-  --petal-2: #9b2fe0;
-  --petal-2b: #1f4fd8;
-  --petal-3: #19a7f0;
-  --petal-3b: #1f4fd8;
-  --petal-4: #19a7f0;
-  --petal-4b: #2bd4a4;
-  --petal-5: #ffb02e;
-  --petal-5b: #f2546b;
-  --t-glow:
-    radial-gradient(42rem 30rem at 12% 20%, rgb(224 23 155 / 0.16), transparent 70%),
-    radial-gradient(36rem 28rem at 88% 10%, rgb(25 167 240 / 0.18), transparent 70%),
-    radial-gradient(34rem 26rem at 60% 100%, rgb(255 176 46 / 0.18), transparent 70%);
+  --t-deep: #23324f;
+  --t-secondary: #3f7652;
+  --t-accent: #f49b4d;
+  --t-on-accent: #2b2b2b;
+  --t-sky: #34cafc;
+  --t-radius: 10px;
+  --t-radius-lg: 20px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Low-stimulation mode: one hue, no motion, quieter imagery. Works on top of any direction. */
+/* Low-stimulation mode: one hue, no motion, quieter imagery. Works on top of any option. */
 [data-calm="on"] {
   --t-accent: var(--t-primary);
   --t-on-accent: var(--t-on-primary);
   --t-secondary: var(--t-ink);
-  --t-deco: var(--t-muted);
-  --area-familias: var(--t-soft);
-  --area-inclusion: var(--t-soft);
-  --area-investigacion: var(--t-soft);
-  --area-recursos: var(--t-soft);
-  --area-apoyo: var(--t-soft);
-  --on-area: var(--t-ink);
-  --on-area-familias: var(--t-ink);
-  --on-area-inclusion: var(--t-ink);
-  --on-area-recursos: var(--t-ink);
-  --t-glow: none;
-  --petal-1: var(--t-primary);
-  --petal-2: color-mix(in oklab, var(--t-primary) 82%, var(--t-bg));
-  --petal-3: color-mix(in oklab, var(--t-primary) 64%, var(--t-bg));
-  --petal-4: color-mix(in oklab, var(--t-primary) 82%, var(--t-bg));
-  --petal-5: color-mix(in oklab, var(--t-primary) 64%, var(--t-bg));
-  --petal-1b: var(--petal-1);
-  --petal-2b: var(--petal-2);
-  --petal-3b: var(--petal-3);
-  --petal-4b: var(--petal-4);
-  --petal-5b: var(--petal-5);
+  --t-sky: var(--t-line-strong);
 }
 
 [data-calm="on"] img {
@@ -191,16 +74,87 @@
 [data-calm="on"] *,
 [data-calm="on"] *::before,
 [data-calm="on"] *::after {
-  animation: none;
-  transition: none;
-  scroll-behavior: auto;
+  /* biome-ignore lint/complexity/noImportantStyles: calm mode must beat scoped component motion. */
+  animation: none !important;
+  /* biome-ignore lint/complexity/noImportantStyles: calm mode must beat scoped component motion. */
+  transition: none !important;
+  /* biome-ignore lint/complexity/noImportantStyles: calm mode must beat scoped component motion. */
+  scroll-behavior: auto !important;
 }
 
-/* Home compositions differ per direction; only the active one stays in the accessibility tree. */
-:root:not([data-theme="a"]) .only-a,
-:root:not([data-theme="b"]) .only-b,
-:root:not([data-theme="c"]) .only-c {
+/* Each option renders its own structure; only the active one stays in the accessibility tree. */
+:root:not([data-layout="a"]) .only-a,
+:root:not([data-layout="b"]) .only-b,
+:root:not([data-layout="c"]) .only-c {
   display: none;
+}
+
+/*
+ * Motion is progressive: the visible state is the base state. Effects run only when the browser supports
+ * scroll timelines, the user has not asked for reduced motion and calm mode is off.
+ */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.read-progress {
+  display: none;
+}
+
+/* Timelines go through variables so the minifier cannot fold them into the `animation` shorthand, which rejects them. */
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+  :root {
+    --view-timeline: view();
+    --root-timeline: scroll(root);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-calm="on"]) .reveal {
+      animation-name: reveal;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: var(--view-timeline);
+      animation-range: entry 0% entry 55%;
+    }
+
+    html:not([data-calm="on"]) .draw-y {
+      transform-origin: 50% 0;
+      animation-name: grow-y;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: var(--view-timeline);
+      animation-range: entry 10% cover 60%;
+    }
+
+    html:not([data-calm="on"]) .read-progress {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 40;
+      height: 3px;
+      background: var(--t-primary);
+      transform-origin: 0 50%;
+      animation-name: grow-x;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: var(--root-timeline);
+    }
+  }
 }
 
 html {
@@ -338,8 +292,8 @@ a {
   line-height: 1.2;
   text-decoration: none;
   transition:
-    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
-    color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out);
 }
 
 @utility btn-primary {
@@ -365,11 +319,100 @@ a {
   }
 }
 
-[data-theme="b"] .btn {
-  border-radius: 999px;
-}
+/* Shared building blocks of the three options: action cards (B) and mosaic tiles (C). */
+@layer components {
+  .action-card:hover,
+  .action-card:focus-visible {
+    border-color: var(--t-primary);
+  }
 
-[data-theme="c"] .btn {
-  border-radius: 999px;
-  font-weight: 700;
+  .bento {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    grid-auto-flow: dense;
+  }
+
+  .tile {
+    min-height: 11rem;
+    border: 1px solid var(--t-line);
+    border-radius: var(--t-radius-lg);
+    background: var(--t-bg);
+  }
+
+  .tile:not(:has(.tile-link), .tile-media) {
+    padding: 1.5rem;
+  }
+
+  .tile-soft {
+    border-color: transparent;
+    background: var(--t-surface);
+  }
+
+  .tile-media {
+    overflow: hidden;
+    border: 0;
+  }
+
+  .tile-link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.5rem;
+    border-radius: inherit;
+    color: var(--t-ink);
+    text-decoration: none;
+  }
+
+  .tile:has(.tile-link:hover),
+  .tile:has(.tile-link:focus-visible) {
+    border-color: var(--t-primary);
+  }
+
+  .tile-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    background: var(--t-soft);
+    color: var(--t-primary);
+  }
+
+  .tile-icon-accent {
+    background: color-mix(in oklab, var(--t-accent) 30%, white);
+    color: var(--t-ink);
+  }
+
+  .accordion[open] {
+    border-color: var(--t-line-strong);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .action-card,
+    .tile {
+      transition:
+        transform 220ms var(--ease-out),
+        border-color 220ms var(--ease-out),
+        box-shadow 220ms var(--ease-out);
+    }
+
+    .action-card .action-arrow,
+    .accordion summary .size-5 {
+      transition: transform 220ms var(--ease-out);
+    }
+
+    .action-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px -18px rgb(35 50 79 / 0.4);
+    }
+
+    .action-card:hover .action-arrow {
+      transform: translateX(4px);
+    }
+
+    .tile:has(.tile-link:hover) {
+      transform: translateY(-2px);
+    }
+  }
 }

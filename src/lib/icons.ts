@@ -25,6 +25,9 @@ import usersThree from '@phosphor-icons/core/regular/users-three.svg?raw';
 import whatsappLogo from '@phosphor-icons/core/regular/whatsapp-logo.svg?raw';
 import x from '@phosphor-icons/core/regular/x.svg?raw';
 import youtubeLogo from '@phosphor-icons/core/regular/youtube-logo.svg?raw';
+import brandFacebook from '@tabler/icons/outline/brand-facebook.svg?raw';
+import brandInstagram from '@tabler/icons/outline/brand-instagram.svg?raw';
+import brandWhatsapp from '@tabler/icons/outline/brand-whatsapp.svg?raw';
 
 export const icons = {
   'arrow-right': arrowRight,
@@ -54,6 +57,9 @@ export const icons = {
   scales: scales,
   question: question,
   'youtube-logo': youtubeLogo,
+  'brand-facebook': brandFacebook,
+  'brand-instagram': brandInstagram,
+  'brand-whatsapp': brandWhatsapp,
 } as const;
 
 export type IconName = keyof typeof icons;

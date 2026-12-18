@@ -13,7 +13,7 @@ import Page from '../../layouts/Page.astro';
   <ul class="grid gap-x-12 gap-y-14 md:grid-cols-2">
     {
       pillars.map((p) => (
-        <li class="group relative border-t-2 pt-6" style={`border-color: var(--area-${p.id})`}>
+        <li class="group relative border-t-2 border-primary pt-6">
           <h2 class="text-3xl">
             <a href={p.href} class="text-ink no-underline after:absolute after:inset-0 group-hover:text-primary">
               {p.title}

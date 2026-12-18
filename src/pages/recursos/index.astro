@@ -10,6 +10,8 @@ import videos from '../../assets/wix/herramientas/tarjeta-videos.png';
 import emociones from '../../assets/wix/reconocimiento/popup-alegria.png';
 import situaciones from '../../assets/wix/situaciones/situacion-ansioso.png';
 import Icon from '../../components/Icon.astro';
+import Chapter from '../../components/options/Chapter.astro';
+import DocLayout from '../../components/options/DocLayout.astro';
 import Photo from '../../components/Photo.astro';
 import Page from '../../layouts/Page.astro';
 
@@ -24,6 +26,7 @@ interface ResourceLink {
 interface Group {
   id: string;
   title: string;
+  need: string;
   intro?: string;
   links: ResourceLink[];
 }
@@ -31,6 +34,7 @@ interface Group {
 const groups: Group[] = [
   {
     id: 'comunicacion',
+    need: 'Comunicarnos mejor',
     title: 'Comunicación',
     intro:
       'En esta sección encontrarás dos alternativas que servirán para apoyar a las personas con Trastorno del Espectro Autista (TEA), mejorar su comunicación y sus relaciones con el entorno. ¡Anímate a conocerlas!',
@@ -53,6 +57,7 @@ const groups: Group[] = [
   },
   {
     id: 'emociones',
+    need: 'Entender lo que sentimos',
     title: 'Emociones',
     links: [
       {
@@ -73,6 +78,7 @@ const groups: Group[] = [
   },
   {
     id: 'aprendizaje',
+    need: 'Saber cómo aprende',
     title: 'Aprendizaje',
     links: [
       {
@@ -86,6 +92,7 @@ const groups: Group[] = [
   },
   {
     id: 'en-casa',
+    need: 'Jugar y aprender en casa',
     title: 'Para hacer en casa',
     links: [
       {
@@ -106,6 +113,7 @@ const groups: Group[] = [
   },
   {
     id: 'videos-y-apps',
+    need: 'Ver videos y usar apps',
     title: 'Videos y apps',
     links: [
       {
@@ -125,44 +133,106 @@ const groups: Group[] = [
     ],
   },
 ];
+
+const intro =
+  'Podrán encontrar vídeos tutoriales que orientarán a crear e implementar juegos que estimulan sus habilidades.';
 ---
 
 <Page
   title="Recursos para familias"
   lead="El espacio de herramientas ofrece diversas actividades que se pueden realizar en casa para mejorar el desarrollo de las habilidades comunicativas, motrices y sociales en los niños, niñas y jóvenes con TEA."
-  area="recursos"
   section="/recursos"
 >
-  <p class="max-w-3xl text-lg leading-relaxed">
-    <strong class="display text-2xl">¡Construye nuevas experiencias!</strong>
-    <span class="mt-2 block text-muted">
-      Podrán encontrar vídeos tutoriales que orientarán a crear e implementar juegos que estimulan sus habilidades.
-    </span>
+  <p class="mb-12 max-w-3xl text-lg leading-relaxed">
+    <strong class="block text-2xl">¡Construye nuevas experiencias!</strong>
+    <span class="mt-2 block text-muted">{intro}</span>
   </p>
 
-  {
-    groups.map((g) => (
-      <section aria-labelledby={g.id} class="mt-16 grid gap-8 border-t border-line pt-10 lg:grid-cols-[17rem_1fr] lg:gap-14">
-        <div>
-          <h2 id={g.id} class="text-[clamp(1.8rem,3vw,2.4rem)]">
+  <div class="only-a">
+    <DocLayout chapters={groups.map((g) => ({ id: `re-a-${g.id}`, title: g.title }))}>
+      {
+        groups.map((g, i) => (
+          <Chapter id={`re-a-${g.id}`} n={i + 1} title={g.title}>
+            {g.intro && <p class="mt-4 max-w-[68ch] leading-relaxed text-muted">{g.intro}</p>}
+            <ul class="mt-8 border-t border-line">
+              {g.links.map((l) => (
+                <li class="group relative grid items-center gap-5 border-b border-line py-5 sm:grid-cols-[10rem_1fr_auto]">
+                  <Photo src={l.image} alt={l.alt} class="aspect-[3/2]" sizes="10rem" />
+                  <span>
+                    <a href={l.href} class="text-xl font-bold text-ink no-underline after:absolute after:inset-0 group-hover:text-primary">
+                      {l.title}
+                    </a>
+                    <span class="mt-1 block leading-relaxed text-muted">{l.text}</span>
+                  </span>
+                  <Icon name="arrow-right" class="hidden size-6 text-primary sm:inline-flex" />
+                </li>
+              ))}
+            </ul>
+          </Chapter>
+        ))
+      }
+    </DocLayout>
+  </div>
+
+  <div class="only-b">
+    <h2 class="text-[clamp(1.6rem,3vw,2.2rem)]">¿Qué necesitas hoy?</h2>
+    <ul class="mt-6 flex flex-wrap gap-2" aria-label="Ir a un grupo de recursos">
+      {
+        groups.map((g) => (
+          <li>
+            <a
+              href={`#re-b-${g.id}`}
+              class="inline-flex min-h-11 items-center rounded-full border border-line-strong px-4 font-semibold text-ink no-underline hover:border-primary hover:text-primary"
+            >
+              {g.need}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    {
+      groups.map((g) => (
+        <section id={`re-b-${g.id}`} aria-labelledby={`re-b-${g.id}-t`} class="reveal mt-16">
+          <p class="font-semibold text-primary">{g.need}</p>
+          <h2 id={`re-b-${g.id}-t`} class="mt-1 text-[clamp(1.5rem,2.6vw,2rem)]">
             {g.title}
           </h2>
-          {g.intro && <p class="mt-4 leading-relaxed text-muted">{g.intro}</p>}
-        </div>
-        <ul class="grid gap-10 sm:grid-cols-2">
-          {g.links.map((l) => (
-            <li>
-              <a href={l.href} class="group block no-underline">
-                <Photo src={l.image} alt={l.alt} class="aspect-[3/2]" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" />
-                <h3 class="mt-5 inline-flex items-center gap-2 text-[1.45rem] text-primary group-hover:underline">
-                  {l.title} <Icon name="arrow-right" />
-                </h3>
-                <p class="mt-2 leading-relaxed text-muted">{l.text}</p>
+          <ul class="mt-6 grid gap-4 md:grid-cols-2">
+            {g.links.map((l) => (
+              <li>
+                <a href={l.href} class="action-card grid h-full grid-cols-[6rem_1fr] items-start gap-5 rounded-theme-lg border border-line bg-bg p-4 text-ink no-underline">
+                  <Photo src={l.image} alt="" class="aspect-square" sizes="6rem" />
+                  <span>
+                    <span class="block text-lg font-bold">{l.title}</span>
+                    <span class="mt-1 line-clamp-3 block text-[0.95rem] leading-snug text-muted">{l.text}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+
+  <div class="only-c">
+    <ul class="bento">
+      {
+        groups
+          .flatMap((g) => g.links.map((l) => ({ ...l, group: g.title })))
+          .map((l, i) => (
+            <li class:list={['tile reveal', i === 0 && 'sm:col-span-2 sm:row-span-2']}>
+              <a href={l.href} class="tile-link gap-4">
+                <Photo src={l.image} alt={l.alt} class="aspect-[16/9]" sizes="(min-width: 1024px) 40vw, 100vw" />
+                <span>
+                  <span class="block text-sm font-semibold text-primary">{l.group}</span>
+                  <span class="mt-1 block text-xl font-bold">{l.title}</span>
+                  <span class="mt-2 line-clamp-3 block leading-snug text-muted">{l.text}</span>
+                </span>
               </a>
             </li>
-          ))}
-        </ul>
-      </section>
-    ))
-  }
+          ))
+      }
+    </ul>
+  </div>
 </Page>

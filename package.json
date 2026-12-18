@@ -8,15 +8,18 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "typecheck": "astro check",
     "lint": "biome check .",
-    "lint:fix": "biome check --write ."
+    "lint:fix": "biome check --write .",
+    "ci:check": "pnpm lint && pnpm typecheck && pnpm build"
   },
   "packageManager": "pnpm@12.4.1",
   "dependencies": {
     "@phosphor-icons/core": "^2.1.1",
+    "@tabler/icons": "^3.59.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
     "tailwindcss": "^4.3.5"
