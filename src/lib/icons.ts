@@ -1,3 +1,6 @@
+import facebookFill from '@phosphor-icons/core/assets/fill/facebook-logo-fill.svg?raw';
+import instagramFill from '@phosphor-icons/core/assets/fill/instagram-logo-fill.svg?raw';
+import whatsappFill from '@phosphor-icons/core/assets/fill/whatsapp-logo-fill.svg?raw';
 import arrowRight from '@phosphor-icons/core/regular/arrow-right.svg?raw';
 import arrowUpRight from '@phosphor-icons/core/regular/arrow-up-right.svg?raw';
 import bookOpenText from '@phosphor-icons/core/regular/book-open-text.svg?raw';
@@ -54,6 +57,9 @@ export const icons = {
   scales: scales,
   question: question,
   'youtube-logo': youtubeLogo,
+  'facebook-fill': facebookFill,
+  'instagram-fill': instagramFill,
+  'whatsapp-fill': whatsappFill,
 } as const;
 
 export type IconName = keyof typeof icons;

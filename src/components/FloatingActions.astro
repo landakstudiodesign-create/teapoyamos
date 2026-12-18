@@ -3,23 +3,23 @@ import { site } from '../data/site';
 import Icon from './Icon.astro';
 
 const socials = [
-  { href: site.facebook, icon: 'facebook-logo', label: 'Facebook' },
-  { href: site.instagram, icon: 'instagram-logo', label: 'Instagram' },
-  { href: site.whatsapp, icon: 'whatsapp-logo', label: 'WhatsApp' },
+  { href: site.facebook, icon: 'facebook-fill', label: 'Facebook', color: 'text-[#1877f2]' },
+  { href: site.instagram, icon: 'instagram-fill', label: 'Instagram', color: 'text-[#c13584]' },
+  { href: site.whatsapp, icon: 'whatsapp-fill', label: 'WhatsApp', color: 'text-[#128c7e]' },
 ] as const;
 ---
 
 <nav
   aria-label="Redes sociales"
-  class="fixed top-1/2 right-0 z-30 flex -translate-y-1/2 flex-col items-center gap-1 rounded-l-theme-lg bg-deep py-3 ring-1 ring-white/30 text-white shadow-[0_6px_20px_rgb(35_50_79/0.35)]"
+  class="fixed top-1/2 right-0 z-30 flex -translate-y-1/2 flex-col items-center gap-1 rounded-l-theme-lg border border-line-strong border-r-0 bg-bg py-3 shadow-[0_6px_20px_rgb(0_0_0/0.12)]"
 >
-  <span class="mb-1 text-xs font-bold tracking-[0.2em] text-white/80 uppercase [writing-mode:vertical-rl] rotate-180" aria-hidden="true">
+  <span class="mb-1 rotate-180 text-xs font-bold tracking-[0.2em] text-primary uppercase [writing-mode:vertical-rl]" aria-hidden="true">
     Síguenos
   </span>
   {
     socials.map((s) => (
-      <a href={s.href} class="flex size-11 items-center justify-center rounded-theme hover:bg-white/15 focus-visible:outline-white">
-        <Icon name={s.icon} class="size-6" />
+      <a href={s.href} class:list={['social-link flex size-11 items-center justify-center rounded-theme hover:bg-soft', s.color]}>
+        <Icon name={s.icon} class="size-7" />
         <span class="sr-only">{s.label}</span>
       </a>
     ))
@@ -32,3 +32,9 @@ const socials = [
 >
   <Icon name="hand-heart" class="size-6" /> Apóyanos
 </a>
+
+<style>
+  :global([data-calm="on"]) .social-link {
+    color: var(--t-ink);
+  }
+</style>
