@@ -1,0 +1,41 @@
+---
+import Butterfly from '../components/Butterfly.astro';
+import Icon from '../components/Icon.astro';
+import Layout from '../layouts/Layout.astro';
+
+const shortcuts = [
+  { href: '/que-hacemos/familias', label: 'Orientación para familias' },
+  { href: '/recursos', label: 'Recursos gratuitos' },
+  { href: '/investigacion', label: 'Investigación CIIS' },
+  { href: '/blog', label: 'Blog para cuidadores' },
+  { href: '/contacto', label: 'Contacto' },
+];
+---
+
+<Layout title="Página no encontrada">
+  <div class="mx-auto grid max-w-content items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.3fr] lg:py-28">
+    <Butterfly class="mx-auto w-full max-w-[18rem] opacity-90" />
+    <div>
+      <h1 class="text-[clamp(2.4rem,5vw,3.8rem)]">Esta página no existe o cambió de lugar</h1>
+      <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted">
+        Renovamos el sitio y algunas direcciones cambiaron. Si llegaste desde un enlace antiguo, estos accesos te pueden
+        servir.
+      </p>
+      <ul class="mt-8 grid gap-2 sm:grid-cols-2">
+        {
+          shortcuts.map((s) => (
+            <li>
+              <a
+                href={s.href}
+                class="flex items-center justify-between gap-3 rounded-theme bg-soft px-4 py-3 font-semibold text-ink no-underline hover:text-primary"
+              >
+                {s.label} <Icon name="arrow-right" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href="/" class="btn btn-primary mt-8">Ir al inicio</a>
+    </div>
+  </div>
+</Layout>

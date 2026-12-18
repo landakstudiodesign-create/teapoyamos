@@ -1,0 +1,900 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T17:27:24.281148+00:00",
+  "title": "Design System: TEApoyamos",
+  "extensions": {
+    "colorMeta": {
+      "a-bg": {
+        "role": "neutral",
+        "displayName": "Warm Sand",
+        "canonical": "#f6f1e9",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262420",
+          "#423f3a",
+          "#615d57",
+          "#848079",
+          "#a8a49e",
+          "#cdcac5",
+          "#f0eeea"
+        ]
+      },
+      "a-surface": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#fffdf8",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#252422",
+          "#41403d",
+          "#5f5d5a",
+          "#82807c",
+          "#a6a4a1",
+          "#cbcac7",
+          "#efeeec"
+        ]
+      },
+      "a-soft": {
+        "role": "neutral",
+        "displayName": "Linen Field",
+        "canonical": "#ebe3d3",
+        "tonalRamp": [
+          "#0d0b07",
+          "#27241c",
+          "#443f35",
+          "#635d50",
+          "#867f72",
+          "#aaa498",
+          "#cfcac1",
+          "#f2eee7"
+        ]
+      },
+      "a-ink": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "canonical": "#1f2933",
+        "tonalRamp": [
+          "#080c0f",
+          "#1f252b",
+          "#394149",
+          "#555f69",
+          "#77828d",
+          "#9ca6b0",
+          "#c4cbd3",
+          "#e9eff5"
+        ]
+      },
+      "a-muted": {
+        "role": "neutral",
+        "displayName": "Slate Muted",
+        "canonical": "#4a5763",
+        "tonalRamp": [
+          "#070c10",
+          "#1e252b",
+          "#38414a",
+          "#535f6a",
+          "#75828e",
+          "#9ba6b0",
+          "#c3ccd4",
+          "#e8eff6"
+        ]
+      },
+      "a-primary": {
+        "role": "primary",
+        "displayName": "Petroleum",
+        "canonical": "#0b3c5d",
+        "tonalRamp": [
+          "#010c19",
+          "#0e2639",
+          "#23435c",
+          "#3a6282",
+          "#5b85a8",
+          "#86a9c7",
+          "#b2cfe7",
+          "#dcf2ff"
+        ]
+      },
+      "a-secondary": {
+        "role": "secondary",
+        "displayName": "Deep Teal",
+        "canonical": "#13756a",
+        "tonalRamp": [
+          "#00100d",
+          "#002c26",
+          "#034b43",
+          "#196c62",
+          "#419085",
+          "#75b2a8",
+          "#a6d6ce",
+          "#d3f8f1"
+        ]
+      },
+      "a-accent": {
+        "role": "tertiary",
+        "displayName": "Coral Brick",
+        "canonical": "#c2412a",
+        "tonalRamp": [
+          "#230000",
+          "#4a0400",
+          "#741a09",
+          "#a2301c",
+          "#cd553e",
+          "#ea846f",
+          "#ffb2a0",
+          "#ffdcce"
+        ]
+      },
+      "a-deco": {
+        "role": "decorative",
+        "displayName": "Bright Teal Petal",
+        "canonical": "#1b998b",
+        "tonalRamp": [
+          "#00110d",
+          "#002d27",
+          "#004d44",
+          "#006e63",
+          "#259386",
+          "#67b5a9",
+          "#9cd9ce",
+          "#ccfaf1"
+        ]
+      },
+      "a-petal-mid": {
+        "role": "decorative",
+        "displayName": "Petroleum Petal Mid",
+        "canonical": "#1d567c",
+        "tonalRamp": [
+          "#000c1a",
+          "#08273b",
+          "#1c435f",
+          "#326386",
+          "#5386ac",
+          "#80aacb",
+          "#aecfea",
+          "#d9f2ff"
+        ]
+      },
+      "a-petal-light": {
+        "role": "decorative",
+        "displayName": "Petroleum Petal Light",
+        "canonical": "#2f6e98",
+        "tonalRamp": [
+          "#000d1b",
+          "#04273c",
+          "#174461",
+          "#2c6388",
+          "#4e87af",
+          "#7cabcd",
+          "#abd0ec",
+          "#d6f3ff"
+        ]
+      },
+      "b-bg": {
+        "role": "neutral",
+        "displayName": "Cream",
+        "canonical": "#fff8ef",
+        "tonalRamp": [
+          "#0d0b08",
+          "#272320",
+          "#433f3a",
+          "#625d56",
+          "#857f78",
+          "#a9a49d",
+          "#cecac5",
+          "#f1eeea"
+        ]
+      },
+      "b-surface": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "b-soft": {
+        "role": "neutral",
+        "displayName": "Peach Field",
+        "canonical": "#fbe3d3",
+        "tonalRamp": [
+          "#100906",
+          "#2c221a",
+          "#4b3c33",
+          "#6c594d",
+          "#907c6e",
+          "#b2a195",
+          "#d6c7be",
+          "#f7ece5"
+        ]
+      },
+      "b-ink": {
+        "role": "neutral",
+        "displayName": "Warm Ink",
+        "canonical": "#2e2a26",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262421",
+          "#423f3c",
+          "#615d59",
+          "#847f7b",
+          "#a8a4a0",
+          "#cdcac7",
+          "#f0eeeb"
+        ]
+      },
+      "b-muted": {
+        "role": "neutral",
+        "displayName": "Warm Muted",
+        "canonical": "#5e5249",
+        "tonalRamp": [
+          "#0e0a07",
+          "#29231e",
+          "#463e37",
+          "#665b53",
+          "#8a7e75",
+          "#ada29b",
+          "#d1c9c2",
+          "#f4ede8"
+        ]
+      },
+      "b-primary": {
+        "role": "primary",
+        "displayName": "Terracota",
+        "canonical": "#b4532a",
+        "tonalRamp": [
+          "#1f0100",
+          "#431100",
+          "#6b2808",
+          "#95401b",
+          "#be633e",
+          "#dd8e6f",
+          "#fab9a0",
+          "#ffe2ce"
+        ]
+      },
+      "b-secondary": {
+        "role": "secondary",
+        "displayName": "Salvia",
+        "canonical": "#4a7355",
+        "tonalRamp": [
+          "#030f05",
+          "#142a1a",
+          "#2b4733",
+          "#43684d",
+          "#648b6e",
+          "#8eae95",
+          "#b8d3be",
+          "#e0f5e5"
+        ]
+      },
+      "b-accent": {
+        "role": "tertiary",
+        "displayName": "Mostaza",
+        "canonical": "#e9a623",
+        "tonalRamp": [
+          "#1a0500",
+          "#3b1b00",
+          "#603400",
+          "#875000",
+          "#ae7300",
+          "#cd9b47",
+          "#ecc385",
+          "#ffeabb"
+        ]
+      },
+      "b-deco": {
+        "role": "decorative",
+        "displayName": "Clay Petal",
+        "canonical": "#d9734e",
+        "tonalRamp": [
+          "#1f0000",
+          "#431000",
+          "#6b270c",
+          "#96401f",
+          "#bf6240",
+          "#dd8d71",
+          "#fbb9a1",
+          "#ffe1cf"
+        ]
+      },
+      "b-area-investigacion": {
+        "role": "area",
+        "displayName": "Cacao",
+        "canonical": "#5c4033",
+        "tonalRamp": [
+          "#120805",
+          "#2f2019",
+          "#4f3a31",
+          "#71574b",
+          "#96796c",
+          "#b89e93",
+          "#dac6bc",
+          "#fbebe3"
+        ]
+      },
+      "b-petal-salvia": {
+        "role": "decorative",
+        "displayName": "Salvia Petal",
+        "canonical": "#5e8c6a",
+        "tonalRamp": [
+          "#020f05",
+          "#122a19",
+          "#284831",
+          "#40684b",
+          "#628c6c",
+          "#8baf94",
+          "#b6d3bd",
+          "#dff5e4"
+        ]
+      },
+      "b-petal-peach": {
+        "role": "decorative",
+        "displayName": "Peach Petal",
+        "canonical": "#f2a97e",
+        "tonalRamp": [
+          "#1a0400",
+          "#3b1903",
+          "#603214",
+          "#874d27",
+          "#ae6f48",
+          "#cd9777",
+          "#edc0a6",
+          "#ffe6d2"
+        ]
+      },
+      "c-bg": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "c-surface": {
+        "role": "neutral",
+        "displayName": "Lilac Mist",
+        "canonical": "#fbf7ff",
+        "tonalRamp": [
+          "#0c0a0f",
+          "#262328",
+          "#423f45",
+          "#5f5b62",
+          "#827e85",
+          "#a6a2aa",
+          "#ccc8d0",
+          "#f0ecf4"
+        ]
+      },
+      "c-soft": {
+        "role": "neutral",
+        "displayName": "Lilac Field",
+        "canonical": "#f6edff",
+        "tonalRamp": [
+          "#0e0813",
+          "#28212e",
+          "#443d4b",
+          "#615969",
+          "#847c8c",
+          "#a9a0b1",
+          "#cfc6d7",
+          "#f3eafc"
+        ]
+      },
+      "c-ink": {
+        "role": "neutral",
+        "displayName": "Plum Ink",
+        "canonical": "#1b0b33",
+        "tonalRamp": [
+          "#100126",
+          "#291a43",
+          "#453763",
+          "#625482",
+          "#8577a8",
+          "#a99bce",
+          "#cfc0f6",
+          "#f0ebff"
+        ]
+      },
+      "c-muted": {
+        "role": "neutral",
+        "displayName": "Plum Muted",
+        "canonical": "#5b5170",
+        "tonalRamp": [
+          "#0e051d",
+          "#281e39",
+          "#443a58",
+          "#615776",
+          "#847a9b",
+          "#a89ec0",
+          "#cec3e8",
+          "#f0ebff"
+        ]
+      },
+      "c-primary": {
+        "role": "primary",
+        "displayName": "Fucsia",
+        "canonical": "#c2128a",
+        "tonalRamp": [
+          "#1b0010",
+          "#45012e",
+          "#740250",
+          "#a40274",
+          "#d52f9b",
+          "#fc61bf",
+          "#feadd9",
+          "#fee7f2"
+        ]
+      },
+      "c-secondary": {
+        "role": "secondary",
+        "displayName": "Azul",
+        "canonical": "#1f4fd8",
+        "tonalRamp": [
+          "#000134",
+          "#010377",
+          "#0424af",
+          "#1c4bd4",
+          "#3d73fe",
+          "#77a1fe",
+          "#b1cafe",
+          "#e6eeff"
+        ]
+      },
+      "c-accent": {
+        "role": "tertiary",
+        "displayName": "Violeta",
+        "canonical": "#8a24c9",
+        "tonalRamp": [
+          "#140023",
+          "#360054",
+          "#5c008b",
+          "#8114bf",
+          "#a648e9",
+          "#c57eff",
+          "#dcb9fe",
+          "#f4e9fe"
+        ]
+      },
+      "c-deco": {
+        "role": "decorative",
+        "displayName": "Cian (ink-only field)",
+        "canonical": "#19a7f0",
+        "tonalRamp": [
+          "#000d18",
+          "#01273d",
+          "#044567",
+          "#076492",
+          "#1589c5",
+          "#28aff8",
+          "#95d3fd",
+          "#dff1ff"
+        ]
+      },
+      "c-area-familias": {
+        "role": "tertiary",
+        "displayName": "Coral (ink-only field)",
+        "canonical": "#f47a55",
+        "tonalRamp": [
+          "#1c0300",
+          "#440f00",
+          "#731f00",
+          "#a0330b",
+          "#cc5631",
+          "#f67c57",
+          "#ffb6a0",
+          "#fee9e2"
+        ]
+      },
+      "c-area-recursos": {
+        "role": "tertiary",
+        "displayName": "Amarillo (ink-only field)",
+        "canonical": "#ffc83d",
+        "tonalRamp": [
+          "#110a00",
+          "#2f2202",
+          "#513d04",
+          "#755808",
+          "#a17901",
+          "#cc9c15",
+          "#f8c133",
+          "#ffecc6"
+        ]
+      },
+      "c-petal-fucsia": {
+        "role": "decorative",
+        "displayName": "Logo Fucsia Petal",
+        "canonical": "#e0179b",
+        "tonalRamp": [
+          "#1c000f",
+          "#45012d",
+          "#74024e",
+          "#a50270",
+          "#de1299",
+          "#fd61bb",
+          "#fdafd6",
+          "#ffe7f2"
+        ]
+      },
+      "c-petal-violeta": {
+        "role": "decorative",
+        "displayName": "Logo Violeta Petal",
+        "canonical": "#9b2fe0",
+        "tonalRamp": [
+          "#140023",
+          "#350352",
+          "#5a0988",
+          "#8110c0",
+          "#a941ef",
+          "#c380fb",
+          "#dcb9fd",
+          "#f4e9ff"
+        ]
+      },
+      "c-petal-menta": {
+        "role": "decorative",
+        "displayName": "Menta Petal Stop",
+        "canonical": "#2bd4a4",
+        "tonalRamp": [
+          "#000f09",
+          "#022c1f",
+          "#064c39",
+          "#0b6e53",
+          "#029772",
+          "#1ac093",
+          "#4be9b8",
+          "#bfffe5"
+        ]
+      },
+      "c-petal-naranja": {
+        "role": "decorative",
+        "displayName": "Logo Naranja Petal",
+        "canonical": "#ffb02e",
+        "tonalRamp": [
+          "#130900",
+          "#341f00",
+          "#583901",
+          "#7f5301",
+          "#ac730c",
+          "#dc9300",
+          "#fdbd62",
+          "#ffebd1"
+        ]
+      },
+      "c-petal-rosa": {
+        "role": "decorative",
+        "displayName": "Rosa Petal Stop",
+        "canonical": "#f2546b",
+        "tonalRamp": [
+          "#1e0004",
+          "#4a0012",
+          "#790926",
+          "#ac1039",
+          "#db3d58",
+          "#fe6f7f",
+          "#fdb4b8",
+          "#ffe8e9"
+        ]
+      },
+      "on-dark": {
+        "role": "neutral",
+        "displayName": "On Dark White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "chrome-bar": {
+        "role": "chrome",
+        "displayName": "Switcher Night",
+        "canonical": "#14141f",
+        "tonalRamp": [
+          "#0b0b0f",
+          "#23232a",
+          "#3e3f48",
+          "#5c5c69",
+          "#7e7f8c",
+          "#a3a3af",
+          "#c9c9d3",
+          "#edeef5"
+        ]
+      },
+      "chrome-bar-text": {
+        "role": "chrome",
+        "displayName": "Switcher Text",
+        "canonical": "#f3f2f7",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242426",
+          "#403f42",
+          "#5e5d61",
+          "#807f84",
+          "#a5a4a7",
+          "#cacacd",
+          "#eeeef0"
+        ]
+      },
+      "a-line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgb(31 41 51 / 0.16)"
+      },
+      "b-line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgb(46 42 38 / 0.15)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display (A)",
+        "purpose": "Single H1 per page; Source Serif 4 600, -0.015em."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section H2s."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card, tile, person and pillar headings."
+      },
+      "body": {
+        "displayName": "Body (A)",
+        "purpose": "Running text, 68ch measure in prose."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Nav, buttons (700), role lines, inline links."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Dates and years with tabular lining numerals (.num)."
+      },
+      "b-display": {
+        "displayName": "Display (B)",
+        "purpose": "Nunito 850, -0.01em."
+      },
+      "b-body": {
+        "displayName": "Body (B)",
+        "purpose": "Nunito Sans 1.03rem."
+      },
+      "c-display": {
+        "displayName": "Display (C)",
+        "purpose": "Bricolage Grotesque 750, -0.035em; one H1 per page, hero clamp(2.9rem, 7.4vw, 6rem)."
+      },
+      "c-body": {
+        "displayName": "Body (C)",
+        "purpose": "Figtree 1.06rem."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tile-lift",
+        "value": "0 14px 28px -16px rgb(46 42 38 / 0.45)",
+        "purpose": "Hover on B path tiles, with translateY(-3px)."
+      },
+      {
+        "name": "hairline-ring",
+        "value": "0 0 0 1px rgb(27 11 51 / 0.1)",
+        "purpose": "Border on the white C hero area pills; no offset or blur, not elevation."
+      },
+      {
+        "name": "menu-drop",
+        "value": "0 18px 30px -18px rgb(0 0 0 / 0.35)",
+        "purpose": "Mobile menu sheet under the sticky header."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All state transitions."
+      },
+      {
+        "name": "duration-button",
+        "value": "160ms",
+        "purpose": "Button background/colour."
+      },
+      {
+        "name": "duration-tile",
+        "value": "220ms",
+        "purpose": "Tile lift."
+      },
+      {
+        "name": "duration-tile-c",
+        "value": "240ms",
+        "purpose": "C area tile lift translateY(-4px) and arrow nudge, no shadow (reduced-motion gated)."
+      },
+      {
+        "name": "duration-petal",
+        "value": "260ms",
+        "purpose": "Butterfly petal isolation (reduced-motion gated)."
+      },
+      {
+        "name": "symbol-drift",
+        "value": "9s ease-in-out infinite, translateY(-10px) rotate(-1.5deg)",
+        "purpose": "C hero butterfly drift (reduced-motion gated; off in calm)."
+      },
+      {
+        "name": "calm-overlay",
+        "value": "[data-calm=\"on\"] * { animation: none; transition: none } img { filter: saturate(0.35) }",
+        "purpose": "Low-stimulation mode removes all motion and quiets photos."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ],
+    "worlds": {
+      "selector": "[data-theme=\"a|b|c\"] on <html>; default a",
+      "calm": "[data-calm=\"on\"] collapses accent to primary, secondary to ink, deco to muted; every area field to soft with ink on-area text; removes --t-glow; gradient bands become flat primary; petals become primary mixed 82%/64% with bg and each --petal-Nb equals --petal-N",
+      "rootFontSize": "106.25%",
+      "petalGradients": "Each butterfly petal is a per-instance linearGradient from --petal-N to --petal-Nb; A and B set Nb = N (flat), C uses logo-hue pairs"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action in the active world; pill in B and C.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Conoce el CIIS <svg viewBox=\"0 0 256 256\" width=\"20\" height=\"20\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M221.7 133.7l-72 72a8 8 0 0 1-11.4-11.4L196.7 136H40a8 8 0 0 1 0-16h156.7l-58.4-58.3a8 8 0 0 1 11.4-11.4l72 72a8 8 0 0 1 0 11.4Z\"/></svg></button>",
+      "css": ":host{--t-bg:#f6f1e9;--t-surface:#fffdf8;--t-soft:#ebe3d3;--t-ink:#1f2933;--t-muted:#4a5763;--t-line:rgb(31 41 51 / 0.16);--t-primary:#0b3c5d;--t-on-primary:#fff;--t-secondary:#13756a;--t-accent:#c2412a;--t-on-accent:#fff;--t-radius:2px;--t-radius-lg:4px;--t-font-display:'Source Serif 4',Georgia,serif;--t-font-body:'Source Sans 3',system-ui,sans-serif;--t-display-weight:600;--t-display-tracking:-0.015em;--area-inclusion:#13756a;--area-familias:#c2412a;--on-area:#fff;--petal-1:#0b3c5d;--petal-2:#1d567c;--petal-3:#2f6e98;--petal-4:#13756a;--petal-5:#1b998b}.ds-btn{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.6rem 1.15rem;border:0;border-radius:var(--t-radius);font:700 1rem/1.2 var(--t-font-body);text-decoration:none;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),color 160ms cubic-bezier(0.16, 1, 0.3, 1)}.ds-btn:focus-visible{outline:3px solid var(--t-primary);outline-offset:3px}.ds-btn-primary{background:var(--t-primary);color:var(--t-on-primary)}.ds-btn-primary:hover{background:color-mix(in oklab,var(--t-primary) 85%,black)}"
+    },
+    {
+      "name": "Accent Button",
+      "kind": "button",
+      "refersTo": "button-accent",
+      "description": "Donation (Apóyanos) and alliance CTAs only.",
+      "html": "<button class=\"ds-btn ds-btn-accent\">Apóyanos</button>",
+      "css": ":host{--t-bg:#f6f1e9;--t-surface:#fffdf8;--t-soft:#ebe3d3;--t-ink:#1f2933;--t-muted:#4a5763;--t-line:rgb(31 41 51 / 0.16);--t-primary:#0b3c5d;--t-on-primary:#fff;--t-secondary:#13756a;--t-accent:#c2412a;--t-on-accent:#fff;--t-radius:2px;--t-radius-lg:4px;--t-font-display:'Source Serif 4',Georgia,serif;--t-font-body:'Source Sans 3',system-ui,sans-serif;--t-display-weight:600;--t-display-tracking:-0.015em;--area-inclusion:#13756a;--area-familias:#c2412a;--on-area:#fff;--petal-1:#0b3c5d;--petal-2:#1d567c;--petal-3:#2f6e98;--petal-4:#13756a;--petal-5:#1b998b}.ds-btn{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.6rem 1.15rem;border:0;border-radius:var(--t-radius);font:700 1rem/1.2 var(--t-font-body);text-decoration:none;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),color 160ms cubic-bezier(0.16, 1, 0.3, 1)}.ds-btn:focus-visible{outline:3px solid var(--t-primary);outline-offset:3px}.ds-btn-accent{background:var(--t-accent);color:var(--t-on-accent)}.ds-btn-accent:hover{background:color-mix(in oklab,var(--t-accent) 85%,black)}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action; 1.5px inset ring in currentColor, used on dark bands.",
+      "html": "<div class=\"ds-band\"><button class=\"ds-btn ds-btn-ghost\">Orientación para familias</button></div>",
+      "css": ":host{--t-bg:#f6f1e9;--t-surface:#fffdf8;--t-soft:#ebe3d3;--t-ink:#1f2933;--t-muted:#4a5763;--t-line:rgb(31 41 51 / 0.16);--t-primary:#0b3c5d;--t-on-primary:#fff;--t-secondary:#13756a;--t-accent:#c2412a;--t-on-accent:#fff;--t-radius:2px;--t-radius-lg:4px;--t-font-display:'Source Serif 4',Georgia,serif;--t-font-body:'Source Sans 3',system-ui,sans-serif;--t-display-weight:600;--t-display-tracking:-0.015em;--area-inclusion:#13756a;--area-familias:#c2412a;--on-area:#fff;--petal-1:#0b3c5d;--petal-2:#1d567c;--petal-3:#2f6e98;--petal-4:#13756a;--petal-5:#1b998b}.ds-btn{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.6rem 1.15rem;border:0;border-radius:var(--t-radius);font:700 1rem/1.2 var(--t-font-body);text-decoration:none;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),color 160ms cubic-bezier(0.16, 1, 0.3, 1)}.ds-btn:focus-visible{outline:3px solid var(--t-primary);outline-offset:3px}.ds-band{background:var(--t-primary);color:#fff;padding:1.5rem}.ds-btn-ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.ds-btn-ghost:hover{background:color-mix(in oklab,currentColor 8%,transparent)}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Semibold links, soft wash on hover, primary for current page; A adds a primary rule below.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Quiénes somos</a><a href=\"#\">Qué hacemos</a><a href=\"#\">Investigación</a><a href=\"#\">Recursos</a></nav>",
+      "css": ":host{--t-bg:#f6f1e9;--t-surface:#fffdf8;--t-soft:#ebe3d3;--t-ink:#1f2933;--t-muted:#4a5763;--t-line:rgb(31 41 51 / 0.16);--t-primary:#0b3c5d;--t-on-primary:#fff;--t-secondary:#13756a;--t-accent:#c2412a;--t-on-accent:#fff;--t-radius:2px;--t-radius-lg:4px;--t-font-display:'Source Serif 4',Georgia,serif;--t-font-body:'Source Sans 3',system-ui,sans-serif;--t-display-weight:600;--t-display-tracking:-0.015em;--area-inclusion:#13756a;--area-familias:#c2412a;--on-area:#fff;--petal-1:#0b3c5d;--petal-2:#1d567c;--petal-3:#2f6e98;--petal-4:#13756a;--petal-5:#1b998b}.ds-nav{display:flex;gap:.25rem;background:var(--t-bg);border-bottom:1px solid var(--t-primary);padding:.75rem 1rem;font-family:var(--t-font-body)}.ds-nav a{padding:.5rem .75rem;border-radius:var(--t-radius);font-weight:600;color:var(--t-ink);text-decoration:none}.ds-nav a:hover{background:var(--t-soft)}.ds-nav a[aria-current=page]{color:var(--t-primary)}.ds-nav a:focus-visible{outline:3px solid var(--t-primary);outline-offset:3px}"
+    },
+    {
+      "name": "Text Card (rule-topped)",
+      "kind": "card",
+      "refersTo": "card-text",
+      "description": "Boxless card: hairline top rule, display title, muted body; blog teasers, pillars, people.",
+      "html": "<article class=\"ds-card\"><p class=\"ds-meta\">12 mar 2025</p><h3>Qué es el PIAR y cómo pedirlo</h3><p>Guía para familias sobre el Plan Individual de Ajustes Razonables.</p></article>",
+      "css": ":host{--t-bg:#f6f1e9;--t-surface:#fffdf8;--t-soft:#ebe3d3;--t-ink:#1f2933;--t-muted:#4a5763;--t-line:rgb(31 41 51 / 0.16);--t-primary:#0b3c5d;--t-on-primary:#fff;--t-secondary:#13756a;--t-accent:#c2412a;--t-on-accent:#fff;--t-radius:2px;--t-radius-lg:4px;--t-font-display:'Source Serif 4',Georgia,serif;--t-font-body:'Source Sans 3',system-ui,sans-serif;--t-display-weight:600;--t-display-tracking:-0.015em;--area-inclusion:#13756a;--area-familias:#c2412a;--on-area:#fff;--petal-1:#0b3c5d;--petal-2:#1d567c;--petal-3:#2f6e98;--petal-4:#13756a;--petal-5:#1b998b}.ds-card{border-top:1px solid var(--t-line);padding-top:1.25rem;max-width:22rem;font-family:var(--t-font-body);color:var(--t-ink);background:var(--t-bg)}.ds-card h3{font:var(--t-display-weight) 1.25rem/1.3 var(--t-font-display);letter-spacing:var(--t-display-tracking);margin:.5rem 0 0}.ds-card p{color:var(--t-muted);margin:.5rem 0 0}.ds-meta{font-size:.875rem;font-variant-numeric:tabular-nums lining-nums}"
+    },
+    {
+      "name": "Page Header",
+      "kind": "custom",
+      "refersTo": "page-header",
+      "description": "World-specific title field: A petroleum band, B peach field with terracota H1, C area colour field.",
+      "html": "<header class=\"ds-ph\"><h1>Inclusión educativa</h1><p>Acompañamos a colegios y docentes con enfoque de derechos.</p></header>",
+      "css": ":host{--t-bg:#f6f1e9;--t-surface:#fffdf8;--t-soft:#ebe3d3;--t-ink:#1f2933;--t-muted:#4a5763;--t-line:rgb(31 41 51 / 0.16);--t-primary:#0b3c5d;--t-on-primary:#fff;--t-secondary:#13756a;--t-accent:#c2412a;--t-on-accent:#fff;--t-radius:2px;--t-radius-lg:4px;--t-font-display:'Source Serif 4',Georgia,serif;--t-font-body:'Source Sans 3',system-ui,sans-serif;--t-display-weight:600;--t-display-tracking:-0.015em;--area-inclusion:#13756a;--area-familias:#c2412a;--on-area:#fff;--petal-1:#0b3c5d;--petal-2:#1d567c;--petal-3:#2f6e98;--petal-4:#13756a;--petal-5:#1b998b}.ds-ph{background:var(--t-primary);color:var(--t-on-primary);padding:3rem 1.5rem 2.5rem;font-family:var(--t-font-body)}.ds-ph h1{font:var(--t-display-weight) clamp(2.2rem,5vw,3.9rem)/1.08 var(--t-font-display);letter-spacing:var(--t-display-tracking);margin:0}.ds-ph p{margin:1.25rem 0 0;font-size:1.25rem;line-height:1.6;max-width:48rem}"
+    },
+    {
+      "name": "Area Tile",
+      "kind": "card",
+      "refersTo": "area-tile-c-familias",
+      "description": "Colour field tile per area (C area mosaic, B path tiles); on-colour text, large radius.",
+      "html": "<a class=\"ds-tile\" href=\"#\"><strong>Familias</strong><span>Orientación sobre derechos, colegio y PIAR.</span></a>",
+      "css": ":host{--t-bg:#f6f1e9;--t-surface:#fffdf8;--t-soft:#ebe3d3;--t-ink:#1f2933;--t-muted:#4a5763;--t-line:rgb(31 41 51 / 0.16);--t-primary:#0b3c5d;--t-on-primary:#fff;--t-secondary:#13756a;--t-accent:#c2412a;--t-on-accent:#fff;--t-radius:2px;--t-radius-lg:4px;--t-font-display:'Source Serif 4',Georgia,serif;--t-font-body:'Source Sans 3',system-ui,sans-serif;--t-display-weight:600;--t-display-tracking:-0.015em;--area-inclusion:#13756a;--area-familias:#c2412a;--on-area:#fff;--petal-1:#0b3c5d;--petal-2:#1d567c;--petal-3:#2f6e98;--petal-4:#13756a;--petal-5:#1b998b}.ds-tile{display:flex;flex-direction:column;justify-content:flex-end;min-height:14rem;max-width:20rem;padding:1.75rem;border-radius:var(--t-radius-lg);background:var(--area-familias);color:var(--on-area);text-decoration:none;font-family:var(--t-font-body);transition:transform 220ms cubic-bezier(0.16, 1, 0.3, 1),box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1)}.ds-tile strong{font:var(--t-display-weight) 1.75rem/1.15 var(--t-font-display)}.ds-tile span{margin-top:.5rem;line-height:1.35}.ds-tile:hover{transform:translateY(-3px);box-shadow:0 14px 28px -16px rgb(46 42 38 / .45)}.ds-tile:focus-visible{outline:3px solid var(--t-primary);outline-offset:3px}"
+    },
+    {
+      "name": "Butterfly Symbol",
+      "kind": "custom",
+      "refersTo": "butterfly",
+      "description": "Five-petal mark tinted by --petal-1..5; the one asset shared by all worlds.",
+      "html": "<svg class=\"ds-bf\" viewBox=\"0 0 110 100\" aria-hidden=\"true\"><path fill=\"var(--petal-1)\" d=\"M77 63C66 37 41 20 12 23c21 8 39 25 65 40Z\"/><path fill=\"var(--petal-5)\" d=\"M75 68C56 50 29 49 4 60c26 5 48 13 71 8Z\"/><path fill=\"var(--petal-2)\" d=\"M79 64C93 41 82 14 50 6c9 21 11 40 29 58Z\"/><path fill=\"var(--petal-4)\" d=\"M80 70c-15 1-29 9-41 22 19 3 34-5 41-22Z\"/><path fill=\"none\" stroke=\"var(--petal-3)\" stroke-width=\"4\" stroke-linecap=\"round\" d=\"M68 95c22-5 29-24 24-50-2-10 0-17 6-21 4-3 9 0 7 4\"/></svg>",
+      "css": ":host{--t-bg:#f6f1e9;--t-surface:#fffdf8;--t-soft:#ebe3d3;--t-ink:#1f2933;--t-muted:#4a5763;--t-line:rgb(31 41 51 / 0.16);--t-primary:#0b3c5d;--t-on-primary:#fff;--t-secondary:#13756a;--t-accent:#c2412a;--t-on-accent:#fff;--t-radius:2px;--t-radius-lg:4px;--t-font-display:'Source Serif 4',Georgia,serif;--t-font-body:'Source Sans 3',system-ui,sans-serif;--t-display-weight:600;--t-display-tracking:-0.015em;--area-inclusion:#13756a;--area-familias:#c2412a;--on-area:#fff;--petal-1:#0b3c5d;--petal-2:#1d567c;--petal-3:#2f6e98;--petal-4:#13756a;--petal-5:#1b998b}.ds-bf{width:8rem;height:auto}.ds-bf path{transition:opacity 260ms cubic-bezier(0.16, 1, 0.3, 1)}.ds-bf:hover path:not(:first-child){opacity:.14}"
+    }
+  ],
+  "narrative": {
+    "northStar": "One Family, Three Voices",
+    "overview": "**Creative North Star: \"One Family, Three Voices\"**\n\nThis system is one set of components, layouts and content that speaks in three complete brand worlds. The worlds are chosen live from a top bar via `[data-theme=\"a|b|c\"]` on the root element. Every component reads role tokens (`bg`, `surface`, `soft`, `ink`, `muted`, `line`, `primary`, `secondary`, `accent`, `deco`, five `area-*`, five `petal-*`, radius, display weight and tracking, type pair), so a world is just a token set plus a few scoped overrides. **A · Rigor con calidez** is the institutional record: a petroleum band on a sand ground, serif display, hairline rules and near-square corners. **B · Red de familias** is warm and drenched: a cream ground, terracota, salvia and mostaza fields, a heavy rounded display, pill buttons and generously rounded tiles. **C · Espectro** is modern and luminous, built from the logo's own pure colours: a white ground washed with a faint three-colour glow, Bricolage Grotesque display at 750 over Figtree, pill buttons and 36px tiles, gradient petals, and five logo hues that each own one area of work, carried into colour-field page headers.\n\nA shared butterfly symbol made of five petals (`petal-1..5`) is tinted per world and is the one mark all three worlds share. Over any world, the low-stimulation overlay `[data-calm=\"on\"]` collapses the palette to one hue, desaturates photos and removes all motion. The density is calm and editorial: wide sections, one idea per band, real photos or labelled placeholders, and no fabricated data.",
+    "keyCharacteristics": [
+      "Role tokens, not per-world components: a world changes tokens and only a few scoped rules (header rule, nav pill, page-header field, logo weight).",
+      "Every text pair passes WCAG AA. A brand hue that fails with white is either darkened for text (A, B, C's fucsia) or kept pure as a light field that carries ink only (C's cian, coral and amarillo). Undarkened hues otherwise survive only as petals, gradient stops and `deco`.",
+      "A root font size of 106.25% (1rem = 17px), with a body size set per world.",
+      "One shared symbol, five petals, with the petal and area colour mapping defined per world.",
+      "Calm mode is a first-class overlay, not a separate theme."
+    ],
+    "rules": [
+      {
+        "name": "The Darkened Text Rule",
+        "body": "Any colour that carries text or sits under text must reach 4.5:1. If the brand hue fails with white, darken it for text, or keep it pure as a field that carries ink only. Other undarkened hues live only in petals, gradient stops and `deco`.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Hue Calm Rule",
+        "body": "Under `[data-calm=\"on\"]`, accent collapses to primary, secondary to ink and deco to muted. Every area field becomes `soft` and every `on-area*` becomes ink. `--t-glow` is removed, gradient bands become flat primary, petals become primary mixed 82% and 64% with the ground, and each petal's second stop equals its first.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink On Bright Rule",
+        "body": "Mostaza (B) and coral, cian and amarillo (C) always take ink text, never white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Gradient Surface Rule",
+        "body": "Gradients are surfaces (petals, principle blobs, the C research and contact bands), never text fill. A gradient that carries text must pass 4.5:1 at both stops: the research band runs violeta to azul and the contact band runs fucsia to violeta, both under white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Accent Headroom Rule",
+        "body": "H1 line-height never goes below 1.05, because Spanish capitals carry accents (Á, É, Ó).",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Dates Rule",
+        "body": "Years, dates and records use `.num` (tabular, lining). No faces with a slashed zero: Atkinson Hyperlegible was dropped for exactly that reason.",
+        "section": "typography"
+      },
+      {
+        "name": "The Display Class Rule",
+        "body": "Any non-heading text that should speak in the display voice (logo word, timeline years, tile titles, mobile nav) uses `.display` so that it inherits the world's face, weight and tracking.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat At Rest Rule",
+        "body": "Nothing is elevated at rest. Depth comes from colour fields and rules, and a soft diffuse shadow appears only on hover or when an overlay opens.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** style through role tokens (`primary`, `area-*`, `petal-*`, `rounded-theme`) so that one component renders correctly in A, B, C and calm mode.",
+      "**Do** verify 4.5:1 for every new text and background pair in all three worlds. Keep `b-primary` on `b-soft` and `a-secondary` on `a-soft` for display-size text only.",
+      "**Do** use ink text on mostaza, coral, cian and amarillo, through `--on-area-<id>`.",
+      "**Do** keep motion short and ease-out (160–260ms, `cubic-bezier(0.16, 1, 0.3, 1)`), and gate decorative motion such as the petal fade behind `prefers-reduced-motion: no-preference`. Calm mode removes all transitions.",
+      "**Do** use `.num` for years and dates.",
+      "**Do** label missing real photos and testimonials with dashed placeholders instead of filling them."
+    ],
+    "donts": [
+      "**Don't** put white text on mostaza (2.1:1), coral (2.7:1), cian (2.7:1) or amarillo (1.5:1).",
+      "**Don't** use the bright petal hues (`a-deco`, the `c-petal-*` stops) for text, and don't fill text with a gradient.",
+      "**Don't** add shadows at rest or shadows with a hard offset.",
+      "**Don't** add uppercase tracked labels above headings. Uppercase belongs only to the \"Fundación\" line in the logo lockup.",
+      "**Don't** use the puzzle piece; the butterfly is the only symbol.",
+      "**Don't** choose typefaces with a slashed zero for body or data."
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+---
+import Icon from '../../components/Icon.astro';
+import { allyGroups } from '../../data/allies';
+import Page from '../../layouts/Page.astro';
+---
+
+<Page
+  title="Aliados y redes"
+  lead="Nuestro trabajo se construye en alianza. Con las universidades de la región hemos participado y colaborado en trabajos de grado de pregrado y maestría, en proyectos de investigación y en eventos académicos."
+  section="/quienes-somos"
+>
+  <div class="grid gap-16">
+    {
+      allyGroups.map((group) => (
+        <section>
+          <h2 class="text-3xl">{group.title}</h2>
+          <dl class="mt-6 grid gap-x-12 gap-y-6 md:grid-cols-2">
+            {group.allies.map((ally) => (
+              <div class="border-t border-line pt-4">
+                <dt class="text-xl font-bold">{ally.name}</dt>
+                <dd class="mt-2 leading-relaxed text-muted">{ally.relation}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))
+    }
+  </div>
+  <section class="mt-20 grid gap-6 rounded-theme-lg bg-soft p-8 sm:p-12 md:grid-cols-[1fr_auto] md:items-center">
+    <div>
+      <h2 class="text-3xl">¿Te gustaría ser aliado?</h2>
+      <p class="mt-2 text-lg text-muted">¿Tu organización quiere trabajar con nosotros?</p>
+    </div>
+    <a href="/contacto" class="btn btn-primary">Escríbenos <Icon name="arrow-right" /></a>
+  </section>
+  <p class="mt-8 text-muted">Pendiente: logos de los aliados y permiso para usarlos.</p>
+</Page>

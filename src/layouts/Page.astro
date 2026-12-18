@@ -1,0 +1,21 @@
+---
+import PageHeader, { type Area } from '../components/PageHeader.astro';
+import Layout from './Layout.astro';
+
+interface Props {
+  title: string;
+  lead?: string;
+  description?: string;
+  area?: Area;
+  section?: string;
+}
+
+const { title, lead, description = lead, area, section } = Astro.props;
+---
+
+<Layout title={title} description={description}>
+  <PageHeader title={title} lead={lead} area={area} section={section} />
+  <div class="mx-auto max-w-content px-4 pt-14 sm:px-6">
+    <slot />
+  </div>
+</Layout>

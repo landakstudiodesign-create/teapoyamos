@@ -1,0 +1,165 @@
+---
+import bingo from '../../assets/wix/actividades/bingo.png';
+import construccion from '../../assets/wix/actividades/construccion.png';
+import correr from '../../assets/wix/actividades/correr.png';
+import coser from '../../assets/wix/actividades/coser.png';
+import titeres from '../../assets/wix/actividades/historias-con-titeres.png';
+import carros from '../../assets/wix/actividades/juegos-con-carros.png';
+import imitacion from '../../assets/wix/actividades/juegos-de-imitacion.png';
+import sensoriales from '../../assets/wix/actividades/juguetes-sensoriales.png';
+import pictograma from '../../assets/wix/actividades/pictograma.png';
+import pinzas from '../../assets/wix/actividades/pinzas.png';
+import correrDetail from '../../assets/wix/actividades/popup-correr.png';
+import coserDetail from '../../assets/wix/actividades/popup-coser.png';
+import titeresDetail from '../../assets/wix/actividades/popup-historias-con-titeres.png';
+import imitacionDetail from '../../assets/wix/actividades/popup-juegos-de-imitacion.png';
+import sensorialesDetail from '../../assets/wix/actividades/popup-juguetes-sensoriales.png';
+import pictogramaDetail from '../../assets/wix/actividades/popup-pictograma.png';
+import pinzasDetail from '../../assets/wix/actividades/popup-pinzas.png';
+import puzzleDetail from '../../assets/wix/actividades/popup-puzzles.png';
+import puzzle from '../../assets/wix/actividades/puzzle.png';
+import ResourceSheet, { type SheetImage } from '../../components/resources/ResourceSheet.astro';
+import Page from '../../layouts/Page.astro';
+
+interface Activity {
+  id: string;
+  title: string;
+  text: string[];
+  cover: SheetImage;
+  detail?: SheetImage;
+}
+
+const activities: Activity[] = [
+  {
+    id: 'puzzle',
+    title: 'Puzzle',
+    text: [
+      'Los puzzles y rompecabezas también son una buena opción para trabajar con ellos el desarrollo cognitivo y la lógica.',
+      'Empezaremos por puzzles sencillos de pocas piezas e iremos aumentando a medida que el niño o la niña se vaya sintiendo seguro.',
+    ],
+    cover: { src: puzzle, alt: 'Tarjetas de rompecabezas con números.' },
+    detail: { src: puzzleDetail, alt: 'Piezas de rompecabezas sobre una mesa verde.' },
+  },
+  {
+    id: 'juguetes-sensoriales',
+    title: 'Juguetes sensoriales',
+    text: [
+      'Son adecuados para niños con TEA que no son hipersensibles al ruido y a los estímulos táctiles. Permiten desarrollar desde muy temprana edad sus capacidades cognitivas y el reconocimiento con el entorno. Es un recurso fácil de implementar y elaborar en los hogares, desde “palos de lluvia”, actividades con pintura y bolsas de plástico rellenas con texturas suaves y líquidas.',
+    ],
+    cover: { src: sensoriales, alt: 'Manos sosteniendo un juguete sensorial de burbujas de colores.' },
+    detail: { src: sensorialesDetail, alt: 'Juguete de laberinto de alambre con cuentas de colores.' },
+  },
+  {
+    id: 'pictograma',
+    title: 'Pictograma',
+    text: [
+      'Los pictogramas son herramientas muy agradables y didácticas para que los niños aprendan a diferenciar actividades de la cotidianidad por medio de representaciones visuales fáciles de entender.',
+    ],
+    cover: { src: pictograma, alt: 'Niño señalando tarjetas de pictogramas sobre una mesa de madera.' },
+    detail: { src: pictogramaDetail, alt: 'Cuadrícula de pictogramas que representan actividades cotidianas.' },
+  },
+  {
+    id: 'construccion',
+    title: 'Construcción',
+    text: [
+      'Los juegos de construcción pueden ser una herramienta muy útil para los niños con TEA ya que les brinda una forma de juego que estimula la creatividad. A través de estos juegos pueden llegar a desarrollar habilidades de resolución de problemas, secuenciación, clasificación y organización.',
+    ],
+    cover: { src: construccion, alt: 'Bloques de construcción de colores encajados entre sí.' },
+  },
+  {
+    id: 'bingo',
+    title: 'Bingo',
+    text: [
+      'El bingo es una opción que ayuda al reconocimiento de números, colores y formas lo cual ayuda a mejorar la atención, la comunicación e interacción social. También proporciona una experiencia motivadora fomentando la participación activa.',
+    ],
+    cover: { src: bingo, alt: 'Tablero de madera con fichas de colores para asociar.' },
+  },
+  {
+    id: 'coser',
+    title: 'Coser',
+    text: [
+      'La actividad de coser puede ser beneficiosa para los niños con TEA ya que les brinda una forma de desarrollar habilidades motoras finas, concentración y paciencia. Además, pueden explorar diferentes texturas, colores y patrones, estimulando su sensibilidad sensorial.',
+    ],
+    cover: { src: coser, alt: 'Mano cosiendo una flor de foamy con hilo.' },
+    detail: { src: coserDetail, alt: 'Niña cosiendo una figura de tela.' },
+  },
+  {
+    id: 'historias-con-titeres',
+    title: 'Historias con títeres',
+    text: [
+      'Los títeres son utilizados como una herramienta terapéutica en el contexto del TEA, facilitando la comunicación, la interacción social y el desarrollo de habilidades motoras. A través del juego y la expresión creativa, los títeres brindan un medio seguro y divertido para fomentar el crecimiento y el bienestar en las personas con TEA.',
+    ],
+    cover: { src: titeres, alt: 'Teatrino de títeres hecho a mano.' },
+    detail: { src: titeresDetail, alt: 'Marionetas de madera colgadas de sus hilos.' },
+  },
+  {
+    id: 'correr',
+    title: 'Correr',
+    text: [
+      'Correr ayuda a los niños a mejorar sus habilidades motoras y se puede complementar con juegos que tengan que ver con buscar objetos escondidos o una yincana.',
+    ],
+    cover: { src: correr, alt: 'Niños corriendo sobre el césped.' },
+    detail: { src: correrDetail, alt: 'Niños corriendo por un camino al aire libre.' },
+  },
+  {
+    id: 'juegos-de-imitacion',
+    title: 'Juegos de imitación',
+    text: [
+      'Se introducen acciones nuevas por medio de la interacción y el trabajo en equipo. Se estimulan las emociones al simular determinadas situaciones. Los jugadores deberán adivinar la imitación de algún personaje o una actividad de la cotidianidad por medio de las expresiones y los movimientos físicos.',
+    ],
+    cover: { src: imitacion, alt: 'Niña imitando las garras de un animal.' },
+    detail: { src: imitacionDetail, alt: 'Niño disfrazado de superhéroe.' },
+  },
+  {
+    id: 'juegos-con-carros',
+    title: 'Juegos con carros',
+    text: [
+      'Por medio del juego con los carros se logra trabajar la motricidad, la percepción de colores y la diferenciación de actividades. Se emplean carros de juguetes de diferentes colores y se plantea la tarea de guiarlos por un camino, separarlos por tamaños y colores, además, se pueden usar los pictogramas para enseñar elementos que hacen parte de las calles.',
+    ],
+    cover: { src: carros, alt: 'Camión de juguete rojo y verde.' },
+  },
+  {
+    id: 'pinzas',
+    title: 'Pinzas',
+    text: [
+      'Los juegos con pinzas como “operando”, sacar objetos de un recipiente, etcétera pueden ayudar a desarrollar la motricidad fina de los niños fomentando el agarre fundamental para actividades como escribir o pintar.',
+    ],
+    cover: { src: pinzas, alt: 'Pinzas plásticas junto a piezas de colores.' },
+    detail: { src: pinzasDetail, alt: 'Niño tomando bolitas con unas pinzas.' },
+  },
+];
+---
+
+<Page
+  title="Actividades"
+  lead="Los buenos hábitos se adquieren temprano en la vida. Además, los beneficios de la actividad física incluyen ayudar a evitar las enfermedades, prevenir el sobrepeso y obesidad, y contribuir a la salud mental, además, fomentan el desarrollo de sus habilidades comunicativas y sociales."
+  area="recursos"
+  section="/recursos"
+>
+  <nav aria-labelledby="actividades-indice">
+    <h2 id="actividades-indice" class="text-2xl">¡Explora!</h2>
+    <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+      {
+        activities.map((a) => (
+          <li>
+            <a href={`#${a.id}`} class="font-semibold text-primary underline">
+              {a.title}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <div class="mt-14 grid gap-16">
+    {
+      activities.map((a) => (
+        <ResourceSheet id={a.id} title={a.title} cover={a.cover} detail={a.detail}>
+          {a.text.map((p) => (
+            <p>{p}</p>
+          ))}
+        </ResourceSheet>
+      ))
+    }
+  </div>
+</Page>

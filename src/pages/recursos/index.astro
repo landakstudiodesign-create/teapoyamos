@@ -1,0 +1,168 @@
+---
+import type { ImageMetadata } from 'astro';
+import caa from '../../assets/wix/documentacion/caa-docente-tablet.png';
+import pragmatica from '../../assets/wix/documentacion/pragmatica-ninos-marco-teapoyamos.png';
+import estilos from '../../assets/wix/estilos-aprendizaje/que-es-padre-hijo-chocan-manos.png';
+import actividades from '../../assets/wix/herramientas/tarjeta-actividades.png';
+import material from '../../assets/wix/herramientas/tarjeta-material-didactico.png';
+import apps from '../../assets/wix/herramientas/tarjeta-productos-digitales.png';
+import videos from '../../assets/wix/herramientas/tarjeta-videos.png';
+import emociones from '../../assets/wix/reconocimiento/popup-alegria.png';
+import situaciones from '../../assets/wix/situaciones/situacion-ansioso.png';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import Page from '../../layouts/Page.astro';
+
+interface ResourceLink {
+  title: string;
+  href: string;
+  text: string;
+  image: ImageMetadata;
+  alt: string;
+}
+
+interface Group {
+  id: string;
+  title: string;
+  intro?: string;
+  links: ResourceLink[];
+}
+
+const groups: Group[] = [
+  {
+    id: 'comunicacion',
+    title: 'Comunicación',
+    intro:
+      'En esta sección encontrarás dos alternativas que servirán para apoyar a las personas con Trastorno del Espectro Autista (TEA), mejorar su comunicación y sus relaciones con el entorno. ¡Anímate a conocerlas!',
+    links: [
+      {
+        title: 'Comunicación Alternativa (CAA)',
+        href: '/recursos/comunicacion-caa',
+        text: 'No autoritaria que surge ante la necesidad de emplear otras modalidades (aparte del habla) para comunicar la realidad social.',
+        image: caa,
+        alt: 'Docente y niño usando una tableta de comunicación.',
+      },
+      {
+        title: 'Comunicación Pragmática',
+        href: '/recursos/comunicacion-pragmatica',
+        text: 'Descubrir los sentidos implícitos, ocultos o equívocos del acto comunicativo.',
+        image: pragmatica,
+        alt: 'Niños y adultos de la fundación posando con un marco de «Autismo TEApoyamos» al aire libre.',
+      },
+    ],
+  },
+  {
+    id: 'emociones',
+    title: 'Emociones',
+    links: [
+      {
+        title: 'Reconoce emociones',
+        href: '/recursos/emociones',
+        text: 'Una variedad de emociones cuidadosamente seleccionadas para su fácil reconocimiento, cada una con su descripción.',
+        image: emociones,
+        alt: 'Niño sonriente con los brazos arriba, sobre fondo celeste.',
+      },
+      {
+        title: 'Situaciones y emociones',
+        href: '/recursos/situaciones',
+        text: 'Situaciones cotidianas donde podrás identificar sensaciones y descubrir estrategias prácticas para manejarlas.',
+        image: situaciones,
+        alt: 'Niña y hombre chocando las manos sobre fondo naranja.',
+      },
+    ],
+  },
+  {
+    id: 'aprendizaje',
+    title: 'Aprendizaje',
+    links: [
+      {
+        title: 'Estilos de aprendizaje',
+        href: '/recursos/estilos-de-aprendizaje',
+        text: 'Un espacio hecho para los padres que desean compartir sus experiencias personales en relación con el proceso de aprendizaje de sus hijos.',
+        image: estilos,
+        alt: 'Padre e hijo chocando las manos en un sofá.',
+      },
+    ],
+  },
+  {
+    id: 'en-casa',
+    title: 'Para hacer en casa',
+    links: [
+      {
+        title: 'Actividades',
+        href: '/recursos/actividades',
+        text: 'Once actividades para el desarrollo de las habilidades comunicativas, motrices y sociales: puzzles, pictogramas, bingo, títeres y más.',
+        image: actividades,
+        alt: 'Familias de la fundación posando con un marco de «Autismo TEApoyamos» al aire libre.',
+      },
+      {
+        title: 'Material didáctico',
+        href: '/recursos/material-didactico',
+        text: 'Encuentra actividades y contenidos descargables como plantillas que se pueden usar en los hogares.',
+        image: material,
+        alt: 'Manos de niños manipulando figuras de cartulina sobre una mesa verde.',
+      },
+    ],
+  },
+  {
+    id: 'videos-y-apps',
+    title: 'Videos y apps',
+    links: [
+      {
+        title: 'Videos',
+        href: '/recursos/videos',
+        text: 'Encuentra diversos vídeos educativos que contienen actividades e información para orientar y mejorar el proceso de aprendizaje desde los hogares.',
+        image: videos,
+        alt: 'Una adulta y un niño jugando con juguetes sobre una alfombra.',
+      },
+      {
+        title: 'Apps y productos digitales',
+        href: '/recursos/apps',
+        text: 'Conoce las aplicaciones pagas y gratuitas que ofrecen distintas plataformas para que los niños, niñas y jóvenes puedan disfrutar del proceso de aprendizaje.',
+        image: apps,
+        alt: 'Niño usando una tableta.',
+      },
+    ],
+  },
+];
+---
+
+<Page
+  title="Recursos para familias"
+  lead="El espacio de herramientas ofrece diversas actividades que se pueden realizar en casa para mejorar el desarrollo de las habilidades comunicativas, motrices y sociales en los niños, niñas y jóvenes con TEA."
+  area="recursos"
+  section="/recursos"
+>
+  <p class="max-w-3xl text-lg leading-relaxed">
+    <strong class="display text-2xl">¡Construye nuevas experiencias!</strong>
+    <span class="mt-2 block text-muted">
+      Podrán encontrar vídeos tutoriales que orientarán a crear e implementar juegos que estimulan sus habilidades.
+    </span>
+  </p>
+
+  {
+    groups.map((g) => (
+      <section aria-labelledby={g.id} class="mt-16 grid gap-8 border-t border-line pt-10 lg:grid-cols-[17rem_1fr] lg:gap-14">
+        <div>
+          <h2 id={g.id} class="text-[clamp(1.8rem,3vw,2.4rem)]">
+            {g.title}
+          </h2>
+          {g.intro && <p class="mt-4 leading-relaxed text-muted">{g.intro}</p>}
+        </div>
+        <ul class="grid gap-10 sm:grid-cols-2">
+          {g.links.map((l) => (
+            <li>
+              <a href={l.href} class="group block no-underline">
+                <Photo src={l.image} alt={l.alt} class="aspect-[3/2]" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" />
+                <h3 class="mt-5 inline-flex items-center gap-2 text-[1.45rem] text-primary group-hover:underline">
+                  {l.title} <Icon name="arrow-right" />
+                </h3>
+                <p class="mt-2 leading-relaxed text-muted">{l.text}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</Page>

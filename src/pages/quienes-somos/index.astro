@@ -1,0 +1,62 @@
+---
+import eventPhoto from '../../assets/wix/quienes-somos/evento-marco-autismo-teapoyamos.png';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import { mission, principles, vision } from '../../data/foundation';
+import Page from '../../layouts/Page.astro';
+---
+
+<Page
+  title="¿Quiénes somos?"
+  lead="TEApoyamos es una fundación sin ánimo de lucro creada en Cali en 2018 por un grupo de familias de personas con autismo. Lo que empezó como un espacio de intercambio entre padres y madres que buscaban orientación se convirtió en una organización que hoy acompaña, forma e investiga."
+  section="/quienes-somos"
+>
+  <div class="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-start">
+    <Photo
+      src={eventPhoto}
+      alt="Familias y equipo de TEApoyamos posan al aire libre con un marco gigante de cartón que dice Autismo, TEApoyamos."
+      class="aspect-[4/3]"
+    />
+    <div class="grid gap-10">
+      <section aria-labelledby="mision">
+        <h2 id="mision" class="text-3xl">Misión</h2>
+        <p class="mt-4 text-lg leading-relaxed">{mission}</p>
+      </section>
+      <section aria-labelledby="vision">
+        <h2 id="vision" class="text-3xl">Visión</h2>
+        <p class="mt-4 text-lg leading-relaxed">{vision}</p>
+      </section>
+    </div>
+  </div>
+
+  <section aria-labelledby="principios" class="mt-24">
+    <h2 id="principios" class="text-[clamp(2rem,3.6vw,2.8rem)]">Nuestros principios</h2>
+    <dl class="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
+      {
+        principles.map((p, i) => (
+          <div class:list={['border-t border-line pt-5', i === 0 && 'md:col-span-2']}>
+            <dt class="display text-2xl">{p.name}</dt>
+            <dd class="mt-3 max-w-2xl text-lg leading-relaxed text-muted">{p.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <nav aria-label="Más sobre nosotros" class="mt-24 grid gap-4 sm:grid-cols-3">
+    {
+      [
+        { href: '/quienes-somos/historia', label: 'Nuestra historia, de 2017 a 2032' },
+        { href: '/quienes-somos/equipo', label: 'El equipo' },
+        { href: '/quienes-somos/aliados', label: 'Aliados y redes' },
+      ].map((l) => (
+        <a
+          href={l.href}
+          class="flex items-center justify-between gap-4 rounded-theme-lg bg-soft px-6 py-5 text-lg font-semibold text-ink no-underline hover:text-primary"
+        >
+          {l.label} <Icon name="arrow-right" />
+        </a>
+      ))
+    }
+  </nav>
+</Page>

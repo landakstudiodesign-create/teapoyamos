@@ -1,0 +1,191 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/copia-de-quiénes-somos",
+      "destination": "/quienes-somos/historia",
+      "permanent": true
+    },
+    {
+      "source": "/copia-de-historia-1",
+      "destination": "/quienes-somos/equipo",
+      "permanent": true
+    },
+    {
+      "source": "/copia-de-quiénes-somos-1",
+      "destination": "/quienes-somos/aliados",
+      "permanent": true
+    },
+    {
+      "source": "/copia-de-aliados-y-redes",
+      "destination": "/investigacion",
+      "permanent": true
+    },
+    {
+      "source": "/single-project",
+      "destination": "/investigacion",
+      "permanent": true
+    },
+    {
+      "source": "/copia-de-ciis-investigación",
+      "destination": "/investigacion/aincu",
+      "permanent": true
+    },
+    {
+      "source": "/copia-de-historia-3",
+      "destination": "/investigacion/produccion",
+      "permanent": true
+    },
+    {
+      "source": "/copia-de-grupo-aincu",
+      "destination": "/investigacion/proyectos",
+      "permanent": true
+    },
+    {
+      "source": "/copia-de-aliados-y-redes-1",
+      "destination": "/que-hacemos/asesorias",
+      "permanent": true
+    },
+    {
+      "source": "/copia-de-asesorías",
+      "destination": "/que-hacemos/inclusion-educativa",
+      "permanent": true
+    },
+    {
+      "source": "/about-1",
+      "destination": "/quienes-somos",
+      "permanent": true
+    },
+    {
+      "source": "/situaciones",
+      "destination": "/recursos/situaciones",
+      "permanent": true
+    },
+    {
+      "source": "/reconocimiento",
+      "destination": "/recursos/emociones",
+      "permanent": true
+    },
+    {
+      "source": "/estilos-de-aprendizaje",
+      "destination": "/recursos/estilos-de-aprendizaje",
+      "permanent": true
+    },
+    {
+      "source": "/general-5",
+      "destination": "/recursos/estilos-de-aprendizaje",
+      "permanent": true
+    },
+    {
+      "source": "/documentación",
+      "destination": "/recursos",
+      "permanent": true
+    },
+    {
+      "source": "/herramientas-para-la-comunidad",
+      "destination": "/recursos",
+      "permanent": true
+    },
+    {
+      "source": "/comunicación-caa",
+      "destination": "/recursos/comunicacion-caa",
+      "permanent": true
+    },
+    {
+      "source": "/comunicación-pragmatica",
+      "destination": "/recursos/comunicacion-pragmatica",
+      "permanent": true
+    },
+    {
+      "source": "/actividades",
+      "destination": "/recursos/actividades",
+      "permanent": true
+    },
+    {
+      "source": "/material-didáctico",
+      "destination": "/recursos/material-didactico",
+      "permanent": true
+    },
+    {
+      "source": "/videos",
+      "destination": "/recursos/videos",
+      "permanent": true
+    },
+    {
+      "source": "/productos-digitales",
+      "destination": "/recursos/apps",
+      "permanent": true
+    },
+    {
+      "source": "/contact-8",
+      "destination": "/contacto",
+      "permanent": true
+    },
+    {
+      "source": "/event-list",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/forum",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/members",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/post/nace-el-centro-de-investigación-e-innovación-social-teapoyamos-ciis",
+      "destination": "/blog/nace-el-ciis",
+      "permanent": true
+    },
+    {
+      "source": "/post/preguntas-frecuentes-guía",
+      "destination": "/blog/preguntas-frecuentes",
+      "permanent": true
+    },
+    {
+      "source": "/post/protocolo-clínico-para-el-diagnóstico-tratamiento-y-ruta-de-atención-integral-de-niños-con-tea",
+      "destination": "/blog/protocolo-clinico-tea",
+      "permanent": true
+    },
+    {
+      "source": "/post/leyes-artículos-y-decretos-de-educación-sauld-y-otros",
+      "destination": "/blog/leyes-y-decretos",
+      "permanent": true
+    },
+    {
+      "source": "/post/autorregulación-qué-hacer-para-sobrellevar-las-conductas-de-los-chicos",
+      "destination": "/blog/autorregulacion",
+      "permanent": true
+    },
+    {
+      "source": "/post/duelo-qué-hacer-cuando-recibes-el-diagnóstico-del-paciente-con-tea",
+      "destination": "/blog/duelo-diagnostico",
+      "permanent": true
+    },
+    {
+      "source": "/post/comunicación-alternativa-caa",
+      "destination": "/blog/comunicacion-alternativa-caa",
+      "permanent": true
+    }
+  ]
+}

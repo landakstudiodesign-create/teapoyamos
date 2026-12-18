@@ -1,0 +1,53 @@
+---
+import Icon from '../Icon.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  start?: number;
+}
+
+const { id, title, start } = Astro.props;
+const watchUrl = `https://www.youtube.com/watch?v=${id}${start ? `&t=${start}s` : ''}`;
+const embedUrl = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${start ? `&start=${start}` : ''}`;
+---
+
+<div class="yt-facade relative aspect-video overflow-hidden rounded-theme-lg bg-ink">
+  <a
+    href={watchUrl}
+    data-embed={embedUrl}
+    data-title={title}
+    class="group absolute inset-0 flex items-center justify-center text-bg no-underline"
+  >
+    <img
+      src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+      alt=""
+      width="480"
+      height="360"
+      loading="lazy"
+      decoding="async"
+      class="absolute inset-0 size-full object-cover opacity-85 transition-opacity group-hover:opacity-100"
+    />
+    <span class="relative inline-flex items-center gap-2 rounded-theme bg-ink/85 px-4 py-2 font-semibold">
+      <Icon name="play-circle" class="size-6" />
+      Reproducir<span class="sr-only">: {title} (video de YouTube)</span>
+    </span>
+  </a>
+</div>
+
+<script>
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.yt-facade a[data-embed]')) {
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      const iframe = document.createElement('iframe');
+      iframe.src = link.dataset.embed ?? '';
+      iframe.title = link.dataset.title ?? 'Video de YouTube';
+      iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      iframe.className = 'absolute inset-0 size-full border-0';
+      link.replaceWith(iframe);
+      iframe.focus();
+    });
+  }
+</script>

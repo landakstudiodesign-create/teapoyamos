@@ -1,0 +1,44 @@
+---
+import manos from '../../assets/wix/caa/manos-ninos-recortes.png';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import Page from '../../layouts/Page.astro';
+---
+
+<Page
+  title="Comunicación Alternativa (CAA)"
+  lead="Un enfoque para facilitar la comunicación de las personas con Trastorno del Espectro Autista (TEA) que tienen dificultades para el habla verbal."
+  area="recursos"
+  section="/recursos"
+>
+  <div class="grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:items-start">
+    <div class="prose-flow text-lg">
+      <p>
+        La comunicación alternativa (CAA) es un enfoque utilizado para facilitar la comunicación de las personas con
+        Trastorno del Espectro Autista (TEA) que tienen dificultades para el habla verbal. Consiste en el uso de
+        diferentes sistemas, como imágenes, pictogramas, gestos, lenguaje de señas o herramientas tecnológicas, las
+        cuales permiten que los individuos puedan comunicarse y participar en las interacciones sociales.
+      </p>
+      <p>
+        La CAA se adapta a las necesidades y habilidades de cada persona con TEA, proporcionándoles una forma efectiva y
+        accesible de comunicación que les permite expresar sus pensamientos, deseos y necesidades. No solo ayuda a las
+        personas con TEA a comunicarse, también contribuye a mejorar su calidad de vida al aumentar su autonomía y al
+        desarrollar ciertas competencias del aprendizaje. Al proporcionarles las herramientas necesarias para
+        expresarse, la CAA brinda la oportunidad de participar en actividades diarias, establecer relaciones sociales y
+        acceder a la educación de manera más efectiva. Además, puede promover la construcción del lenguaje y facilitar
+        la transición hacia formas de comunicación más complejas. Es importante destacar que cada individuo con TEA es
+        único y requiere un enfoque personalizado en la implementación de la comunicación alternativa, teniendo en
+        cuenta sus fortalezas, preferencias y necesidades específicas.
+      </p>
+    </div>
+    <Photo src={manos} alt="Manos de niños recortando y ordenando figuras de cartulina sobre una mesa verde." class="aspect-[16/9]" />
+  </div>
+
+  <div class="mt-12 flex flex-wrap gap-3">
+    <a href="https://alfasaac.com/wp-content/uploads/2021/01/comunicacinaumentativayalterna.pdf" rel="noopener" class="btn btn-primary">
+      Más documentación sobre CAA (PDF en alfasaac.com)
+      <Icon name="arrow-up-right" />
+    </a>
+    <a href="/recursos/apps" class="btn btn-ghost text-primary">Apps de comunicación <Icon name="arrow-right" /></a>
+  </div>
+</Page>
