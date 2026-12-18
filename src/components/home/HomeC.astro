@@ -133,12 +133,12 @@ const milestones = timeline.filter((t) => ['2017', '2018', '2019', 'Oct 2023', '
         Historia completa <Icon name="arrow-right" />
       </a>
     </div>
-    <ol class="milestones mx-auto mt-8 flex max-w-content gap-4 overflow-x-auto px-4 pb-4 sm:px-6">
+    <ol class="mx-auto mt-8 grid max-w-content gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
       {
         milestones.map((t) => (
-          <li class="w-[17rem] shrink-0 rounded-theme-lg bg-bg p-5">
-            <p class="num text-2xl font-bold text-primary">{t.year}</p>
-            <p class="mt-2 line-clamp-4 text-[0.95rem] leading-relaxed text-muted">{t.text}</p>
+          <li class="rounded-theme-lg bg-bg p-5">
+            <p class="num text-xl font-bold text-primary">{t.year}</p>
+            <p class="mt-1.5 text-[0.92rem] leading-relaxed text-muted">{t.text}</p>
           </li>
         ))
       }
@@ -208,12 +208,5 @@ const milestones = timeline.filter((t) => ['2017', '2018', '2019', 'Oct 2023', '
 
   .tile-photo :global(.photo) {
     border-radius: inherit;
-  }
-  .milestones {
-    scroll-snap-type: x proximity;
-    scrollbar-width: thin;
-  }
-  .milestones > li {
-    scroll-snap-align: start;
   }
 </style>
