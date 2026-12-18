@@ -1,0 +1,74 @@
+---
+import { Font } from 'astro:assets';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import ThemeBar from '../components/ThemeBar.astro';
+import { site } from '../data/site';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : site.title;
+---
+
+<!doctype html>
+<html lang="es-CO" data-theme="a" data-calm="off">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const valid = ['a', 'b', 'c'];
+        const params = new URLSearchParams(location.search);
+        const fromUrl = params.get('tema');
+        let theme = valid.includes(fromUrl) ? fromUrl : null;
+        try {
+          if (theme) localStorage.setItem('tema', theme);
+          else theme = localStorage.getItem('tema');
+          if (params.has('calma')) localStorage.setItem('calma', params.get('calma') === '1' ? '1' : '0');
+          if (localStorage.getItem('calma') === '1') root.dataset.calm = 'on';
+        } catch {}
+        if (valid.includes(theme)) root.dataset.theme = theme;
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content="Fundación TEApoyamos" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Familias de la red TEApoyamos con la pancarta de la fundación." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Font cssVariable="--font-source-sans" preload />
+    <Font cssVariable="--font-source-serif" preload />
+    <Font cssVariable="--font-nunito-sans" />
+    <Font cssVariable="--font-nunito" />
+    <Font cssVariable="--font-lexend" />
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#contenido"
+      class="sr-only z-50 bg-primary px-4 py-2 text-on-primary focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+    >
+      Saltar al contenido
+    </a>
+    <ThemeBar />
+    <Header />
+    <main id="contenido" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

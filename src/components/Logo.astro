@@ -1,0 +1,40 @@
+---
+import Butterfly from './Butterfly.astro';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<a href="/" class:list={['logo inline-flex items-center gap-2.5 no-underline', className]} aria-label="TEApoyamos, inicio">
+  <Butterfly class="h-10 w-11 shrink-0" />
+  <span class="flex flex-col leading-none">
+    <span class="logo-word display text-[1.45rem] text-ink"><span class="logo-tea">TEA</span>poyamos</span>
+    <span class="logo-sub mt-1 text-[0.68rem] font-semibold tracking-[0.08em] text-muted uppercase">Fundación</span>
+  </span>
+</a>
+
+<style>
+  :global([data-theme="a"]) .logo-word {
+    font-weight: 600;
+  }
+  :global([data-theme="a"]) .logo-sub {
+    letter-spacing: 0.14em;
+  }
+  :global([data-theme="b"]) .logo-word {
+    font-weight: 600;
+  }
+  :global([data-theme="b"]) .logo-tea {
+    font-weight: 900;
+    color: var(--t-primary);
+  }
+  :global([data-theme="c"]) .logo-word {
+    font-weight: 500;
+    letter-spacing: -0.035em;
+  }
+  :global([data-theme="c"]) .logo-tea {
+    font-weight: 700;
+  }
+</style>

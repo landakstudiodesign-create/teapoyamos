@@ -1,0 +1,91 @@
+---
+import { nav } from '../data/site';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<header class="site-header sticky top-0 z-30 border-b border-line bg-bg/95 backdrop-blur-sm">
+  <div class="mx-auto flex max-w-content items-center gap-6 px-4 py-3 sm:px-6">
+    <Logo />
+    <nav aria-label="Principal" class="ml-auto hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {
+          nav.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                aria-current={isCurrent(link.href) ? 'page' : undefined}
+                class="nav-link block rounded-theme px-3 py-2 font-semibold text-ink no-underline hover:bg-soft aria-[current=page]:text-primary"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <a href="/apoyanos" class="btn btn-accent hidden sm:inline-flex">
+      <Icon name="hand-heart" class="size-5" />
+      Apóyanos
+    </a>
+    <details class="mobile-menu ml-auto sm:ml-0 lg:hidden">
+      <summary
+        class="flex size-11 cursor-pointer list-none items-center justify-center rounded-theme text-ink hover:bg-soft [&::-webkit-details-marker]:hidden"
+      >
+        <Icon name="list" class="size-7 menu-open" />
+        <Icon name="x" class="size-7 menu-close" />
+        <span class="sr-only">Menú</span>
+      </summary>
+      <nav
+        aria-label="Principal (móvil)"
+        class="absolute inset-x-0 top-full max-h-[80dvh] overflow-y-auto border-b border-line bg-bg px-4 pt-2 pb-6 shadow-[0_18px_30px_-18px_rgb(0_0_0/0.35)] sm:px-6"
+      >
+        <ul class="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+          {
+            nav.map((link) => (
+              <li>
+                <a href={link.href} class="display block py-1 text-xl text-ink no-underline">
+                  {link.label}
+                </a>
+                {link.children && (
+                  <ul class="mt-1 grid gap-1 border-l border-line pl-3">
+                    {link.children.map((child) => (
+                      <li>
+                        <a href={child.href} class="block py-1 text-muted no-underline hover:text-primary">
+                          {child.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+        <a href="/apoyanos" class="btn btn-accent mt-6 sm:hidden">
+          <Icon name="hand-heart" class="size-5" />
+          Apóyanos
+        </a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .mobile-menu :global(.menu-close),
+  .mobile-menu[open] :global(.menu-open) {
+    display: none;
+  }
+  .mobile-menu[open] :global(.menu-close) {
+    display: inline-flex;
+  }
+  :global([data-theme="b"]) .nav-link {
+    border-radius: 999px;
+  }
+  :global([data-theme="a"]) .site-header {
+    border-bottom-color: var(--t-primary);
+  }
+</style>

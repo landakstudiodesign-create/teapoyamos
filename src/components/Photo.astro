@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  src?: ImageMetadata;
+  alt: string;
+  class?: string;
+  sizes?: string;
+  aiGenerated?: boolean;
+}
+
+const {
+  src,
+  alt,
+  class: className = 'aspect-[4/3]',
+  sizes = '(min-width: 1024px) 50vw, 100vw',
+  aiGenerated,
+} = Astro.props;
+---
+
+{
+  src ? (
+    <figure class:list={['photo relative overflow-hidden rounded-theme-lg bg-soft', className]}>
+      <Image src={src} alt={alt} sizes={sizes} widths={[480, 800, 1200]} class="size-full object-cover" />
+      {aiGenerated && (
+        <figcaption class="absolute right-2 bottom-2 rounded-theme bg-ink/80 px-2 py-1 text-xs text-bg">
+          Imagen generada con IA en el sitio actual
+        </figcaption>
+      )}
+    </figure>
+  ) : (
+    <figure
+      class:list={[
+        'photo-placeholder flex flex-col items-center justify-center gap-2 rounded-theme-lg border-2 border-dashed border-line bg-soft p-6 text-center text-muted',
+        className,
+      ]}
+    >
+      <Icon name="users-three" class="size-8" />
+      <figcaption class="max-w-xs text-sm">
+        <strong class="block text-ink">Foto real con consentimiento</strong>
+        {alt}
+      </figcaption>
+    </figure>
+  )
+}

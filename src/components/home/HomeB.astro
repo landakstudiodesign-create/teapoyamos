@@ -1,0 +1,191 @@
+---
+import familiesPhoto from '../../assets/wix/inicio/hero-grupo-familias-pancarta-teapoyamos.jpeg';
+import { site } from '../../data/site';
+import type { IconName } from '../../lib/icons';
+import Icon from '../Icon.astro';
+import Photo from '../Photo.astro';
+import BlogTeasers from './BlogTeasers.astro';
+
+const paths: { who: string; need: string; href: string; icon: IconName; tone: string }[] = [
+  {
+    who: 'Soy familia',
+    need: 'Acabamos de recibir un diagnóstico, tenemos dudas sobre el colegio o el PIAR, o buscamos una red.',
+    href: '/que-hacemos/familias',
+    icon: 'users-three',
+    tone: 'path-terracota',
+  },
+  {
+    who: 'Soy colegio',
+    need: 'Queremos diagnosticar nuestra capacidad inclusiva, formar a los docentes o implementar Ruta Inclusión.',
+    href: '/que-hacemos/inclusion-educativa',
+    icon: 'student',
+    tone: 'path-salvia',
+  },
+  {
+    who: 'Soy profesional',
+    need: 'Busco formación, supervisión de casos o actualización normativa en inclusión y autismo.',
+    href: '/que-hacemos/asesorias',
+    icon: 'chalkboard-teacher',
+    tone: 'path-mostaza',
+  },
+];
+
+const resources: { title: string; text: string; href: string; icon: IconName }[] = [
+  {
+    title: 'Comunicación aumentativa y alternativa',
+    text: 'Pictogramas, señas y tecnología para quienes se comunican de otras formas.',
+    href: '/recursos/comunicacion-caa',
+    icon: 'chat-circle-dots',
+  },
+  {
+    title: 'Emociones y situaciones',
+    text: 'Reconocer lo que sentimos y acompañar momentos difíciles del día a día.',
+    href: '/recursos/emociones',
+    icon: 'smiley',
+  },
+  {
+    title: 'Actividades para casa',
+    text: 'Juegos sensoriales, pictogramas, puzles y material para descargar.',
+    href: '/recursos/actividades',
+    icon: 'download-simple',
+  },
+];
+---
+
+<div class="home-b">
+  <section class="mx-auto grid max-w-content items-center gap-10 px-4 pt-10 pb-16 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:pt-16">
+    <div>
+      <h1 class="text-[clamp(2.4rem,5.4vw,4.2rem)] leading-[1.06] text-primary">
+        ¿Tu hijo o hija acaba de recibir un diagnóstico?
+      </h1>
+      <p class="display mt-4 text-[clamp(1.5rem,3vw,2.1rem)] text-ink">No estás sola, no estás solo.</p>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+        Somos familias de personas autistas que desde 2018 nos acompañamos en Cali. Te orientamos sobre derechos,
+        colegio y PIAR, y te conectamos con una red que entiende lo que vives.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={site.whatsapp} class="btn btn-primary text-lg"><Icon name="whatsapp-logo" class="size-6" /> Escríbenos por WhatsApp</a>
+        <a href="/recursos" class="btn btn-ghost text-primary">Ver recursos</a>
+      </div>
+    </div>
+    <Photo
+      src={familiesPhoto}
+      alt="Familias, niñas, niños y equipo de TEApoyamos al aire libre con la pancarta Fundación TEApoyamos, Proyectos de vida para la neurodiversidad."
+      class="aspect-[4/3] w-full"
+      sizes="(min-width: 1024px) 45vw, 100vw"
+    />
+  </section>
+
+  <section aria-labelledby="b-perfil" class="bg-soft">
+    <div class="mx-auto max-w-content px-4 py-16 sm:px-6">
+      <h2 id="b-perfil" class="text-[clamp(1.9rem,3.6vw,2.7rem)]">¿Cómo te podemos ayudar?</h2>
+      <ul class="mt-8 grid gap-5 md:grid-cols-3">
+        {
+          paths.map((p) => (
+            <li>
+              <a href={p.href} class:list={['path-tile flex h-full flex-col rounded-theme-lg p-7 no-underline', p.tone]}>
+                <Icon name={p.icon} class="size-11" />
+                <span class="display mt-6 text-[1.9rem]">{p.who}</span>
+                <span class="mt-2 leading-snug">{p.need}</span>
+                <span class="mt-auto inline-flex items-center gap-2 pt-6 font-bold">
+                  Empezar aquí <Icon name="arrow-right" />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="b-recursos" class="mx-auto max-w-content px-4 py-20 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 id="b-recursos" class="text-[clamp(1.9rem,3.6vw,2.7rem)]">Recursos gratuitos para el día a día</h2>
+      <a href="/recursos" class="inline-flex items-center gap-2 font-bold text-primary">Todos los recursos <Icon name="arrow-right" /></a>
+    </div>
+    <ul class="mt-10 grid gap-8 md:grid-cols-3">
+      {
+        resources.map((r) => (
+          <li class="group relative">
+            <span class="flex size-16 items-center justify-center rounded-full bg-soft text-primary">
+              <Icon name={r.icon} class="size-8" />
+            </span>
+            <h3 class="mt-5 text-2xl">
+              <a href={r.href} class="text-ink no-underline after:absolute after:inset-0 group-hover:text-primary">{r.title}</a>
+            </h3>
+            <p class="mt-2 leading-relaxed text-muted">{r.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="b-ciis" class="bg-(--area-investigacion) text-white">
+    <div class="mx-auto flex max-w-content flex-wrap items-center justify-between gap-6 px-4 py-9 sm:px-6">
+      <p id="b-ciis" class="max-w-3xl text-lg">
+        <strong class="display block text-2xl">También investigamos.</strong>
+        Nuestro Centro de Investigación e Innovación Social (CIIS) y el grupo AINCU estudian lo que viven las familias,
+        con ellas como coinvestigadoras.
+      </p>
+      <a href="/investigacion" class="btn bg-white text-(--area-investigacion) hover:bg-white/90">Conoce el CIIS <Icon name="arrow-right" /></a>
+    </div>
+  </section>
+
+  <section aria-labelledby="b-guias" class="mx-auto max-w-content px-4 py-20 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 id="b-guias" class="text-[clamp(1.9rem,3.6vw,2.7rem)]">Guías para cuidadores</h2>
+      <a href="/blog" class="inline-flex items-center gap-2 font-bold text-primary">Ir al blog <Icon name="arrow-right" /></a>
+    </div>
+    <BlogTeasers limit={3} />
+  </section>
+
+  <section aria-labelledby="b-voces" class="mx-auto max-w-content px-4 sm:px-6">
+    <div class="rounded-theme-lg border-2 border-dashed border-line p-8 sm:p-12">
+      <h2 id="b-voces" class="text-[clamp(1.7rem,3vw,2.3rem)]">Voces de la red</h2>
+      <p class="mt-3 max-w-2xl text-muted">
+        Espacio reservado para testimonios reales de familias, con su autorización. En el sitio actual no hay
+        testimonios publicados, así que no inventamos ninguno.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="b-cierre" class="mx-auto mt-16 max-w-content px-4 sm:px-6">
+    <div class="grid gap-6 rounded-theme-lg bg-primary p-8 text-on-primary sm:p-12 md:grid-cols-[1.3fr_1fr] md:items-center">
+      <div>
+        <h2 id="b-cierre" class="text-[clamp(1.9rem,3.6vw,2.7rem)]">Sostener esta red depende de todas y todos</h2>
+        <p class="mt-3 max-w-xl text-lg opacity-95">
+          Cada aporte se convierte en orientación para familias, formación para docentes e investigación con la comunidad.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 md:justify-end">
+        <a href="/apoyanos" class="btn btn-accent text-lg"><Icon name="hand-heart" class="size-6" /> Apóyanos</a>
+        <a href={site.whatsapp} class="btn btn-ghost">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .path-tile {
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .path-tile:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px -16px rgb(46 42 38 / 0.45);
+  }
+  .path-terracota {
+    background: var(--area-familias);
+    color: var(--on-area);
+  }
+  .path-salvia {
+    background: var(--area-inclusion);
+    color: var(--on-area);
+  }
+  .path-mostaza {
+    background: var(--area-recursos);
+    color: var(--t-ink);
+  }
+  :global([data-calm="on"]) .path-mostaza {
+    color: var(--on-area);
+  }
+</style>

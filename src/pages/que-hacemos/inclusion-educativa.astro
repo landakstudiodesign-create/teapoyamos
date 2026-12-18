@@ -1,0 +1,91 @@
+---
+import classroomPhoto from '../../assets/wix/inclusion-educativa/grupo-aula-pancarta-teapoyamos-chatgpt.png';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import Page from '../../layouts/Page.astro';
+
+const accesses = [
+  {
+    id: 'familias',
+    title: 'Para familias',
+    text: 'Orientación sobre derechos, acompañamiento en el PIAR y mediación con el colegio.',
+    href: '/que-hacemos/familias',
+  },
+  {
+    id: 'colegios',
+    title: 'Para colegios e instituciones',
+    text: 'Diagnóstico de capacidad inclusiva, formación docente y el programa Ruta Inclusión.',
+    href: '#ruta-inclusion',
+  },
+  {
+    id: 'profesionales',
+    title: 'Para profesionales',
+    text: 'Formación especializada, supervisión de casos y actualización normativa.',
+    href: '/contacto',
+  },
+];
+---
+
+<Page
+  title="Asesorías en inclusión educativa"
+  lead="Acompañamos a familias, colegios y profesionales a pasar de la buena intención a la práctica. Nuestras asesorías no parten de fórmulas generales: se apoyan en investigación propia sobre las barreras reales que enfrentan los estudiantes con autismo en las aulas de Cali y el Valle del Cauca."
+  area="inclusion"
+  section="/que-hacemos"
+>
+  <div class="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:items-center">
+    <div class="prose-flow text-lg">
+      <p>
+        La ley colombiana garantiza el derecho a la educación inclusiva. El Decreto 1421 de 2017 y la Ley Estatutaria 1618
+        de 2013 establecen obligaciones concretas para las instituciones educativas, y la Ley 2628 de 2026 amplía el marco
+        de atención al autismo. Sin embargo, entre la norma y el aula sigue habiendo una distancia que las familias conocen
+        bien: cupos negados, PIAR que se firman pero no se implementan, docentes sin herramientas, y decisiones que se
+        toman sin escuchar a la persona ni a su familia.
+      </p>
+      <p>
+        En TEApoyamos trabajamos sobre esa distancia, desde el modelo social de la discapacidad y desde la presunción de
+        competencia de cada estudiante.
+      </p>
+    </div>
+    <Photo
+      src={classroomPhoto}
+      aiGenerated
+      alt="Grupo numeroso de personas reunidas en un salón con un pendón de TEApoyamos."
+      class="aspect-[4/3]"
+    />
+  </div>
+
+  <section aria-labelledby="accesos" class="mt-24">
+    <h2 id="accesos" class="text-[clamp(2rem,3.6vw,2.6rem)]">Tres accesos</h2>
+    <ul class="mt-8 grid gap-5 md:grid-cols-3">
+      {
+        accesses.map((a) => (
+          <li>
+            <a href={a.href} class="flex h-full flex-col rounded-theme-lg bg-soft p-7 text-ink no-underline hover:text-primary">
+              <span class="display text-2xl">{a.title}</span>
+              <span class="mt-3 leading-relaxed text-muted">{a.text}</span>
+              <Icon name="arrow-right" class="mt-auto size-6 pt-5" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id="ruta-inclusion" aria-labelledby="ruta" class="mt-24 grid gap-10 lg:grid-cols-[1fr_1.3fr]">
+    <h2 id="ruta" class="text-[clamp(2rem,3.6vw,2.6rem)]">Ruta Inclusión, el programa para colegios</h2>
+    <div class="prose-flow text-lg">
+      <p>
+        Diagnóstico institucional y acompañamiento en inclusión educativa, con producción de protocolos y formatos
+        propios. Se implementó en 2023 en el Colegio Coomeva Cauca.
+      </p>
+      <p>
+        La base técnica de nuestras asesorías es la tesis de maestría de nuestra directora, Gina Carmenza Motta Urueta:
+        <em
+          >“Barreras institucionales y personales que obstaculizan la inclusión de niños y adolescentes con autismo en la
+          escuela: análisis de casos en Cali”</em
+        > (Universidad Icesi, 2025).
+      </p>
+      <p><a href="/contacto">Solicita información para tu institución</a>.</p>
+    </div>
+  </section>
+</Page>

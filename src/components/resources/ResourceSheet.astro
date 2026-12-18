@@ -1,0 +1,32 @@
+---
+import type { ImageMetadata } from 'astro';
+import Photo from '../Photo.astro';
+
+export interface SheetImage {
+  src: ImageMetadata;
+  alt: string;
+}
+
+interface Props {
+  id: string;
+  title: string;
+  cover: SheetImage;
+  detail?: SheetImage;
+}
+
+const { id, title, cover, detail } = Astro.props;
+---
+
+<article id={id} aria-labelledby={`${id}-title`} class="grid gap-8 border-t border-line pt-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
+  <div class="grid grid-cols-[100fr_64fr] items-start gap-3">
+    <Photo src={cover.src} alt={cover.alt} class="aspect-[5/4]" sizes="(min-width: 1024px) 30vw, 60vw" />
+    {detail && <Photo src={detail.src} alt={detail.alt} class="aspect-[4/5]" sizes="(min-width: 1024px) 20vw, 40vw" />}
+  </div>
+  <div>
+    <h2 id={`${id}-title`} class="text-[clamp(1.6rem,2.6vw,2.1rem)]">{title}</h2>
+    <div class="prose-flow mt-4 text-[1.05rem]">
+      <slot />
+    </div>
+    {Astro.slots.has('actions') && <div class="mt-6 flex flex-wrap gap-3"><slot name="actions" /></div>}
+  </div>
+</article>

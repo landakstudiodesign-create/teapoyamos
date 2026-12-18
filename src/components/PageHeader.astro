@@ -1,0 +1,101 @@
+---
+import { nav } from '../data/site';
+
+export type Area = 'familias' | 'inclusion' | 'investigacion' | 'recursos' | 'apoyo' | 'neutral';
+
+interface Props {
+  title: string;
+  lead?: string;
+  area?: Area;
+  section?: string;
+}
+
+const { title, lead, area = 'neutral', section } = Astro.props;
+const parent = nav.find((link) => link.href === section);
+const path = Astro.url.pathname.replace(/\/$/, '');
+---
+
+<div class="page-header" data-area={area}>
+  <div class="mx-auto max-w-content px-4 pt-12 pb-10 sm:px-6 sm:pt-16">
+    <h1 class="max-w-4xl text-[clamp(2.2rem,5vw,3.9rem)]">{title}</h1>
+    {lead && <p class="mt-5 max-w-3xl text-lg leading-relaxed sm:text-xl">{lead}</p>}
+  </div>
+  {
+    parent?.children && (
+      <nav aria-label={parent.label} class="page-subnav">
+        <ul class="mx-auto flex max-w-content gap-1 overflow-x-auto px-4 sm:px-6">
+          {parent.children.map((child) => (
+            <li>
+              <a
+                href={child.href}
+                aria-current={path === child.href ? 'page' : undefined}
+                class="block border-b-[3px] border-transparent px-3 py-3 font-semibold whitespace-nowrap no-underline aria-[current=page]:border-current"
+              >
+                {child.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
+</div>
+
+<style>
+  .page-header {
+    --area: var(--t-primary);
+    --on: var(--t-on-primary);
+  }
+  .page-header[data-area="familias"] {
+    --area: var(--area-familias);
+    --on: var(--on-area-familias);
+  }
+  .page-header[data-area="inclusion"] {
+    --area: var(--area-inclusion);
+    --on: var(--on-area);
+  }
+  .page-header[data-area="investigacion"] {
+    --area: var(--area-investigacion);
+    --on: var(--on-area);
+  }
+  .page-header[data-area="recursos"] {
+    --area: var(--area-recursos);
+    --on: var(--on-area);
+  }
+  .page-header[data-area="apoyo"] {
+    --area: var(--area-apoyo);
+    --on: var(--on-area);
+  }
+
+  /* A: institutional band in the primary ink, thin rule. */
+  :global([data-theme="a"]) .page-header {
+    background: var(--t-primary);
+    color: var(--t-on-primary);
+  }
+  :global([data-theme="a"]) .page-subnav {
+    border-top: 1px solid rgb(255 255 255 / 0.2);
+  }
+
+  /* B: warm soft field, title in terracota. */
+  :global([data-theme="b"]) .page-header {
+    background: var(--t-soft);
+  }
+  :global([data-theme="b"]) .page-header h1 {
+    color: var(--t-primary);
+  }
+  :global([data-theme="b"]) .page-subnav a {
+    color: var(--t-ink);
+  }
+
+  /* C: each section owns its spectrum color. */
+  :global([data-theme="c"]) .page-header {
+    background: var(--area);
+    color: var(--on);
+  }
+  :global([data-theme="c"]) .page-subnav {
+    background: color-mix(in oklab, var(--area) 88%, black);
+  }
+  :global([data-theme="c"]) .page-header[data-area="familias"] .page-subnav {
+    background: color-mix(in oklab, var(--area) 85%, white);
+  }
+</style>

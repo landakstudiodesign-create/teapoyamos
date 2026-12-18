@@ -1,0 +1,29 @@
+---
+interface Props {
+  class?: string;
+  title?: string;
+}
+
+const { class: className = 'size-10', title } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 110 100"
+  class:list={['symbol', className]}
+  role={title ? 'img' : undefined}
+  aria-hidden={title ? undefined : 'true'}
+  aria-label={title}
+>
+  <path data-petal="1" fill="var(--petal-1)" d="M77 63C66 37 41 20 12 23c21 8 39 25 65 40Z" />
+  <path data-petal="5" fill="var(--petal-5)" d="M75 68C56 50 29 49 4 60c26 5 48 13 71 8Z" />
+  <path data-petal="2" fill="var(--petal-2)" d="M79 64C93 41 82 14 50 6c9 21 11 40 29 58Z" />
+  <path data-petal="4" fill="var(--petal-4)" d="M80 70c-15 1-29 9-41 22 19 3 34-5 41-22Z" />
+  <path
+    data-petal="3"
+    fill="none"
+    stroke="var(--petal-3)"
+    stroke-width="4"
+    stroke-linecap="round"
+    d="M68 95c22-5 29-24 24-50-2-10 0-17 6-21 4-3 9 0 7 4"
+  />
+</svg>

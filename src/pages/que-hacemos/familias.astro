@@ -1,0 +1,85 @@
+---
+import familiesPhoto from '../../assets/wix/inicio/hero-grupo-familias-pancarta-teapoyamos.jpeg';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import { legalFramework } from '../../data/foundation';
+import { site } from '../../data/site';
+import Page from '../../layouts/Page.astro';
+
+const support = [
+  {
+    title: 'Red de apoyo',
+    text: 'Encuentros entre familias, formación y acompañamiento. Nacimos así en 2017 y seguimos siéndolo.',
+  },
+  {
+    title: 'Orientación sobre derechos',
+    text: 'Qué dice la ley, qué te corresponde y cómo exigirlo, desde el modelo social de la discapacidad.',
+  },
+  {
+    title: 'Acompañamiento en el PIAR',
+    text: 'El Plan Individual de Ajustes Razonables es obligatorio. Te ayudamos a que no sea solo un papel firmado.',
+  },
+  {
+    title: 'Mediación con el colegio',
+    text: 'Cupos negados, ajustes que no se aplican, decisiones que se toman sin escuchar a la persona: buscamos acuerdos.',
+  },
+];
+---
+
+<Page
+  title="Acompañamiento a familias"
+  lead="Orientación sobre derechos, acompañamiento en el PIAR y mediación con el colegio, para personas autistas y con otras condiciones del neurodesarrollo y sus familias, a lo largo de toda la vida."
+  area="familias"
+  section="/que-hacemos"
+>
+  <div class="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-start">
+    <Photo
+      src={familiesPhoto}
+      alt="Familias, niñas, niños y equipo de TEApoyamos al aire libre con la pancarta Fundación TEApoyamos, Proyectos de vida para la neurodiversidad."
+      class="aspect-[16/10]"
+    />
+    <ul class="grid gap-7">
+      {
+        support.map((s) => (
+          <li class="border-t border-line pt-4">
+            <h2 class="text-2xl">{s.title}</h2>
+            <p class="mt-2 leading-relaxed text-muted">{s.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <section aria-labelledby="marco" class="mt-24 grid gap-10 lg:grid-cols-[1fr_1.4fr]">
+    <div>
+      <h2 id="marco" class="text-[clamp(2rem,3.6vw,2.6rem)]">El marco legal está de tu lado</h2>
+      <p class="mt-4 text-lg leading-relaxed text-muted">
+        Entre la norma y el aula sigue habiendo una distancia que las familias conocen bien. Conocer la ley es el primer
+        paso para acortarla.
+      </p>
+      <a href="/blog" class="mt-6 inline-flex items-center gap-2 font-semibold text-primary">
+        Guías sobre leyes y decretos en el blog <Icon name="arrow-right" />
+      </a>
+    </div>
+    <dl class="grid gap-5">
+      {
+        legalFramework.map((l) => (
+          <div class="border-t border-line pt-4">
+            <dt class="text-xl font-bold">{l.name}</dt>
+            <dd class="mt-1 text-muted">{l.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="mt-24 grid gap-6 rounded-theme-lg bg-soft p-8 sm:p-12 md:grid-cols-[1fr_auto] md:items-center">
+    <div>
+      <h2 class="text-3xl">Cuéntanos tu caso</h2>
+      <p class="mt-2 max-w-xl text-lg text-muted">
+        Escríbenos por WhatsApp. Te orientamos y, si lo necesitas, te conectamos con la red.
+      </p>
+    </div>
+    <a href={site.whatsapp} class="btn btn-primary"><Icon name="whatsapp-logo" /> {site.phone}</a>
+  </section>
+</Page>

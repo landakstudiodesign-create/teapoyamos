@@ -1,0 +1,49 @@
+---
+import { timeline } from '../../data/foundation';
+import Page from '../../layouts/Page.astro';
+---
+
+<Page
+  title="Historia"
+  lead="De los primeros encuentros entre familias en 2017 a un centro de investigación propio en 2026, con la mirada puesta en 2032."
+  section="/quienes-somos"
+>
+  <ol class="timeline relative max-w-4xl">
+    {
+      timeline.map((t, i) => (
+        <li class="relative grid gap-2 pb-12 pl-10 sm:grid-cols-[9rem_1fr] sm:gap-8 sm:pl-0">
+          <span
+            class:list={[
+              'absolute top-2 left-0 size-4 rounded-full ring-4 ring-bg sm:left-[9.75rem]',
+              i === timeline.length - 1 ? 'border-2 border-primary bg-bg' : 'bg-primary',
+            ]}
+            aria-hidden="true"
+          />
+          <p class="display num text-3xl text-primary sm:text-right">{t.year}</p>
+          <p class="text-lg leading-relaxed sm:pl-12">{t.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="mt-4 max-w-2xl text-muted">
+    Algunas fechas son aproximadas en el sitio actual. La fundación puede completar los años 2019 a 2025 con más
+    detalle.
+  </p>
+</Page>
+
+<style>
+  .timeline::before {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    bottom: 3rem;
+    left: 0.45rem;
+    width: 1px;
+    background: var(--t-line);
+  }
+  @media (min-width: 40rem) {
+    .timeline::before {
+      left: 10.2rem;
+    }
+  }
+</style>

@@ -1,0 +1,97 @@
+---
+import groupPhoto from '../../assets/wix/aincu/grupo-familias-pancarta-teapoyamos.jpeg';
+import Icon from '../../components/Icon.astro';
+import PersonCard from '../../components/PersonCard.astro';
+import Photo from '../../components/Photo.astro';
+import { team } from '../../data/team';
+import Page from '../../layouts/Page.astro';
+
+const lines = [
+  {
+    name: 'Calidad de vida, autonomía y participación en la comunidad',
+    text: 'Estudiamos las condiciones que hacen posible una vida plena y participativa: autonomía personal, capacidad jurídica y apoyos para la toma de decisiones, inclusión educativa y laboral, recreación, y el diseño de trayectorias de vida adulta para personas con autismo. Abarca todo el espectro, incluidas las personas con altas necesidades de apoyo.',
+  },
+  {
+    name: 'Cuidado, familias y salud mental',
+    text: 'Investigamos el trabajo de cuidado y su distribución, el bienestar de las personas cuidadoras, la economía del cuidado, las redes de apoyo comunitario y la salud mental de las familias, con perspectiva interseccional y territorial.',
+  },
+  {
+    name: 'Investigación y prácticas basadas en evidencia',
+    text: 'Evaluamos y adaptamos intervenciones y prácticas, y promovemos que las decisiones clínicas, educativas y de política pública se apoyen en evidencia y no en promesas sin respaldo.',
+  },
+];
+---
+
+<Page
+  title="Grupo de investigación AINCU"
+  lead="Grupo de investigación del CIIS TEApoyamos, creado en octubre de 2023 y registrado en la plataforma GrupLAC del Sistema Nacional de Ciencia, Tecnología e Innovación."
+  area="investigacion"
+  section="/investigacion"
+>
+  <div class="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-start">
+    <div class="prose-flow text-lg">
+      <h2 class="!mt-0">¿Qué es?</h2>
+      <p>
+        AINCU es el grupo de investigación del Centro de Investigación e Innovación Social TEApoyamos. Su propósito es
+        generar, validar y transferir conocimiento e intervenciones basadas en evidencia que mejoren la calidad de vida, la
+        autonomía, la participación y el cuidado de las personas con autismo y otras condiciones del neurodesarrollo, y de
+        sus familias y personas cuidadoras, a lo largo de todo el curso de vida.
+      </p>
+      <h2>¿Qué nos distingue?</h2>
+      <p>
+        El grupo trabaja con un enfoque participativo que vincula a las familias y a las personas autistas como
+        coinvestigadoras, no como sujetos de estudio. Esta orientación coincide con la de referentes internacionales que
+        han hecho de la co-producción con personas autistas un estándar de su práctica investigativa.
+      </p>
+      <p>
+        AINCU nace de una organización creada por familias. Esa condición, poco frecuente en el panorama investigativo
+        colombiano, nos da acceso, confianza comunitaria y una comprensión situada de los problemas que estudiamos.
+      </p>
+    </div>
+    <Photo
+      src={groupPhoto}
+      alt="Familias, niñas, niños y equipo de TEApoyamos al aire libre con la pancarta de la fundación."
+      class="aspect-[4/3]"
+    />
+  </div>
+
+  <section aria-labelledby="lineas" class="mt-24">
+    <h2 id="lineas" class="text-[clamp(2rem,3.6vw,2.6rem)]">Líneas de investigación</h2>
+    <ol class="mt-10 grid gap-10 md:grid-cols-3">
+      {
+        lines.map((l, i) => (
+          <li class="border-t-2 border-primary pt-5">
+            <p class="font-semibold text-secondary">Línea {i + 1}</p>
+            <h3 class="mt-1 text-2xl">{l.name}</h3>
+            <p class="mt-3 leading-relaxed text-muted">{l.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section aria-labelledby="equipo-aincu" class="mt-24">
+    <h2 id="equipo-aincu" class="text-[clamp(2rem,3.6vw,2.6rem)]">Equipo</h2>
+    <div class="mt-8 grid gap-x-12 gap-y-10 lg:grid-cols-2">
+      {team.filter((p) => p.aincu).map((person) => <PersonCard person={person} research />)}
+    </div>
+  </section>
+
+  <section aria-labelledby="alianzas-aincu" class="mt-24 grid gap-8 lg:grid-cols-[1fr_1.2fr]">
+    <h2 id="alianzas-aincu" class="text-[clamp(2rem,3.6vw,2.6rem)]">Alianzas y trayectoria</h2>
+    <div>
+      <p class="text-lg leading-relaxed">
+        AINCU cuenta con un acuerdo marco de investigación con la Universidad Icesi y desarrolla trabajo conjunto con
+        grupos de investigación, universidades y organizaciones sociales del suroccidente colombiano.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="/investigacion/produccion" class="btn btn-primary">Ver investigaciones <Icon name="arrow-right" /></a>
+        <a href="/investigacion/proyectos" class="btn btn-ghost text-primary">Ver proyectos</a>
+      </div>
+    </div>
+  </section>
+  <p class="mt-12 max-w-2xl text-sm text-muted">
+    Nota para la fundación: el sitio actual desarrolla la sigla AINCU de dos formas (“Autonomía y apoyos, Inclusión,
+    Neurodivergencia y Cuidado” y “Autismo, Inclusión y Cuidado”). Hay que confirmar cuál es la vigente.
+  </p>
+</Page>

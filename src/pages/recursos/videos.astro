@@ -1,0 +1,142 @@
+---
+import YouTubeFacade from '../../components/resources/YouTubeFacade.astro';
+import Page from '../../layouts/Page.astro';
+
+interface Video {
+  id: string;
+  title: string;
+  text: string;
+  channel: string;
+  start?: number;
+}
+
+const videos: Video[] = [
+  {
+    id: '23KU2vQ-sQI',
+    title: 'Estimulemos el lenguaje',
+    text: 'Estimular el lenguaje en niños con TEA, con poco contacto visual o con déficit de atención.',
+    channel: 'Mi terapia con Ximena',
+    start: 1,
+  },
+  {
+    id: '8kYGfkn7LX8',
+    title: 'Estimulemos el lenguaje: palabras funcionales',
+    text: 'Emplear palabras funcionales para diferenciar las tareas en el hogar.',
+    channel: 'Mi terapia con Ximena',
+  },
+  {
+    id: 'QSKtk7BQ7j0',
+    title: 'Técnicas grafomotoras para niños con autismo',
+    text: 'Herramientas Pedagógicas para niños con Autismo.',
+    channel: 'iderni',
+  },
+  {
+    id: 'SHKXlXf3aFY',
+    title: 'Bolsas sensoriales fáciles',
+    text: 'Exploración sensorial para niños de todas las edades.',
+    channel: 'Mamá me Aburro',
+  },
+  {
+    id: 'DpzpPJ5xpJ0',
+    title: 'Material didáctico para lectoescritura',
+    text: 'Material didáctico y reciclable para trabajar la lectoescritura en niños de preescolar o primero de primaria',
+    channel: 'Mi escuelita de apoyo',
+  },
+  {
+    id: 'GKHGu1tfBKQ',
+    title: 'Caja de sonidos Montessori',
+    text: 'Recurso para trabajar la conciencia fonológica en las primeras etapas del proceso de lectoescritura.',
+    channel: 'My Homeschool Project',
+  },
+  {
+    id: 'jUhZT7Ql3Bc',
+    title: '3 canciones para estimular el lenguaje',
+    text: 'La música permite estimular la comunicación gracias a la repetición de palabras y frases que favorecen la producción verbal.',
+    channel: 'Mi terapia con Ximena',
+  },
+  {
+    id: 'G8UjCzqP70c',
+    title: 'Cápsula Nº2 (2021) - Psicomotricidad',
+    text: 'Estimular la psicomotricidad por medio de los colores y la música.',
+    channel: 'Fundación Potencialmente',
+  },
+  {
+    id: 'F_bk-Agm7Oo',
+    title: 'Enseñar las emociones en niños con TEA',
+    text: 'Introducción al aprendizaje y actividades para trabajar las emociones.',
+    channel: 'auTICmo TV',
+  },
+  {
+    id: 'z9K0vNTzaVM',
+    title: 'Juguetes sensoriales para niños con autismo',
+    text: 'Juguetes y productos sensoriales mejorar la calidad de vida.',
+    channel: 'Edu Sotelo',
+  },
+  {
+    id: 'EMy3WSg8hJo',
+    title: 'Actividades sensoriales',
+    text: 'Material didáctico y técnicas de aprendizaje para aplicar en los hogares.',
+    channel: 'Enseñando con Amor RR',
+  },
+  {
+    id: 'K5bafkO97bY',
+    title: 'Autismo: Aprendiendo con el alfabeto móvil',
+    text: 'Reforzar el aprendizaje de las letras, empezar a construir o formar palabras y desarrollar la parte de lectoescritura.',
+    channel: 'Autismo con Amor',
+  },
+  {
+    id: 'e9LEFTDT_6I',
+    title: 'Actividades de motricidad fina',
+    text: 'Trabajar la motricidad fina en los niños para el desarrollo de habilidades y el logro de tareas cotidianas.',
+    channel: 'Autismo con Amor',
+  },
+  {
+    id: 'zU9ygenwQcA',
+    title: 'Actividades y ejercicios sensoriales',
+    text: 'Desarrolla los sentidos de manera lúdica y participativa para promover la regulación emocional y el procesamiento sensorial.',
+    channel: 'Autismo con Amor',
+  },
+];
+
+const topics = [
+  'Estimulación del lenguaje y de la motricidad',
+  'Experiencias sensoriales',
+  'Interacción social',
+  'Hábitos de autonomía',
+];
+---
+
+<Page
+  title="Videos"
+  lead="Encuentra diversos vídeos educativos que contienen actividades e información para orientar y mejorar el proceso de aprendizaje desde los hogares."
+  area="recursos"
+  section="/recursos"
+>
+  <ul class="grid gap-x-8 gap-y-2 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      topics.map((t) => (
+        <li class="border-t border-line pt-2 font-semibold">{t}</li>
+      ))
+    }
+  </ul>
+  <p class="mt-6 max-w-2xl text-sm text-muted">
+    Los videos son de canales externos de YouTube. El reproductor solo se carga cuando eliges ver un video.
+  </p>
+
+  <ul class="mt-14 grid gap-x-10 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+    {
+      videos.map((v) => (
+        <li>
+          <article aria-labelledby={`video-${v.id}`}>
+            <YouTubeFacade id={v.id} title={v.title} start={v.start} />
+            <h2 id={`video-${v.id}`} class="mt-5 text-[1.35rem]">
+              {v.title}
+            </h2>
+            <p class="mt-2 leading-relaxed text-muted">{v.text}</p>
+            <p class="mt-2 text-sm text-muted">Canal: {v.channel}</p>
+          </article>
+        </li>
+      ))
+    }
+  </ul>
+</Page>

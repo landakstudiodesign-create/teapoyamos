@@ -1,0 +1,67 @@
+---
+import { directions } from '../data/directions';
+---
+
+<div class="theme-bar bg-[#14141f] text-[#f3f2f7]">
+  <div class="mx-auto flex max-w-content flex-wrap items-center gap-x-5 gap-y-2 px-4 py-2 text-sm sm:px-6">
+    <a
+      href="/direcciones"
+      class="hidden font-semibold text-white underline decoration-white/40 hover:decoration-white sm:inline"
+    >
+      Propuesta de marca
+    </a>
+    <fieldset class="flex items-center gap-1" data-theme-picker>
+      <legend class="sr-only">Dirección de marca</legend>
+      {
+        directions.map((d) => (
+          <label class="theme-option relative cursor-pointer">
+            <input type="radio" name="tema" value={d.id} class="peer sr-only" />
+            <span class="flex items-center gap-2 rounded-full px-2.5 py-1.5 sm:px-3 text-[#c9c8d6] transition-colors peer-checked:bg-white peer-checked:text-[#14141f] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white hover:text-white peer-checked:hover:text-[#14141f]">
+              <span class="flex" aria-hidden="true">
+                {d.swatch.map((c) => (
+                  <span class="-ml-1 size-3 rounded-full ring-2 ring-[#14141f] first:ml-0" style={`background:${c}`} />
+                ))}
+              </span>
+              <span class="font-semibold">{d.letter}</span>
+              <span class="hidden md:inline">· {d.name}</span>
+            </span>
+          </label>
+        ))
+      }
+    </fieldset>
+    <label class="ml-auto flex cursor-pointer items-center gap-2.5">
+      <span class="hidden sm:inline">Baja estimulación</span>
+      <span class="sm:hidden" aria-hidden="true">Calma</span>
+      <input type="checkbox" role="switch" aria-label="Baja estimulación" data-calm-toggle class="peer sr-only" />
+      <span
+        aria-hidden="true"
+        class="relative h-6 w-10 rounded-full bg-white/25 transition-colors peer-checked:bg-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white after:absolute after:top-1 after:left-1 after:size-4 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-4 peer-checked:after:bg-[#14141f]"
+      ></span>
+    </label>
+  </div>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const radios = document.querySelectorAll<HTMLInputElement>('[data-theme-picker] input');
+  const calm = document.querySelector<HTMLInputElement>('[data-calm-toggle]');
+
+  for (const radio of radios) {
+    radio.checked = radio.value === root.dataset.theme;
+    radio.addEventListener('change', () => {
+      root.dataset.theme = radio.value;
+      localStorage.setItem('tema', radio.value);
+      const url = new URL(location.href);
+      url.searchParams.set('tema', radio.value);
+      history.replaceState(null, '', url);
+    });
+  }
+
+  if (calm) {
+    calm.checked = root.dataset.calm === 'on';
+    calm.addEventListener('change', () => {
+      root.dataset.calm = calm.checked ? 'on' : 'off';
+      localStorage.setItem('calma', calm.checked ? '1' : '0');
+    });
+  }
+</script>
