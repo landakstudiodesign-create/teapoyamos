@@ -36,9 +36,7 @@ export const ui = {
       'TEApoyamos es una fundación dedicada a la investigación, la formación y el acompañamiento a las personas con discapacidad y sus familias. Asesoramos procesos de inclusión social en organizaciones públicas y privadas y formulamos proyectos de innovación social y generación de conocimiento.',
     nonProfit: 'Entidad sin ánimo de lucro',
     madeBy: 'Sitio creado por',
-    langName: 'Español',
-    switchTo: 'English',
-    switchLabel: 'Read in English',
+    language: 'Idioma',
     ogImageAlt: 'Familias de la red TEApoyamos con la pancarta de la fundación.',
   },
   en: {
@@ -63,9 +61,7 @@ export const ui = {
       'TEApoyamos is a foundation dedicated to research, training and support for people with disabilities and their families. We advise public and private organizations on social inclusion and design social innovation and knowledge-building projects.',
     nonProfit: 'Non-profit organization',
     madeBy: 'Website by',
-    langName: 'English',
-    switchTo: 'Español',
-    switchLabel: 'Leer en español',
+    language: 'Language',
     ogImageAlt: 'Families from the TEApoyamos network holding the foundation’s banner.',
   },
 } as const satisfies Record<Lang, Record<string, string>>;

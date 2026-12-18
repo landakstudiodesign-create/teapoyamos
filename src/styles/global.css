@@ -112,6 +112,12 @@
   }
 }
 
+@keyframes header-lift {
+  to {
+    box-shadow: 0 8px 24px -18px rgb(35 50 79 / 0.45);
+  }
+}
+
 .read-progress {
   display: none;
 }
@@ -139,6 +145,14 @@
       animation-fill-mode: both;
       animation-timeline: var(--view-timeline);
       animation-range: entry 10% cover 60%;
+    }
+
+    html:not([data-calm="on"]) .site-header {
+      animation-name: header-lift;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: var(--root-timeline);
+      animation-range: 0 6rem;
     }
 
     html:not([data-calm="on"]) .read-progress {
@@ -174,6 +188,38 @@ html {
   html:not([data-calm="on"]) {
     scroll-behavior: smooth;
   }
+
+  /* Hover colors fade instead of snapping. Base layer, so component and utility transitions still win. */
+  @layer base {
+    a,
+    button,
+    summary {
+      transition-property: color, background-color, border-color, text-decoration-color, opacity;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out);
+    }
+  }
+
+  /* Pages cross-fade; the header stays put so only the content changes. */
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 220ms;
+    animation-timing-function: var(--ease-out);
+  }
+
+  .site-header {
+    view-transition-name: site-header;
+  }
+}
+
+html[data-calm="on"]::view-transition-group(*),
+html[data-calm="on"]::view-transition-old(*),
+html[data-calm="on"]::view-transition-new(*) {
+  animation: none;
 }
 
 ::selection {
@@ -402,17 +448,37 @@ a {
       transition: transform 220ms var(--ease-out);
     }
 
-    .action-card:hover {
-      transform: translateY(-4px);
+    .action-card:hover,
+    .tile:has(.tile-link:hover) {
+      transform: translateY(-3px);
       box-shadow: 0 14px 28px -18px rgb(35 50 79 / 0.4);
+    }
+
+    .action-card:active,
+    .tile:has(.tile-link:active) {
+      transform: translateY(-1px);
+      transition-duration: 80ms;
     }
 
     .action-card:hover .action-arrow {
       transform: translateX(4px);
     }
 
-    .tile:has(.tile-link:hover) {
-      transform: translateY(-2px);
+    /* Accordions open and close smoothly where the browser can animate to `auto` height. */
+    .accordion {
+      interpolate-size: allow-keywords;
+    }
+
+    .accordion::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 260ms var(--ease-out),
+        content-visibility 260ms allow-discrete;
+    }
+
+    .accordion[open]::details-content {
+      block-size: auto;
     }
   }
 }

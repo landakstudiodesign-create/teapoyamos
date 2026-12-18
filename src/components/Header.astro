@@ -6,8 +6,8 @@ import Logo from './Logo.astro';
 
 const lang = getLang(Astro.url);
 const t = ui[lang];
-const other = lang === 'es' ? 'en' : 'es';
-const otherHref = switchLang(Astro.url.pathname, other);
+const langs = ['es', 'en'] as const;
+const langNames = { es: 'Español', en: 'English' };
 const path = stripLang(Astro.url.pathname.replace(/\/$/, ''));
 const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
@@ -15,7 +15,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
 <header class="site-header sticky top-0 z-30 border-b border-line bg-bg/95 backdrop-blur-sm">
   <div class="mx-auto flex max-w-content items-center gap-4 xl:gap-6 px-4 py-3 sm:px-6">
     <Logo />
-    <nav aria-label={t.mainNav} class="ml-auto hidden lg:block">
+    <nav aria-label={t.mainNav} class="ml-auto hidden xl:block">
       <ul class="flex items-center gap-1">
         {
           nav[lang].map((link) => (
@@ -23,7 +23,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
               <a
                 href={localize(link.href, lang)}
                 aria-current={isCurrent(link.href) ? 'page' : undefined}
-                class="nav-link block rounded-theme px-2.5 py-2 whitespace-nowrap xl:px-3 font-semibold text-ink no-underline hover:bg-soft aria-[current=page]:text-primary"
+                class="nav-link block rounded-theme px-2.5 py-2 whitespace-nowrap font-semibold text-ink no-underline hover:bg-soft aria-[current=page]:text-primary"
               >
                 {link.label}
               </a>
@@ -32,23 +32,34 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
         }
       </ul>
     </nav>
-    <a
-      href={otherHref}
-      hreflang={other}
-      lang={other}
-      title={t.switchLabel}
-      data-set-lang={other}
-      class="lang-switch ml-auto inline-flex h-11 items-center gap-1.5 rounded-theme px-2.5 font-semibold text-ink no-underline hover:bg-soft lg:ml-0"
-    >
-      <Icon name="globe" class="size-5" />
-      <span class="uppercase">{other}</span>
-      <span class="sr-only">· {t.switchTo}</span>
-    </a>
-    <a href={localize('/apoyanos', lang)} class="btn btn-accent hidden sm:inline-flex lg:hidden xl:inline-flex">
+    <nav aria-label={t.language} class="ml-auto flex items-center gap-1.5 xl:ml-0">
+      <Icon name="globe" class="size-5 text-muted" />
+      <ul class="flex rounded-full border border-line-strong p-0.5 text-sm font-bold">
+        {
+          langs.map((code) => (
+            <li>
+              <a
+                href={switchLang(Astro.url.pathname, code)}
+                hreflang={code}
+                lang={code}
+                title={langNames[code]}
+                aria-current={code === lang ? 'true' : undefined}
+                data-set-lang={code}
+                class="grid h-9 min-w-11 place-items-center rounded-full px-2.5 uppercase text-muted no-underline hover:not-aria-[current=true]:text-primary aria-[current=true]:bg-primary aria-[current=true]:text-on-primary"
+              >
+                <span aria-hidden="true">{code}</span>
+                <span class="sr-only">{langNames[code]}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <a href={localize('/apoyanos', lang)} class="btn btn-accent hidden sm:inline-flex xl:hidden 2xl:inline-flex">
       <Icon name="hand-heart" class="size-5" />
       {t.support}
     </a>
-    <details class="mobile-menu lg:hidden">
+    <details class="mobile-menu xl:hidden">
       <summary
         class="flex size-11 cursor-pointer list-none items-center justify-center rounded-theme text-ink hover:bg-soft [&::-webkit-details-marker]:hidden"
       >
