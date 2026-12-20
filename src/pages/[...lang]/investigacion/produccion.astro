@@ -55,14 +55,21 @@ const t = { es, en }[lang];
     />
   </div>
 
-  <nav aria-label={ui[lang].onThisPage} class="mt-16 flex flex-wrap gap-2">
-    {
-      production.map((g) => (
-        <a href={`#${g.id}`} class="rounded-theme border border-line px-3 py-1.5 text-sm font-semibold text-ink no-underline hover:border-primary hover:text-primary">
-          {g.title}
-        </a>
-      ))
-    }
+  <nav aria-label={ui[lang].onThisPage} class="mt-16">
+    <ul class="flex flex-wrap gap-2">
+      {
+        production.map((g) => (
+          <li>
+            <a
+              href={`#${g.id}`}
+              class="inline-flex min-h-11 items-center rounded-theme border border-line-strong px-4 font-semibold text-ink no-underline hover:border-primary hover:text-primary"
+            >
+              {g.title}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </nav>
 
   <div class="mt-14 grid gap-20">
