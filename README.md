@@ -1,7 +1,7 @@
 # teapoyamos
 
-Demo del nuevo sitio de la Fundación TEApoyamos (Cali): migración desde Wix a Astro con tres estructuras de página
-sobre la marca actual. Spec y plan en `docs/spec-modernizacion.md`; contexto de producto en `PRODUCT.md`.
+Demo del nuevo sitio de la Fundación TEApoyamos (Cali): migración desde Wix a Astro sobre la marca
+actual, con la estructura elegida por la fundación (opción B, Rutas). Spec y plan en `docs/spec-modernizacion.md`; contexto de producto en `PRODUCT.md`.
 
 ## Stack
 
@@ -16,17 +16,13 @@ pnpm build       # astro build
 pnpm ci:check    # lint + typecheck + build
 ```
 
-## Opciones de estructura
+## Estructura
 
-La barra superior cambia entre Opción A · Documento, Opción B · Rutas y Opción C · Mosaico, y activa el modo de baja
-estimulación. La opción se guarda en `localStorage` y se comparte con `?opcion=a|b|c`. `/opciones` presenta la
-comparativa (`/direcciones` redirige ahí).
+La barra superior activa el modo de baja estimulación (se guarda en `localStorage`, o se comparte con `?calma=1`).
 
-- Paleta única y movimiento: `src/styles/global.css` (`[data-layout]`, `[data-calm="on"]`, `.reveal`, `.bento`).
-- Piezas compartidas: `src/components/options/` (`DocLayout`, `Chapter`, `ActionCards`, `Accordion`).
-- Portadas: `src/components/home/HomeA|B|C.astro`. Páginas con estructura propia: Quiénes somos, Acompañamiento a
-  familias, Investigación y Recursos (bloques `.only-a|b|c`).
-- Datos de las opciones: `src/data/options.ts`.
+- Paleta y movimiento: `src/styles/global.css` (`[data-calm="on"]`, `.reveal`).
+- Portada: `src/components/home/Home.astro`. Eventos: `src/data/events.ts`.
+- Las opciones A y C se descartaron; siguen en el historial de git (hasta el commit anterior a su retiro).
 
 ## Idiomas
 

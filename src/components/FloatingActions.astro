@@ -45,7 +45,7 @@ const socials = [
 
 <a
   href={localize('/apoyanos', lang)}
-  class="fixed right-4 bottom-4 z-30 inline-flex h-12 items-center gap-2 rounded-full bg-accent px-5 font-bold text-on-accent shadow-[0_4px_14px_rgb(0_0_0/0.14)] sm:right-6 sm:bottom-6"
+  class="support-float fixed right-4 bottom-4 z-30 inline-flex h-12 items-center gap-2 rounded-full bg-accent px-5 font-bold text-on-accent shadow-[0_4px_14px_rgb(0_0_0/0.14)] sm:right-6 sm:bottom-6"
 >
   <Icon name="hand-heart" class="size-6" /> {t.support}
 </a>
@@ -104,12 +104,7 @@ const socials = [
     .social-rail a {
       transition:
         border-color 180ms var(--ease-out),
-        background-color 180ms var(--ease-out),
-        transform 180ms var(--ease-out);
-    }
-
-    .social-rail a:hover {
-      transform: translateX(-2px);
+        background-color 180ms var(--ease-out);
     }
   }
 

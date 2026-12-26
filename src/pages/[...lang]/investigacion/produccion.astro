@@ -1,7 +1,7 @@
 ---
 export { getStaticPaths } from '../../../lib/i18n';
 
-import stagePhoto from '../../../assets/wix/participaciones/grupo-auditorio-icesi-chatgpt.png';
+import talkPhoto from '../../../assets/events/usb-talk.jpg';
 import Icon from '../../../components/Icon.astro';
 import Photo from '../../../components/Photo.astro';
 import { production as productionByLang } from '../../../data/production';
@@ -17,8 +17,7 @@ const es = {
     'Una organización de familias rara vez aparece como actor de investigación. Suele aparecer como fuente de datos, como puerta de entrada al “campo” o como destinataria de resultados que nunca vuelve a ver. TEApoyamos ha trabajado de otra manera: formulando preguntas, participando en proyectos con universidades, asesorando y dirigiendo trabajos de grado, y produciendo conocimiento propio.',
     'Este es el registro de esa participación, diferenciando en cada caso cuál fue nuestro rol real.',
   ],
-  photoAlt:
-    'Grupo grande de personas sobre el escenario de un auditorio; en la pantalla, el logo de la Universidad Icesi.',
+  photoAlt: 'Una ponente habla con micrófono en el escenario de un auditorio de la Universidad de San Buenaventura.',
   ctaTitle: '¿Quieres investigar con nosotros?',
   ctaText:
     'Estamos abiertos a coformular proyectos, recibir estudiantes de pregrado y maestría, dirigir trabajos de grado y establecer alianzas de investigación con universidades y centros nacionales e internacionales.',
@@ -32,7 +31,7 @@ const en: typeof es = {
     'An organization of families rarely appears as a research actor. It usually appears as a source of data, as a way into “the field”, or as the recipient of results it never sees again. TEApoyamos has worked differently: asking questions, taking part in projects with universities, advising and supervising degree projects, and producing our own knowledge.',
     'This is the record of that work. For each item, we state what our real role was.',
   ],
-  photoAlt: 'A large group of people on an auditorium stage; the Universidad Icesi logo is on the screen.',
+  photoAlt: 'A speaker with a microphone on an auditorium stage at Universidad de San Buenaventura.',
   ctaTitle: 'Do you want to do research with us?',
   ctaText:
     'We are open to co-designing projects, hosting undergraduate and master’s students, supervising degree projects and building research partnerships with universities and centers in Colombia and abroad.',
@@ -48,8 +47,7 @@ const t = { es, en }[lang];
       {t.intro.map((p) => <p>{p}</p>)}
     </div>
     <Photo
-      src={stagePhoto}
-      aiGenerated
+      src={talkPhoto}
       alt={t.photoAlt}
       class="aspect-[4/3]"
     />

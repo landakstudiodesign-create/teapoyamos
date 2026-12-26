@@ -8,7 +8,9 @@ export default defineConfig({
     : 'https://www.fundacionteapoyamos.org',
   devToolbar: { enabled: false },
   redirects: {
-    '/direcciones': '/opciones',
+    '/direcciones': '/',
+    '/opciones': '/',
+    '/en/opciones': '/en',
   },
   fonts: [
     {
@@ -16,6 +18,17 @@ export default defineConfig({
       cssVariable: '--font-figtree',
       provider: fontProviders.google(),
       weights: ['400 800'],
+      styles: ['normal'],
+      display: 'swap',
+      subsets: ['latin'],
+      fallbacks: ['system-ui', 'sans-serif'],
+    },
+    {
+      name: 'Comfortaa',
+      cssVariable: '--font-logo',
+      provider: fontProviders.google(),
+      options: { experimental: { glyphs: ['TEApoyamos'] } },
+      weights: [600],
       styles: ['normal'],
       display: 'swap',
       subsets: ['latin'],

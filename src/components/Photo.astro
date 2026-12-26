@@ -8,27 +8,15 @@ interface Props {
   alt: string;
   class?: string;
   sizes?: string;
-  aiGenerated?: boolean;
 }
 
-const {
-  src,
-  alt,
-  class: className = 'aspect-[4/3]',
-  sizes = '(min-width: 1024px) 50vw, 100vw',
-  aiGenerated,
-} = Astro.props;
+const { src, alt, class: className = 'aspect-[4/3]', sizes = '(min-width: 1024px) 50vw, 100vw' } = Astro.props;
 ---
 
 {
   src ? (
     <figure class:list={['photo relative overflow-hidden rounded-theme-lg bg-soft', className]}>
       <Image src={src} alt={alt} sizes={sizes} widths={[480, 800, 1200]} class="size-full object-cover" />
-      {aiGenerated && (
-        <figcaption class="absolute right-2 bottom-2 rounded-theme bg-ink/80 px-2 py-1 text-xs text-bg">
-          Imagen generada con IA en el sitio actual
-        </figcaption>
-      )}
     </figure>
   ) : (
     <figure

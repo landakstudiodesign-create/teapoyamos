@@ -1,0 +1,39 @@
+---
+export { getStaticPaths } from '../../../../lib/i18n';
+
+import EventCards from '../../../../components/EventCards.astro';
+import Icon from '../../../../components/Icon.astro';
+import { events } from '../../../../data/events';
+import Page from '../../../../layouts/Page.astro';
+import { getLang, localize } from '../../../../lib/i18n';
+
+const lang = getLang(Astro.url);
+const es = {
+  title: 'Proyectos y eventos',
+  lead: 'Encuentros, programas y espacios académicos que hemos construido con familias, universidades y entidades de la región.',
+  moreTitle: 'También investigamos',
+  moreText: 'Investigaciones, trabajos de grado, ponencias y programas desde 2017.',
+  cta: 'Ver la producción',
+};
+const en: typeof es = {
+  title: 'Projects and events',
+  lead: 'Meetings, programs and academic spaces we have built with families, universities and organizations in the region.',
+  moreTitle: 'We also do research',
+  moreText: 'Research, degree projects, talks and programs since 2017.',
+  cta: 'See our output',
+};
+const t = { es, en }[lang];
+---
+
+<Page title={t.title} lead={t.lead} area="investigacion" section="/investigacion">
+  <EventCards items={events[lang]} heading="h2" />
+  <section class="mt-20 grid gap-6 rounded-theme-lg bg-surface p-8 sm:p-12 md:grid-cols-[1fr_auto] md:items-center">
+    <div>
+      <h2 class="text-3xl">{t.moreTitle}</h2>
+      <p class="mt-3 text-lg text-muted">{t.moreText}</p>
+    </div>
+    <a href={localize('/investigacion/produccion', lang)} class="btn btn-primary">
+      {t.cta} <Icon name="arrow-right" />
+    </a>
+  </section>
+</Page>

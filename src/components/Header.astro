@@ -13,17 +13,17 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
 ---
 
 <header class="site-header sticky top-0 z-30 border-b border-line bg-bg/95 backdrop-blur-sm">
-  <div class="mx-auto flex max-w-content items-center gap-4 xl:gap-6 px-4 py-3 sm:px-6">
+  <div class="mx-auto flex max-w-content items-center gap-1 px-3 sm:gap-4 xl:gap-6 py-3 sm:px-6">
     <Logo />
     <nav aria-label={t.mainNav} class="ml-auto hidden xl:block">
-      <ul class="flex items-center gap-1">
+      <ul class="flex items-center gap-1 2xl:gap-0">
         {
           nav[lang].map((link) => (
             <li>
               <a
                 href={localize(link.href, lang)}
                 aria-current={isCurrent(link.href) ? 'page' : undefined}
-                class="nav-link block rounded-theme px-2.5 py-2 whitespace-nowrap font-semibold text-ink no-underline hover:bg-soft aria-[current=page]:text-primary"
+                class="nav-link block rounded-theme px-2.5 2xl:px-2 py-2 whitespace-nowrap font-semibold text-ink no-underline hover:bg-soft aria-[current=page]:text-primary"
               >
                 {link.label}
               </a>
@@ -33,7 +33,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
       </ul>
     </nav>
     <nav aria-label={t.language} class="ml-auto flex items-center gap-1.5 xl:ml-0">
-      <Icon name="globe" class="size-5 text-muted" />
+      <Icon name="globe" class="size-5 text-muted max-sm:hidden" />
       <ul class="flex rounded-full border border-line-strong p-0.5 text-sm font-bold">
         {
           langs.map((code) => (
@@ -45,7 +45,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
                 title={langNames[code]}
                 aria-current={code === lang ? 'true' : undefined}
                 data-set-lang={code}
-                class="grid h-9 min-w-11 place-items-center rounded-full px-2.5 uppercase text-muted no-underline hover:not-aria-[current=true]:text-primary aria-[current=true]:bg-primary aria-[current=true]:text-on-primary"
+                class="grid h-11 min-w-11 place-items-center rounded-full px-1.5 max-[359px]:min-w-9 sm:px-2.5 xl:h-9 uppercase text-muted no-underline hover:not-aria-[current=true]:text-primary aria-[current=true]:bg-primary aria-[current=true]:text-on-primary"
               >
                 <span aria-hidden="true">{code}</span>
                 <span class="sr-only">{langNames[code]}</span>
@@ -69,7 +69,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
       </summary>
       <nav
         aria-label={t.mainNavMobile}
-        class="absolute inset-x-0 top-full max-h-[80dvh] overflow-y-auto border-b border-line bg-bg px-4 pt-2 pb-6 shadow-[0_18px_30px_-18px_rgb(0_0_0/0.35)] sm:px-6"
+        class="absolute inset-x-0 top-full max-h-[80dvh] overflow-y-auto overscroll-contain border-b border-line bg-bg px-4 pt-2 pb-6 shadow-[0_18px_30px_-18px_rgb(0_0_0/0.35)] sm:px-6"
       >
         <ul class="grid gap-x-8 gap-y-5 sm:grid-cols-2">
           {
@@ -113,6 +113,19 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
 </style>
 
 <script>
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !menu?.open) return;
+    menu.open = false;
+    menu.querySelector('summary')?.focus();
+  });
+  document.addEventListener('click', (event) => {
+    if (!menu?.open || !(event.target instanceof Element) || menu.contains(event.target)) return;
+    menu.open = false;
+    // A tap outside only closes the menu; it must not open the card that happens to be underneath.
+    if (!event.target.closest('.site-header')) event.preventDefault();
+  });
+
   for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-set-lang]')) {
     link.addEventListener('click', () => {
       try {

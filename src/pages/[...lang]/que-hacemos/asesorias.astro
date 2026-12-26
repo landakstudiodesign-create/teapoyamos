@@ -1,7 +1,7 @@
 ---
 export { getStaticPaths } from '../../../lib/i18n';
 
-import professionalsPhoto from '../../../assets/wix/asesorias/grupo-profesionales-chatgpt.png';
+import teamPhoto from '../../../assets/events/team-and-families.jpg';
 import Icon from '../../../components/Icon.astro';
 import Photo from '../../../components/Photo.astro';
 import Page from '../../../layouts/Page.astro';
@@ -11,7 +11,7 @@ const lang = getLang(Astro.url);
 const es = {
   title: 'Asesorías',
   lead: 'Acompañamos a familias, colegios y profesionales a pasar de la buena intención a la práctica. Nuestras asesorías no parten de fórmulas generales: se apoyan en investigación propia sobre las barreras reales que enfrentan los estudiantes con autismo en las aulas de Cali y el Valle del Cauca.',
-  photoAlt: 'Grupo de profesionales de pie en un espacio interior; al centro, una persona en silla de ruedas.',
+  photoAlt: 'Tres mujeres y dos niños sentados y sonrientes junto al logo de TEApoyamos en la pared.',
   heading: 'Revisa las opciones que tenemos',
   educational: 'Educativa',
   educationalText: 'Inclusión educativa para familias, colegios y profesionales.',
@@ -22,7 +22,7 @@ const es = {
 const en: typeof es = {
   title: 'Advisory services',
   lead: 'We help families, schools and professionals turn good intentions into real practice. Our advice is not based on one-size-fits-all formulas. It draws on our own research into the real barriers that autistic students face in classrooms in Cali and Valle del Cauca.',
-  photoAlt: 'A group of professionals standing in an indoor space; in the center, a person in a wheelchair.',
+  photoAlt: 'Three women and two children sit together next to the TEApoyamos logo on the wall.',
   heading: 'See the options we offer',
   educational: 'Educational',
   educationalText: 'Inclusive education for families, schools and professionals.',
@@ -35,7 +35,7 @@ const t = { es, en }[lang];
 
 <Page title={t.title} lead={t.lead} area="inclusion" section="/que-hacemos">
   <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
-    <Photo src={professionalsPhoto} aiGenerated alt={t.photoAlt} class="aspect-[4/3]" />
+    <Photo src={teamPhoto} alt={t.photoAlt} class="aspect-[4/3]" />
     <div>
       <h2 class="text-3xl">{t.heading}</h2>
       <ul class="mt-8 grid gap-5">

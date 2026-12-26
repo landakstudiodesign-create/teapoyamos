@@ -1,6 +1,6 @@
 ---
 name: TEApoyamos
-description: One brand (the current site's colors and the official logo), three switchable page structures (A Documento, B Rutas, C Mosaico) plus a low-stimulation overlay.
+description: One brand (the current site's colors and the official logo), one page structure (Rutas) plus a low-stimulation overlay.
 colors:
   bg: "#ffffff"
   surface: "#f7f7f7"
@@ -72,15 +72,6 @@ components:
     borderColor: "{colors.line}"
     rounded: "{rounded.lg}"
     padding: "1.5rem"
-  tile:
-    backgroundColor: "{colors.bg}"
-    borderColor: "{colors.line}"
-    rounded: "{rounded.lg}"
-    padding: "1.5rem"
-  tile-soft:
-    backgroundColor: "{colors.surface}"
-    rounded: "{rounded.lg}"
-    padding: "1.5rem"
   band-deep:
     backgroundColor: "{colors.deep}"
     textColor: "#ffffff"
@@ -93,18 +84,11 @@ components:
 
 ## Overview
 
-Not a rebrand: the logo and the colors of the current Wix site stay. The demo offers three **page structures** on that
-one brand so the foundation can choose how the site is organised, not how it looks. Full rationale and research in
-`docs/spec-modernizacion.md`.
+Not a rebrand: the logo and the colors of the current Wix site stay. The foundation compared three page structures and
+chose **Rutas**: profile cards (`ActionCards`), numbered steps, accordions (`Accordion`) and event cards with real photos
+(`EventCards`), made for families on a phone. Rationale and research in `docs/spec-modernizacion.md`.
 
-- **A · Documento:** numbered chapters with a sticky index (`DocLayout` + `Chapter`), reading progress bar, timeline
-  that draws on scroll. For academia and funders.
-- **B · Rutas:** profile cards (`ActionCards`), numbered steps, accordions (`Accordion`), a manual horizontal rail. For
-  families on a phone.
-- **C · Mosaico:** neutral bento grid (`.bento`, `.tile`). For a quick overview.
-
-Shared components live in `src/components/options/`. Each home and each important page (Quiénes somos, Acompañamiento a
-familias, Investigación, Recursos) renders the three structures inside `.only-a|b|c`; only the active one is displayed.
+Shared components live in `src/components/`; the home is `src/components/home/Home.astro`.
 
 ## Colors
 
@@ -115,18 +99,20 @@ Measured on the current site (spec §2.1). One action color per screen; everythi
 - **Accent `#F49B4D`:** "Apóyanos" only, always with ink text.
 - **Secondary `#3F7652`, sky `#34CAFC`:** small details, never surfaces.
 - **Neutrals:** white, `#F7F7F7` bands, `#E2E2E2` borders, `#2B2B2B` text.
-- **Logo hues:** exist only inside `Butterfly.astro`. Never as block backgrounds, gradients or text.
+- **Logo hues:** exist only inside the official butterfly image (`src/assets/brand/butterfly.png`). Never as block backgrounds, gradients or text.
 
 ## Typography
 
-One family, Figtree (the logo wordmark's typeface). Body ≥ 17 px, line height 1.6, measure ≤ 68 ch. Titles capped at
+One family, Figtree. The logo wordmark alone uses Comfortaa, as in the official logo. Body ≥ 17 px, line height 1.6, measure ≤ 68 ch. Titles capped at
 3.5 rem; no negative tracking on body; tabular numbers (`.num`) for years and dates.
 
 ## Motion
 
-Progressive and short. The visible state is the base state; `.reveal`, `.draw-y` and `.read-progress` only animate when
-the browser supports scroll timelines, `prefers-reduced-motion` is `no-preference` and calm mode is off. Only `opacity`
-and `transform` (≤ 16 px, ≤ 600 ms). No autoplay, loops, parallax or scroll-jacking. Carousels scroll by hand only.
+Little and short: motion only answers an action or softens a change. Content never waits for an animation, so nothing
+fades in on scroll and there is no progress bar. Cards and links answer hover with color only, they do not move; buttons
+shrink 2% while pressed. Page changes cross-fade (220 ms), accordions open in 260 ms. Everything stops with
+`prefers-reduced-motion` or calm mode. No autoplay, loops, parallax or scroll-jacking, with one exception
+requested by the owner: the ally logo strip (`.marquee`), which has a visible pause button.
 
 ## Low-stimulation mode
 
@@ -136,7 +122,7 @@ and `transform` (≤ 16 px, ≤ 600 ms). No autoplay, loops, parallax or scroll-
 
 ### Do:
 - Keep one action color visible per screen.
-- Use neutral tiles with an icon instead of colored blocks.
+- Use neutral cards with an icon instead of colored blocks.
 - Mark AI-generated images with their caption.
 
 ### Don't:

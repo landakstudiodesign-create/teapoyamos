@@ -24,7 +24,7 @@ const alternates = [
 ---
 
 <!doctype html>
-<html lang={lang === 'es' ? 'es-CO' : 'en'} data-layout="a" data-calm="off">
+<html lang={lang === 'es' ? 'es-CO' : 'en'} data-calm="off">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -32,17 +32,16 @@ const alternates = [
     <script is:inline>
       (() => {
         const root = document.documentElement;
-        const valid = ['a', 'b', 'c'];
         const params = new URLSearchParams(location.search);
-        const fromUrl = params.get('opcion');
-        let option = valid.includes(fromUrl) ? fromUrl : null;
         try {
-          if (option) localStorage.setItem('opcion', option);
-          else option = localStorage.getItem('opcion');
-          if (params.has('calma')) localStorage.setItem('calma', params.get('calma') === '1' ? '1' : '0');
+          if (params.has('calma')) {
+            localStorage.setItem('calma', params.get('calma') === '1' ? '1' : '0');
+            params.delete('calma');
+            const query = params.toString();
+            history.replaceState(null, '', location.pathname + (query ? `?${query}` : '') + location.hash);
+          }
           if (localStorage.getItem('calma') === '1') root.dataset.calm = 'on';
         } catch {}
-        if (valid.includes(option)) root.dataset.layout = option;
 
         let lang = null;
         try {
@@ -59,9 +58,9 @@ const alternates = [
         else if (lang === 'es' && onEnglish) location.replace(`${path.replace(/^\/en/, '') || '/'}${rest}`);
       })();
     </script>
-    <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico?v=3" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" href="/favicon.png?v=3" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={fullTitle} />
@@ -72,15 +71,15 @@ const alternates = [
     <meta property="og:locale" content={lang === 'es' ? 'es_CO' : 'en_US'} />
     <meta property="og:site_name" content="Fundación TEApoyamos" />
     <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
-    <meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
+    <meta property="og:image" content={new URL('/og.jpg?v=3', Astro.site)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={t.ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <Font cssVariable="--font-figtree" preload />
+    <Font cssVariable="--font-logo" preload />
   </head>
   <body class="flex min-h-dvh flex-col">
-    <div class="read-progress" aria-hidden="true"></div>
     <a
       href="#contenido"
       class="sr-only z-50 bg-primary px-4 py-2 text-on-primary focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
