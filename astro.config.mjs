@@ -23,6 +23,17 @@ export default defineConfig({
       subsets: ['latin'],
       fallbacks: ['system-ui', 'sans-serif'],
     },
+    {
+      name: 'Comfortaa',
+      cssVariable: '--font-logo',
+      provider: fontProviders.google(),
+      options: { experimental: { glyphs: ['TEApoyamos'] } },
+      weights: [600],
+      styles: ['normal'],
+      display: 'swap',
+      subsets: ['latin'],
+      fallbacks: ['system-ui', 'sans-serif'],
+    },
   ],
   vite: {
     plugins: [tailwindcss()],

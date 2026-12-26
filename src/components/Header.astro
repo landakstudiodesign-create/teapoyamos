@@ -16,14 +16,14 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
   <div class="mx-auto flex max-w-content items-center gap-1 px-3 sm:gap-4 xl:gap-6 py-3 sm:px-6">
     <Logo />
     <nav aria-label={t.mainNav} class="ml-auto hidden xl:block">
-      <ul class="flex items-center gap-1">
+      <ul class="flex items-center gap-1 2xl:gap-0">
         {
           nav[lang].map((link) => (
             <li>
               <a
                 href={localize(link.href, lang)}
                 aria-current={isCurrent(link.href) ? 'page' : undefined}
-                class="nav-link block rounded-theme px-2.5 py-2 whitespace-nowrap font-semibold text-ink no-underline hover:bg-soft aria-[current=page]:text-primary"
+                class="nav-link block rounded-theme px-2.5 2xl:px-2 py-2 whitespace-nowrap font-semibold text-ink no-underline hover:bg-soft aria-[current=page]:text-primary"
               >
                 {link.label}
               </a>

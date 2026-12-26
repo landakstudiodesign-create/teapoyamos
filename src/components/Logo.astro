@@ -9,27 +9,16 @@ interface Props {
 const { class: className } = Astro.props;
 ---
 
-<a href={localize('/', getLang(Astro.url))} class:list={['logo inline-flex items-center gap-2 no-underline sm:gap-2.5', className]}>
-  <Butterfly class="h-8 w-9 shrink-0 sm:h-10 sm:w-11" />
-  <span class="flex flex-col leading-none">
-    <span class="logo-word text-[1.2rem] sm:text-[1.45rem]">TEApoyamos</span>{" "}
-    <span class="logo-sub mt-1 text-[0.68rem] tracking-[0.08em] uppercase">Fundación</span>
-  </span>
+<a href={localize('/', getLang(Astro.url))} class:list={['logo inline-flex shrink-0 items-center gap-1.5 no-underline sm:gap-2', className]}>
+  <Butterfly class="h-9 w-auto shrink-0 sm:h-12" />
+  <span class="logo-word mt-2 text-[0.9rem] leading-none sm:mt-3 sm:text-[1.15rem]">TEApoyamos</span>
 </a>
 
 <style>
-  /* The official logo is identical in every direction and in calm mode. */
-  .logo-word,
-  .logo-sub {
-    font-family: var(--font-figtree), system-ui, sans-serif;
-    color: #23232f;
-  }
+  /* The official logo is identical everywhere, calm mode included. */
   .logo-word {
+    font-family: var(--font-logo), system-ui, sans-serif;
     font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .logo-sub {
-    font-weight: 600;
-    color: #5a5a68;
+    color: #000;
   }
 </style>

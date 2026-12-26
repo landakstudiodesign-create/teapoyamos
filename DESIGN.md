@@ -99,11 +99,11 @@ Measured on the current site (spec §2.1). One action color per screen; everythi
 - **Accent `#F49B4D`:** "Apóyanos" only, always with ink text.
 - **Secondary `#3F7652`, sky `#34CAFC`:** small details, never surfaces.
 - **Neutrals:** white, `#F7F7F7` bands, `#E2E2E2` borders, `#2B2B2B` text.
-- **Logo hues:** exist only inside `Butterfly.astro`. Never as block backgrounds, gradients or text.
+- **Logo hues:** exist only inside the official butterfly image (`src/assets/brand/butterfly.png`). Never as block backgrounds, gradients or text.
 
 ## Typography
 
-One family, Figtree (the logo wordmark's typeface). Body ≥ 17 px, line height 1.6, measure ≤ 68 ch. Titles capped at
+One family, Figtree. The logo wordmark alone uses Comfortaa, as in the official logo. Body ≥ 17 px, line height 1.6, measure ≤ 68 ch. Titles capped at
 3.5 rem; no negative tracking on body; tabular numbers (`.num`) for years and dates.
 
 ## Motion
