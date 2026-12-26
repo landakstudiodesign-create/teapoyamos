@@ -3,10 +3,14 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import coomeva from '../../assets/allies/coomeva.png';
 import icesi from '../../assets/allies/icesi.png';
+import imbanaco from '../../assets/allies/imbanaco.png';
 import javeriana from '../../assets/allies/javeriana.png';
 import uniajc from '../../assets/allies/uniajc.png';
+import unicauca from '../../assets/allies/unicauca.png';
 import univalle from '../../assets/allies/univalle.png';
 import usb from '../../assets/allies/usb.png';
+import usc from '../../assets/allies/usc.png';
+import zonaFranca from '../../assets/allies/zonafranca.png';
 import { allies } from '../../data/allies';
 import { getLang, localize } from '../../lib/i18n';
 import Icon from '../Icon.astro';
@@ -25,6 +29,10 @@ const logos: Record<string, ImageMetadata> = {
   'Universidad de San Buenaventura': usb,
   'Institución Universitaria Antonio José Camacho': uniajc,
   'Colegio Coomeva': coomeva,
+  'Universidad del Cauca': unicauca,
+  'Universidad Santiago de Cali': usc,
+  'Zona Franca del Cauca': zonaFranca,
+  'Clínica Imbanaco y Prevacam Cali': imbanaco,
 };
 
 const initials = (short: string) => short.replace(/[^A-ZÁÉÍÓÚÑ]/g, '').slice(0, 2);
@@ -60,11 +68,11 @@ const list = allies(lang);
                   class="flex h-full flex-col gap-3 rounded-theme-lg border border-line bg-bg p-5 text-ink no-underline hover:border-primary"
                 >
                   {logo ? (
-                    <Image src={logo} alt="" width={96} height={96} class="size-11 object-contain" />
+                    <Image src={logo} alt="" class="h-14 w-auto max-w-full self-start object-contain" />
                   ) : (
                     <span
                       aria-hidden="true"
-                      class="grid size-11 place-items-center rounded-full bg-soft text-sm font-bold text-primary"
+                      class="grid size-14 place-items-center rounded-full bg-soft text-sm font-bold text-primary"
                     >
                       {initials(ally.short)}
                     </span>
