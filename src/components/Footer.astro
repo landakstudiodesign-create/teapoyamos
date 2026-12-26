@@ -71,14 +71,14 @@ const t = ui[lang];
   </div>
   <div class="border-t border-white/20">
     <div
-      class="mx-auto flex max-w-content flex-wrap justify-between gap-x-6 gap-y-2 px-4 pt-5 pb-40 text-sm sm:pb-5 opacity-85 sm:px-6"
+      class="mx-auto flex max-w-content flex-col items-start lg:flex-row lg:items-baseline gap-x-10 gap-y-2 px-4 pt-5 pb-40 text-sm sm:pb-5 sm:px-6"
     >
-      <p>
+      <p class="opacity-85">
         © {new Date().getFullYear()} Fundación TEApoyamos · {t.nonProfit}
       </p>
       <p>
-        {t.madeBy}{' '}
-        <a href="https://landak.pro/" target="_blank" rel="noopener" class="underline underline-offset-4 hover:no-underline">Landak Studio</a>
+        <span class="opacity-85">{t.madeBy}</span>{' '}
+        <a href="https://landak.pro/" target="_blank" rel="noopener" class="ml-1 font-(family-name:--font-logo) text-lg font-semibold text-[#cdb4ff] no-underline underline-offset-4 hover:underline">Landak Studio</a>
       </p>
     </div>
   </div>

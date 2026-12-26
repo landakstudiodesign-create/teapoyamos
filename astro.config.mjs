@@ -27,7 +27,7 @@ export default defineConfig({
       name: 'Comfortaa',
       cssVariable: '--font-logo',
       provider: fontProviders.google(),
-      options: { experimental: { glyphs: ['TEApoyamos'] } },
+      options: { experimental: { glyphs: ['TEApoyamos', 'Landak Studio'] } },
       weights: [600],
       styles: ['normal'],
       display: 'swap',
