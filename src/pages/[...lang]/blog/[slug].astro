@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Icon from '../../../components/Icon.astro';
 import Photo from '../../../components/Photo.astro';
+import { site } from '../../../data/site';
 import Layout from '../../../layouts/Layout.astro';
 import { formatDate } from '../../../lib/format';
 import { getLang, localize } from '../../../lib/i18n';
@@ -19,9 +20,21 @@ const { post } = Astro.props;
 const lang = getLang(Astro.url);
 const { Content } = await render(post);
 const backLabel = { es: 'Blog para cuidadores', en: 'Blog for caregivers' }[lang];
+const author = post.data.author ?? site.name;
+const schema = {
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date.toISOString(),
+  inLanguage: lang,
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site),
+  image: new URL(post.data.cover?.src ?? '/og.jpg', Astro.site),
+  author: { '@type': author === site.name ? 'Organization' : 'Person', name: author },
+  publisher: { '@type': 'NGO', '@id': new URL('/#organization', Astro.site), name: site.name },
+};
 ---
 
-<Layout title={post.data.title} description={post.data.description}>
+<Layout title={post.data.title} description={post.data.description} schema={schema}>
   <article class="mx-auto max-w-3xl px-4 pt-12 sm:px-6 sm:pt-16">
     <a href={localize('/blog', lang)} class="inline-flex items-center gap-2 font-semibold text-primary">
       <Icon name="arrow-right" class="size-4 rotate-180" /> {backLabel}

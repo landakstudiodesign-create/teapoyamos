@@ -2,9 +2,31 @@
 export { getStaticPaths } from '../../lib/i18n';
 
 import Home from '../../components/home/Home.astro';
+import { site, siteText } from '../../data/site';
 import Layout from '../../layouts/Layout.astro';
+import { getLang } from '../../lib/i18n';
+
+const schema = {
+  '@type': 'NGO',
+  '@id': new URL('/#organization', Astro.site),
+  name: site.name,
+  alternateName: 'TEApoyamos',
+  url: Astro.site,
+  logo: new URL('/apple-touch-icon.png', Astro.site),
+  description: siteText[getLang(Astro.url)].description,
+  foundingDate: '2018',
+  email: site.email,
+  telephone: site.phone,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Cali',
+    addressRegion: 'Valle del Cauca',
+    addressCountry: 'CO',
+  },
+  sameAs: [site.facebook, site.instagram],
+};
 ---
 
-<Layout>
+<Layout schema={schema}>
   <Home />
 </Layout>

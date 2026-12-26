@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/(.*)",
@@ -18,7 +19,7 @@
       "permanent": true
     },
     {
-      "source": "/copia-de-quiénes-somos",
+      "source": "/copia-de-qui%C3%A9nes-somos",
       "destination": "/quienes-somos/historia",
       "permanent": true
     },
@@ -28,7 +29,7 @@
       "permanent": true
     },
     {
-      "source": "/copia-de-quiénes-somos-1",
+      "source": "/copia-de-qui%C3%A9nes-somos-1",
       "destination": "/quienes-somos/aliados",
       "permanent": true
     },
@@ -43,7 +44,7 @@
       "permanent": true
     },
     {
-      "source": "/copia-de-ciis-investigación",
+      "source": "/copia-de-ciis-investigaci%C3%B3n",
       "destination": "/investigacion/aincu",
       "permanent": true
     },
@@ -63,7 +64,7 @@
       "permanent": true
     },
     {
-      "source": "/copia-de-asesorías",
+      "source": "/copia-de-asesor%C3%ADas",
       "destination": "/que-hacemos/inclusion-educativa",
       "permanent": true
     },
@@ -93,7 +94,7 @@
       "permanent": true
     },
     {
-      "source": "/documentación",
+      "source": "/documentaci%C3%B3n",
       "destination": "/recursos",
       "permanent": true
     },
@@ -103,12 +104,12 @@
       "permanent": true
     },
     {
-      "source": "/comunicación-caa",
+      "source": "/comunicaci%C3%B3n-caa",
       "destination": "/recursos/comunicacion-caa",
       "permanent": true
     },
     {
-      "source": "/comunicación-pragmatica",
+      "source": "/comunicaci%C3%B3n-pragmatica",
       "destination": "/recursos/comunicacion-pragmatica",
       "permanent": true
     },
@@ -118,7 +119,7 @@
       "permanent": true
     },
     {
-      "source": "/material-didáctico",
+      "source": "/material-did%C3%A1ctico",
       "destination": "/recursos/material-didactico",
       "permanent": true
     },
@@ -153,37 +154,37 @@
       "permanent": true
     },
     {
-      "source": "/post/nace-el-centro-de-investigación-e-innovación-social-teapoyamos-ciis",
+      "source": "/post/nace-el-centro-de-investigaci%C3%B3n-e-innovaci%C3%B3n-social-teapoyamos-ciis",
       "destination": "/blog/nace-el-ciis",
       "permanent": true
     },
     {
-      "source": "/post/preguntas-frecuentes-guía",
+      "source": "/post/preguntas-frecuentes-gu%C3%ADa",
       "destination": "/blog/preguntas-frecuentes",
       "permanent": true
     },
     {
-      "source": "/post/protocolo-clínico-para-el-diagnóstico-tratamiento-y-ruta-de-atención-integral-de-niños-con-tea",
+      "source": "/post/protocolo-cl%C3%ADnico-para-el-diagn%C3%B3stico-tratamiento-y-ruta-de-atenci%C3%B3n-integral-de-ni%C3%B1os-con-tea",
       "destination": "/blog/protocolo-clinico-tea",
       "permanent": true
     },
     {
-      "source": "/post/leyes-artículos-y-decretos-de-educación-sauld-y-otros",
+      "source": "/post/leyes-art%C3%ADculos-y-decretos-de-educaci%C3%B3n-sauld-y-otros",
       "destination": "/blog/leyes-y-decretos",
       "permanent": true
     },
     {
-      "source": "/post/autorregulación-qué-hacer-para-sobrellevar-las-conductas-de-los-chicos",
+      "source": "/post/autorregulaci%C3%B3n-qu%C3%A9-hacer-para-sobrellevar-las-conductas-de-los-chicos",
       "destination": "/blog/autorregulacion",
       "permanent": true
     },
     {
-      "source": "/post/duelo-qué-hacer-cuando-recibes-el-diagnóstico-del-paciente-con-tea",
+      "source": "/post/duelo-qu%C3%A9-hacer-cuando-recibes-el-diagn%C3%B3stico-del-paciente-con-tea",
       "destination": "/blog/duelo-diagnostico",
       "permanent": true
     },
     {
-      "source": "/post/comunicación-alternativa-caa",
+      "source": "/post/comunicaci%C3%B3n-alternativa-caa",
       "destination": "/blog/comunicacion-alternativa-caa",
       "permanent": true
     }
