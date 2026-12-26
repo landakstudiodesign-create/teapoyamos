@@ -144,7 +144,7 @@ const lineItems = researchLines.map((l) => ({ title: l.name, text: l.text }));
   <section aria-labelledby="ci-b-que" class="mt-20 grid gap-10 lg:grid-cols-[1fr_1.3fr]">
     <div>
       <h2 id="ci-b-que" class="text-[clamp(1.6rem,3vw,2.2rem)]">{t.inBrief}</h2>
-      <p class="mt-4 leading-relaxed text-muted">{t.about[0]}</p>
+      {t.about.map((p) => <p class="mt-4 leading-relaxed text-muted">{p}</p>)}
       <p class="mt-4 leading-relaxed text-muted">{t.ethics}</p>
     </div>
     <div>

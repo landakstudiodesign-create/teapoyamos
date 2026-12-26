@@ -1,6 +1,6 @@
 ---
 import familiesPhoto from '../../assets/wix/inicio/hero-grupo-familias-pancarta-teapoyamos.jpeg';
-import { events, hasDetail } from '../../data/events';
+import { events } from '../../data/events';
 import { foundation } from '../../data/foundation';
 import { nav, site } from '../../data/site';
 import { getLang, localize } from '../../lib/i18n';
@@ -169,8 +169,7 @@ const en: typeof es = {
 
 const t = { es, en }[lang];
 
-const [lawEvent, ...otherEvents] = events[lang];
-const featuredEvents = [lawEvent, ...otherEvents.filter(hasDetail), otherEvents[2]];
+const featuredEvents = events[lang].filter((event) => event.featured);
 
 const resourceIcons: Record<string, IconName> = {
   '/recursos/comunicacion-caa': 'chat-circle-dots',

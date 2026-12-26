@@ -1,5 +1,5 @@
 ---
-import { eventHref, type FoundationEvent, hasDetail } from '../data/events';
+import { eventHref, eventMeta, type FoundationEvent, hasDetail } from '../data/events';
 import { getLang, localize, ui } from '../lib/i18n';
 import Icon from './Icon.astro';
 import Photo from './Photo.astro';
@@ -24,7 +24,7 @@ const lang = getLang(Astro.url);
           sizes="(min-width: 1024px) 30vw, (min-width: 768px) 50vw, 100vw"
         />
         <p class="num mt-5 text-sm text-muted">
-          {event.date} · {event.place}
+          {eventMeta(event)}
         </p>
         <Heading class="mt-2 text-xl leading-snug">
           {hasDetail(event) ? (

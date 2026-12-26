@@ -29,11 +29,14 @@ export interface EventDetail {
 }
 
 export interface FoundationEvent {
-  date: string;
+  /** Left out until the foundation confirms it. */
+  date?: string;
   place: string;
   title: string;
   summary: string;
   photo: EventPhoto;
+  /** Shown on the home page. */
+  featured?: boolean;
   /** Events with a detail get their own page; the rest only appear in the list. */
   detail?: EventDetail;
 }
@@ -42,12 +45,15 @@ export type DetailedEvent = FoundationEvent & { detail: EventDetail };
 
 export const hasDetail = (event: FoundationEvent): event is DetailedEvent => event.detail !== undefined;
 
+export const eventMeta = (event: FoundationEvent) => [event.date, event.place].filter(Boolean).join(' · ');
+
 export const eventHref = (event: FoundationEvent) =>
   `/investigacion/proyectos${event.detail ? `/${event.detail.slug}` : ''}`;
 
 export const events: Record<Lang, FoundationEvent[]> = {
   es: [
     {
+      featured: true,
       date: '15 de diciembre de 2026',
       place: 'Universidad Icesi, Cali',
       title: 'Mesas de trabajo sobre la Ley 2628 de 2026',
@@ -79,7 +85,7 @@ export const events: Record<Lang, FoundationEvent[]> = {
           },
           {
             title: 'Lo que viven las familias',
-            text: 'En la jornada presentamos una caracterización de 21 familias, hecha en diciembre de 2026.',
+            text: 'En la jornada presentamos datos de 21 familias de la red.',
             items: [
               { title: '19 de 21', text: 'hogares donde es la madre quien responde por el cuidado.' },
               { title: '10 de 21', text: 'familias que esperan más de tres meses por una terapia o una cita.' },
@@ -127,7 +133,6 @@ export const events: Record<Lang, FoundationEvent[]> = {
       photo: { src: aincuMeeting, alt: 'Siete integrantes del grupo AINCU sonríen alrededor de una mesa de madera.' },
     },
     {
-      date: 'Junio',
       place: 'Fundación TEApoyamos, Cali',
       title: 'Desayuno de familias',
       summary: 'Una mañana para encontrarnos y recordar que juntas formamos la red que nos sostiene.',
@@ -137,6 +142,7 @@ export const events: Record<Lang, FoundationEvent[]> = {
       },
     },
     {
+      featured: true,
       date: 'Octubre de 2025',
       place: 'Cali',
       title: 'Encuentro Saberes del cuidado',
@@ -159,6 +165,7 @@ export const events: Record<Lang, FoundationEvent[]> = {
       },
     },
     {
+      featured: true,
       date: 'Octubre a diciembre de 2024',
       place: 'Zona Franca del Cauca',
       title: 'Lab ZFC 4.0: aprender a trabajar en equipo jugando',
@@ -211,6 +218,7 @@ export const events: Record<Lang, FoundationEvent[]> = {
   ],
   en: [
     {
+      featured: true,
       date: 'December 15, 2026',
       place: 'Universidad Icesi, Cali',
       title: 'Working groups on Law 2628 of 2026',
@@ -239,7 +247,7 @@ export const events: Record<Lang, FoundationEvent[]> = {
           },
           {
             title: 'What families live through',
-            text: 'At the meeting we presented a profile of 21 families, carried out in December 2026.',
+            text: 'At the meeting we presented data from 21 families in our network.',
             items: [
               { title: '19 of 21', text: 'homes where the mother is the one responsible for care.' },
               { title: '10 of 21', text: 'families who wait more than three months for a therapy or an appointment.' },
@@ -290,13 +298,13 @@ export const events: Record<Lang, FoundationEvent[]> = {
       photo: { src: aincuMeeting, alt: 'Seven members of the AINCU group smile around a wooden table.' },
     },
     {
-      date: 'June',
       place: 'TEApoyamos Foundation, Cali',
       title: 'Family breakfast',
       summary: 'A morning to meet and remember that together we are the network that holds us up.',
       photo: { src: familyBreakfast, alt: 'Families and the TEApoyamos team stand next to the foundation’s banner.' },
     },
     {
+      featured: true,
       date: 'October 2025',
       place: 'Cali',
       title: 'Knowledge from caregiving',
@@ -315,6 +323,7 @@ export const events: Record<Lang, FoundationEvent[]> = {
       photo: { src: usbTalk, alt: 'A speaker with a microphone on an auditorium stage, next to the event screen.' },
     },
     {
+      featured: true,
       date: 'October to December 2024',
       place: 'Zona Franca del Cauca',
       title: 'Lab ZFC 4.0: learning teamwork through play',

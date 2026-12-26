@@ -13,8 +13,8 @@ import Icon from '../Icon.astro';
 
 const lang = getLang(Astro.url);
 const t = {
-  es: { label: 'Aliados', all: 'Ver todos los aliados' },
-  en: { label: 'Partners', all: 'See all partners' },
+  es: { label: 'Aliados', all: 'Ver todos los aliados', pause: 'Pausar movimiento', play: 'Reanudar movimiento' },
+  en: { label: 'Partners', all: 'See all partners', pause: 'Pause motion', play: 'Resume motion' },
 }[lang];
 const page = localize('/quienes-somos/aliados', lang);
 
@@ -31,9 +31,19 @@ const initials = (short: string) => short.replace(/[^A-ZÁÉÍÓÚÑ]/g, '').sli
 const list = allies(lang);
 ---
 
-<a href={page} class="mt-8 inline-flex items-center gap-2 font-semibold text-primary">
-  {t.all} <Icon name="arrow-right" class="size-4" />
-</a>
+<div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
+  <a href={page} class="inline-flex items-center gap-2 font-semibold text-primary">
+    {t.all} <Icon name="arrow-right" class="size-4" />
+  </a>
+  <button
+    type="button"
+    data-marquee-toggle
+    data-play={t.play}
+    class="marquee-toggle min-h-11 cursor-pointer items-center rounded-theme border border-line-strong px-4 text-sm font-semibold hover:border-primary hover:text-primary"
+  >
+    {t.pause}
+  </button>
+</div>
 <div class="marquee mt-4">
   <div class="marquee-track">
     {
@@ -70,3 +80,15 @@ const list = allies(lang);
     }
   </div>
 </div>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-marquee-toggle]');
+  const marquee = document.querySelector('.marquee');
+
+  button?.addEventListener('click', () => {
+    marquee?.toggleAttribute('data-paused');
+    const { play = '' } = button.dataset;
+    button.dataset.play = button.textContent?.trim();
+    button.textContent = play;
+  });
+</script>

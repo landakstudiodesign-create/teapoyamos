@@ -34,7 +34,12 @@ const alternates = [
         const root = document.documentElement;
         const params = new URLSearchParams(location.search);
         try {
-          if (params.has('calma')) localStorage.setItem('calma', params.get('calma') === '1' ? '1' : '0');
+          if (params.has('calma')) {
+            localStorage.setItem('calma', params.get('calma') === '1' ? '1' : '0');
+            params.delete('calma');
+            const query = params.toString();
+            history.replaceState(null, '', location.pathname + (query ? `?${query}` : '') + location.hash);
+          }
           if (localStorage.getItem('calma') === '1') root.dataset.calm = 'on';
         } catch {}
 

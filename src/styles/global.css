@@ -377,6 +377,11 @@ a {
     display: none;
   }
 
+  /* Only offered while the logos actually move. */
+  .marquee-toggle {
+    display: none;
+  }
+
   .marquee-track,
   .marquee-list {
     display: flex;
@@ -409,6 +414,14 @@ a {
 
     html:not([data-calm="on"]) .marquee-track {
       animation: marquee 45s linear infinite;
+    }
+
+    html:not([data-calm="on"]) .marquee[data-paused] .marquee-track {
+      animation-play-state: paused;
+    }
+
+    html:not([data-calm="on"]) .marquee-toggle {
+      display: inline-flex;
     }
 
     .action-card .action-arrow,

@@ -1,6 +1,6 @@
 ---
 import Photo from '../../../../components/Photo.astro';
-import { type DetailedEvent, events, hasDetail } from '../../../../data/events';
+import { type DetailedEvent, eventMeta, events, hasDetail } from '../../../../data/events';
 import Page from '../../../../layouts/Page.astro';
 
 export function getStaticPaths() {
@@ -21,7 +21,7 @@ const { sections, gallery } = event.detail;
 ---
 
 <Page title={event.title} lead={event.summary} area="investigacion" section="/investigacion">
-  <p class="num font-semibold text-primary">{event.date} · {event.place}</p>
+  <p class="num font-semibold text-primary">{eventMeta(event)}</p>
   <Photo src={event.photo.src} alt={event.photo.alt} class="mt-6 aspect-[16/9]" sizes="(min-width: 1280px) 1200px, 100vw" />
 
   <div class="mt-14 grid gap-14">
