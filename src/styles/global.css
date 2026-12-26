@@ -436,32 +436,6 @@ a {
     color: var(--t-ink);
   }
 
-  .rail {
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: 1rem;
-    scrollbar-width: thin;
-  }
-
-  .rail > li {
-    scroll-snap-align: start;
-  }
-
-  .rail-btn {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border: 1px solid var(--t-line-strong);
-    border-radius: 999px;
-    color: var(--t-ink);
-    cursor: pointer;
-  }
-
-  .rail-btn:hover {
-    border-color: var(--t-primary);
-    color: var(--t-primary);
-  }
-
   /* Ally logos: two identical lists slide left forever; the second copy is hidden from assistive tech. */
   .marquee {
     overflow-x: auto;

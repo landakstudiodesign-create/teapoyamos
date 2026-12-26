@@ -32,7 +32,7 @@ export const options: Record<Lang, SiteOption[]> = {
       audience: 'Familias y cuidadores, muchas veces desde el celular y justo después de un diagnóstico.',
       navigation: 'Cuatro tarjetas de perfil y pasos numerados.',
       reading: 'Por tarea: “qué hago ahora”.',
-      motion: 'Tarjetas que se elevan al pasar el cursor y un carril de recursos que se desliza a mano, nunca solo.',
+      motion: 'Tarjetas que se elevan suavemente al pasar el cursor. Nada se mueve solo.',
     },
     {
       id: 'c',
@@ -64,7 +64,7 @@ export const options: Record<Lang, SiteOption[]> = {
       audience: 'Families and caregivers, often on a phone and right after a diagnosis.',
       navigation: 'Four profile cards and numbered steps.',
       reading: 'By task: “what do I do now”.',
-      motion: 'Cards that lift on hover and a resource rail you slide by hand, never on its own.',
+      motion: 'Cards that lift gently on hover. Nothing moves on its own.',
     },
     {
       id: 'c',

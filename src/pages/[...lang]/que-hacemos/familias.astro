@@ -1,6 +1,7 @@
 ---
 export { getStaticPaths } from '../../../lib/i18n';
 
+import supportPhoto from '../../../assets/events/support-from-behind.jpg';
 import familiesPhoto from '../../../assets/wix/inicio/hero-grupo-familias-pancarta-teapoyamos.jpeg';
 import Icon from '../../../components/Icon.astro';
 import Accordion from '../../../components/options/Accordion.astro';
@@ -21,6 +22,7 @@ const es = {
   lead: 'Orientación sobre derechos, acompañamiento en el PIAR y mediación con el colegio, para personas autistas y con otras condiciones del neurodesarrollo y sus familias, a lo largo de toda la vida.',
   photoAlt:
     'Familias, niñas, niños y equipo de TEApoyamos al aire libre con la pancarta Fundación TEApoyamos, Proyectos de vida para la neurodiversidad.',
+  supportPhotoAlt: 'Una terapeuta acompaña a un niño sentado en una colchoneta de colores; ambos de espaldas.',
   support: [
     {
       title: 'Red de apoyo',
@@ -68,6 +70,7 @@ const en: typeof es = {
   lead: 'Guidance on rights, support with the PIAR and mediation with the school, for autistic people, people with other neurodevelopmental conditions and their families, at every stage of life.',
   photoAlt:
     'Families, children and the TEApoyamos team outdoors with the banner “Fundación TEApoyamos, Proyectos de vida para la neurodiversidad” (life projects for neurodiversity).',
+  supportPhotoAlt: 'A therapist sits with a child on a colorful mat; both are seen from behind.',
   support: [
     {
       title: 'Support network',
@@ -200,6 +203,7 @@ const legalItems = legalFramework.map((l) => ({ title: l.name, text: l.text }));
       </div>
 
       <aside class="rounded-theme-lg bg-surface p-7 lg:sticky lg:top-28" aria-labelledby="fa-b-ayuda">
+        <Photo src={supportPhoto} alt={t.supportPhotoAlt} class="mb-6 aspect-[3/2]" sizes="(min-width: 1024px) 30vw, 100vw" />
         <span class="tile-icon"><Icon name="whatsapp-logo" class="size-6" /></span>
         <h2 id="fa-b-ayuda" class="mt-5 text-2xl">{t.helpTitle}</h2>
         <p class="mt-2 text-muted">{t.helpText}</p>

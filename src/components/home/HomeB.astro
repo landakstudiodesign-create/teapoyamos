@@ -1,13 +1,14 @@
 ---
 import familiesPhoto from '../../assets/wix/inicio/hero-grupo-familias-pancarta-teapoyamos.jpeg';
+import { events, hasDetail } from '../../data/events';
 import { foundation } from '../../data/foundation';
 import { nav, site } from '../../data/site';
 import { getLang, localize } from '../../lib/i18n';
 import type { IconName } from '../../lib/icons';
+import EventCards from '../EventCards.astro';
 import Icon from '../Icon.astro';
 import ActionCards from '../options/ActionCards.astro';
 import Photo from '../Photo.astro';
-import RailButtons from '../RailButtons.astro';
 import BlogTeasers from './BlogTeasers.astro';
 
 const lang = getLang(Astro.url);
@@ -51,7 +52,7 @@ const es = {
   steps: [
     {
       title: 'Conoce tus derechos',
-      text: 'La Ley 1618 de 2013 y el Decreto 1421 de 2017 garantizan la educación inclusiva y los ajustes razonables del PIAR.',
+      text: 'La Ley 2628 de 2026 es la primera ley nacional sobre autismo. La Ley 1618 de 2013 y el Decreto 1421 de 2017 garantizan la educación inclusiva y el PIAR.',
       href: '/que-hacemos/inclusion-educativa',
       cta: 'Marco legal',
     },
@@ -69,9 +70,10 @@ const es = {
     },
   ],
   resourcesTitle: 'Recursos para el día a día',
-  resourcesLead: 'Gratuitos. Desliza para ver más.',
-  prevResources: 'Recursos anteriores',
-  nextResources: 'Más recursos',
+  resourcesLead: 'Gratuitos, para usar en casa o en el colegio.',
+  eventsTitle: 'Lo que hemos hecho',
+  eventsLead: 'Encuentros y programas con familias, universidades y entidades de la región.',
+  eventsCta: 'Ver todos los eventos',
   allResources: 'Todos los recursos',
   researchTitle: 'También investigamos',
   researchText:
@@ -124,7 +126,7 @@ const en: typeof es = {
   steps: [
     {
       title: 'Know your rights',
-      text: 'In Colombia, Law 1618 of 2013 and Decree 1421 of 2017 guarantee inclusive education and the reasonable adjustments in the PIAR.',
+      text: 'Law 2628 of 2026 is Colombia’s first national law on autism. Law 1618 of 2013 and Decree 1421 of 2017 guarantee inclusive education and the PIAR.',
       href: '/que-hacemos/inclusion-educativa',
       cta: 'Legal framework',
     },
@@ -142,9 +144,10 @@ const en: typeof es = {
     },
   ],
   resourcesTitle: 'Resources for everyday life',
-  resourcesLead: 'Free. Scroll to see more.',
-  prevResources: 'Previous resources',
-  nextResources: 'More resources',
+  resourcesLead: 'Free, to use at home or at school.',
+  eventsTitle: 'What we have done',
+  eventsLead: 'Meetings and programs with families, universities and organizations in the region.',
+  eventsCta: 'See all events',
   allResources: 'All resources',
   researchTitle: 'We also do research',
   researchText:
@@ -162,6 +165,9 @@ const en: typeof es = {
 };
 
 const t = { es, en }[lang];
+
+const [lawEvent, ...otherEvents] = events[lang];
+const featuredEvents = [lawEvent, ...otherEvents.filter(hasDetail), otherEvents[2]];
 
 const resourceIcons: Record<string, IconName> = {
   '/recursos/comunicacion-caa': 'chat-circle-dots',
@@ -216,39 +222,47 @@ const resources = (nav[lang].find((n) => n.href === '/recursos')?.children ?? []
     </div>
   </section>
 
-  <section aria-labelledby="b-recursos" class="py-20">
-    <div class="mx-auto flex max-w-content flex-wrap items-end justify-between gap-4 px-4 sm:px-6">
-      <div>
-        <h2 id="b-recursos" class="text-[clamp(1.8rem,3.4vw,2.5rem)]">{t.resourcesTitle}</h2>
-        <p class="mt-2 text-muted">{t.resourcesLead}</p>
-      </div>
-      <RailButtons target="b-rail" prev={t.prevResources} next={t.nextResources} />
-    </div>
-    <ul id="b-rail" class="rail mx-auto mt-8 flex max-w-content gap-4 overflow-x-auto px-4 pb-4 sm:px-6">
+  <section aria-labelledby="b-recursos" class="mx-auto max-w-content px-4 py-20 sm:px-6">
+    <h2 id="b-recursos" class="text-[clamp(1.8rem,3.4vw,2.5rem)]">{t.resourcesTitle}</h2>
+    <p class="mt-2 text-muted">{t.resourcesLead}</p>
+    <ul class="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
       {
         resources.map((r) => (
-          <li class="w-[16rem] shrink-0">
+          <li>
             <a
               href={localize(r.href, lang)}
-              class="action-card flex h-full flex-col gap-4 rounded-theme-lg border border-line bg-bg p-6 text-ink no-underline"
+              class="action-card flex h-full flex-col gap-4 rounded-theme-lg border border-line bg-bg p-4 text-ink no-underline sm:p-6"
             >
               <span class="grid size-11 place-items-center rounded-full bg-soft text-primary">
                 <Icon name={resourceIcons[r.href] ?? 'book-open-text'} class="size-6" />
               </span>
-              <span class="text-lg font-bold">{r.label}</span>
+              <span class="font-bold sm:text-lg">{r.label}</span>
             </a>
           </li>
         ))
       }
-      <li class="w-[16rem] shrink-0">
+      <li>
         <a
           href={localize('/recursos', lang)}
-          class="flex h-full items-center justify-center gap-2 rounded-theme-lg border border-dashed border-line-strong p-6 font-semibold text-primary no-underline"
+          class="flex h-full items-center justify-center gap-2 rounded-theme-lg border border-dashed border-line-strong p-4 font-semibold text-primary no-underline sm:p-6"
         >
-          {t.allResources} <Icon name="arrow-right" />
+          {t.allResources} <Icon name="arrow-right" class="size-5 shrink-0" />
         </a>
       </li>
     </ul>
+  </section>
+
+  <section aria-labelledby="b-eventos" class="mx-auto max-w-content px-4 pb-20 sm:px-6">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 id="b-eventos" class="text-[clamp(1.8rem,3.4vw,2.5rem)]">{t.eventsTitle}</h2>
+        <p class="mt-2 text-muted">{t.eventsLead}</p>
+      </div>
+      <a href={localize('/investigacion/proyectos', lang)} class="inline-flex items-center gap-2 font-semibold text-primary">
+        {t.eventsCta} <Icon name="arrow-right" />
+      </a>
+    </div>
+    <EventCards items={featuredEvents} />
   </section>
 
   <section aria-labelledby="b-ciis" class="bg-deep text-white">

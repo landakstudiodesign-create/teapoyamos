@@ -103,7 +103,7 @@ const es = {
     },
     {
       year: '2026',
-      text: 'Creación del Centro de Investigación e Innovación Social (CIIS). Artículo para revista indexada Q2 con la U. Icesi y la U. del Cauca. Desde agosto, estudio propio de caracterización de las familias de la red.',
+      text: 'Creación del Centro de Investigación e Innovación Social (CIIS). Artículo para revista indexada Q2 con la U. Icesi y la U. del Cauca. Desde agosto, estudio propio de caracterización de las familias de la red. En diciembre, mesas de trabajo sobre la Ley 2628 en la U. Icesi.',
     },
     {
       year: '2032',
@@ -129,7 +129,10 @@ const es = {
   legalFramework: [
     { name: 'Ley Estatutaria 1618 de 2013', text: 'Derechos de las personas con discapacidad.' },
     { name: 'Decreto 1421 de 2017', text: 'Educación inclusiva y Plan Individual de Ajustes Razonables (PIAR).' },
-    { name: 'Ley 2628 de 2026', text: 'Amplía el marco de atención al autismo.' },
+    {
+      name: 'Ley 2628 de 2026',
+      text: 'Primera ley nacional de atención integral al autismo y los trastornos del neurodesarrollo. Ordena crear políticas públicas en cada territorio.',
+    },
   ],
 
   facts: [
@@ -245,7 +248,7 @@ const en: Foundation = {
     },
     {
       year: '2026',
-      text: 'The Center for Social Research and Innovation (CIIS) is created. An article for a Q2 indexed journal with U. Icesi and U. del Cauca. Since August, our own study describing the families in the network.',
+      text: 'The Center for Social Research and Innovation (CIIS) is created. An article for a Q2 indexed journal with U. Icesi and U. del Cauca. Since August, our own study describing the families in the network. In December, working groups on Law 2628 at U. Icesi.',
     },
     {
       year: '2032',
@@ -271,7 +274,10 @@ const en: Foundation = {
   legalFramework: [
     { name: 'Statutory Law 1618 of 2013', text: 'Rights of people with disabilities.' },
     { name: 'Decree 1421 of 2017', text: 'Inclusive education and the Individual Reasonable Adjustments Plan (PIAR).' },
-    { name: 'Law 2628 of 2026', text: 'Expands the framework for autism care.' },
+    {
+      name: 'Law 2628 of 2026',
+      text: 'Colombia’s first national law on comprehensive care for autism and neurodevelopmental conditions. It requires each territory to create its own public policy.',
+    },
   ],
 
   facts: [

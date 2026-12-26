@@ -1,0 +1,60 @@
+---
+import Photo from '../../../../components/Photo.astro';
+import { type DetailedEvent, events, hasDetail } from '../../../../data/events';
+import Page from '../../../../layouts/Page.astro';
+
+export function getStaticPaths() {
+  const toPaths = (lang: 'es' | 'en') =>
+    events[lang].filter(hasDetail).map((event) => ({
+      params: { lang: lang === 'en' ? 'en' : undefined, slug: event.detail.slug },
+      props: { event },
+    }));
+  return [...toPaths('es'), ...toPaths('en')];
+}
+
+interface Props {
+  event: DetailedEvent;
+}
+
+const { event } = Astro.props;
+const { sections, gallery } = event.detail;
+---
+
+<Page title={event.title} lead={event.summary} area="investigacion" section="/investigacion">
+  <p class="num font-semibold text-primary">{event.date} · {event.place}</p>
+  <Photo src={event.photo.src} alt={event.photo.alt} class="mt-6 aspect-[16/9]" sizes="(min-width: 1280px) 1200px, 100vw" />
+
+  <div class="mt-14 grid gap-14">
+    {
+      sections.map((section) => (
+        <section>
+          <h2 class="text-[clamp(1.6rem,3vw,2.2rem)]">{section.title}</h2>
+          {section.text && <p class="mt-4 max-w-[68ch] text-lg leading-relaxed text-muted">{section.text}</p>}
+          {section.items && (
+            <ul class:list={['mt-6 grid gap-4 sm:grid-cols-2', section.items.length === 3 && 'lg:grid-cols-3']}>
+              {section.items.map((item) => (
+                <li class="rounded-theme-lg bg-surface p-6">
+                  <strong class="num block text-xl">{item.title}</strong>
+                  <span class="mt-2 block leading-relaxed text-muted">{item.text}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {section.note && <p class="mt-4 max-w-[68ch] text-muted">{section.note}</p>}
+        </section>
+      ))
+    }
+  </div>
+
+  <div class="mt-14 grid gap-4 sm:grid-cols-2">
+    {
+      gallery.map((photo) => (
+        <Photo
+          src={photo.src}
+          alt={photo.alt}
+          class={photo.src.height > photo.src.width ? 'aspect-[3/4]' : 'aspect-[4/3]'}
+        />
+      ))
+    }
+  </div>
+</Page>

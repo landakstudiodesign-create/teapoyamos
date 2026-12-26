@@ -2,9 +2,9 @@
 export { getStaticPaths } from '../../../lib/i18n';
 
 import { Image } from 'astro:assets';
-import auditorium from '../../../assets/wix/investigacion/grupo-auditorio-chatgpt.png';
-import auditoriumIcesi from '../../../assets/wix/investigacion/grupo-auditorio-icesi-chatgpt.png';
-import professionals from '../../../assets/wix/investigacion/grupo-profesionales-chatgpt.png';
+import aincuMeeting from '../../../assets/events/aincu-meeting.jpg';
+import lawTable from '../../../assets/events/law-2628-table.jpg';
+import lawTalk from '../../../assets/events/law-2628-talk.jpg';
 import meeting from '../../../assets/wix/investigacion/grupo-reunion-image6.png';
 import Icon from '../../../components/Icon.astro';
 import Accordion from '../../../components/options/Accordion.astro';
@@ -24,9 +24,9 @@ const es = {
   lead: 'Impulsamos investigación e innovación social en autismo, neurodiversidad, comunicación aumentativa y alternativa, e inclusión educativa y laboral, en alianza con universidades y organismos de cooperación, para generar conocimiento que mejore la calidad de vida de las personas con autismo y sus familias.',
   galleryAlts: [
     'Reunión de trabajo: adultos sentados y de pie en un salón.',
-    'Grupo numeroso en un auditorio con banderas y una pantalla de proyección.',
-    'Grupo grande sobre el escenario de un auditorio de la Universidad Icesi.',
-    'Grupo de profesionales en un espacio interior; una persona en silla de ruedas.',
+    'Una persona expone junto a la pantalla en las mesas sobre la Ley 2628.',
+    'Participantes de las mesas sobre la Ley 2628 conversan alrededor de una mesa.',
+    'Integrantes del grupo AINCU sonríen alrededor de una mesa de madera.',
   ],
   about: [
     'El Centro de Investigación e Innovación Social TEApoyamos (CIIS) es el órgano permanente de la Fundación encargado de planear, ejecutar y articular las actividades de investigación científica, desarrollo tecnológico, innovación, transferencia y apropiación social del conocimiento.',
@@ -61,8 +61,8 @@ const es = {
       cta: 'Ver la producción',
     },
     {
-      title: 'Proyectos',
-      text: 'El registro de proyectos de la fundación.',
+      title: 'Proyectos y eventos',
+      text: 'Encuentros y programas de la fundación, con fotos.',
       href: '/investigacion/proyectos',
       icon: 'calendar-blank',
       cta: 'Ver proyectos',
@@ -77,7 +77,6 @@ const es = {
   chPartners: 'Alianzas',
   workWithUs: 'Trabaja con nosotros',
   moreAincu: 'Más sobre el grupo AINCU',
-  aiGenerated: 'Generada con IA',
   proposePartner: 'Proponer una alianza',
   seeProduction: 'Ver producción',
   lookingFor: '¿Qué buscas?',
@@ -92,9 +91,9 @@ const en: typeof es = {
   lead: 'We promote research and social innovation in autism, neurodiversity, augmentative and alternative communication (AAC), and inclusion in education and work. We partner with universities and international cooperation agencies to create knowledge that improves the quality of life of autistic people and their families.',
   galleryAlts: [
     'A work meeting: adults sitting and standing in a room.',
-    'A large group in an auditorium with flags and a projection screen.',
-    'A large group on the stage of an auditorium at Universidad Icesi.',
-    'A group of professionals in an indoor space; one person is in a wheelchair.',
+    'A person presents next to the screen at the Law 2628 working groups.',
+    'Participants in the Law 2628 working groups talk around a table.',
+    'Members of the AINCU group smile around a wooden table.',
   ],
   about: [
     'The TEApoyamos Center for Research and Social Innovation (CIIS) is the Foundation’s permanent body for planning, carrying out and coordinating scientific research, technological development, innovation, knowledge transfer and the social uptake of knowledge.',
@@ -129,8 +128,8 @@ const en: typeof es = {
       cta: 'See our output',
     },
     {
-      title: 'Projects',
-      text: 'The foundation’s record of projects.',
+      title: 'Projects and events',
+      text: 'The foundation’s meetings and programs, with photos.',
       href: '/investigacion/proyectos',
       icon: 'calendar-blank',
       cta: 'See projects',
@@ -145,7 +144,6 @@ const en: typeof es = {
   chPartners: 'Partnerships',
   workWithUs: 'Work with us',
   moreAincu: 'More about the AINCU group',
-  aiGenerated: 'AI-generated',
   proposePartner: 'Propose a partnership',
   seeProduction: 'See our output',
   lookingFor: 'What are you looking for?',
@@ -158,10 +156,10 @@ const en: typeof es = {
 const t = { es, en }[lang];
 
 const gallery = [
-  { src: meeting, alt: t.galleryAlts[0], ai: false },
-  { src: auditorium, alt: t.galleryAlts[1], ai: true },
-  { src: auditoriumIcesi, alt: t.galleryAlts[2], ai: true },
-  { src: professionals, alt: t.galleryAlts[3], ai: true },
+  { src: meeting, alt: t.galleryAlts[0] },
+  { src: lawTalk, alt: t.galleryAlts[1] },
+  { src: lawTable, alt: t.galleryAlts[2] },
+  { src: aincuMeeting, alt: t.galleryAlts[3] },
 ];
 const lineItems = researchLines.map((l) => ({ title: l.name, text: l.text }));
 ---
@@ -210,11 +208,6 @@ const lineItems = researchLines.map((l) => ({ title: l.name, text: l.text }));
             gallery.map((g) => (
               <figure class="relative overflow-hidden rounded-theme-lg bg-soft">
                 <Image src={g.src} alt={g.alt} widths={[400, 700]} sizes="(min-width: 1024px) 30vw, 50vw" class="aspect-[4/3] size-full object-cover" />
-                {g.ai && (
-                  <figcaption class="absolute right-2 bottom-2 rounded-theme bg-ink/80 px-2 py-1 text-xs text-bg">
-                    {t.aiGenerated}
-                  </figcaption>
-                )}
               </figure>
             ))
           }
@@ -251,11 +244,6 @@ const lineItems = researchLines.map((l) => ({ title: l.name, text: l.text }));
         gallery.map((g) => (
           <figure class="reveal relative overflow-hidden rounded-theme-lg bg-soft">
             <Image src={g.src} alt={g.alt} widths={[400, 700]} sizes="(min-width: 1024px) 25vw, 50vw" class="aspect-[4/3] size-full object-cover" />
-            {g.ai && (
-              <figcaption class="absolute right-2 bottom-2 rounded-theme bg-ink/80 px-2 py-1 text-xs text-bg">
-                {t.aiGenerated}
-              </figcaption>
-            )}
           </figure>
         ))
       }
@@ -306,9 +294,6 @@ const lineItems = researchLines.map((l) => ({ title: l.name, text: l.text }));
         gallery.slice(1).map((g) => (
           <li class="tile tile-media relative reveal">
             <Image src={g.src} alt={g.alt} widths={[400, 700]} sizes="(min-width: 1024px) 25vw, 50vw" class="size-full min-h-44 object-cover" />
-            {g.ai && (
-              <span class="absolute right-2 bottom-2 rounded-theme bg-ink/80 px-2 py-1 text-xs text-bg">{t.aiGenerated}</span>
-            )}
           </li>
         ))
       }

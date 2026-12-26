@@ -9,10 +9,10 @@ interface Props {
 const { class: className } = Astro.props;
 ---
 
-<a href={localize('/', getLang(Astro.url))} class:list={['logo inline-flex items-center gap-2.5 no-underline', className]}>
-  <Butterfly class="h-10 w-11 shrink-0" />
+<a href={localize('/', getLang(Astro.url))} class:list={['logo inline-flex items-center gap-2 no-underline sm:gap-2.5', className]}>
+  <Butterfly class="h-8 w-9 shrink-0 sm:h-10 sm:w-11" />
   <span class="flex flex-col leading-none">
-    <span class="logo-word text-[1.45rem]">TEApoyamos</span>{" "}
+    <span class="logo-word text-[1.2rem] sm:text-[1.45rem]">TEApoyamos</span>{" "}
     <span class="logo-sub mt-1 text-[0.68rem] tracking-[0.08em] uppercase">Fundación</span>
   </span>
 </a>

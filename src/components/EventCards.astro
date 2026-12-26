@@ -1,0 +1,50 @@
+---
+import { eventHref, type FoundationEvent, hasDetail } from '../data/events';
+import { getLang, localize, ui } from '../lib/i18n';
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+
+interface Props {
+  items: FoundationEvent[];
+  heading?: 'h2' | 'h3';
+}
+
+const { items, heading: Heading = 'h3' } = Astro.props;
+const lang = getLang(Astro.url);
+---
+
+<ul class="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+  {
+    items.map((event) => (
+      <li class="group relative flex flex-col">
+        <Photo
+          src={event.photo.src}
+          alt={event.photo.alt}
+          class="aspect-[4/3]"
+          sizes="(min-width: 1024px) 30vw, (min-width: 768px) 50vw, 100vw"
+        />
+        <p class="num mt-5 text-sm text-muted">
+          {event.date} · {event.place}
+        </p>
+        <Heading class="mt-2 text-xl leading-snug">
+          {hasDetail(event) ? (
+            <a
+              href={localize(eventHref(event), lang)}
+              class="text-ink no-underline after:absolute after:inset-0 group-hover:underline"
+            >
+              {event.title}
+            </a>
+          ) : (
+            event.title
+          )}
+        </Heading>
+        <p class="mt-2 leading-relaxed text-muted">{event.summary}</p>
+        {hasDetail(event) && (
+          <span aria-hidden="true" class="mt-4 inline-flex items-center gap-2 font-semibold text-primary">
+            {ui[lang].readMore} <Icon name="arrow-right" />
+          </span>
+        )}
+      </li>
+    ))
+  }
+</ul>

@@ -13,7 +13,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
 ---
 
 <header class="site-header sticky top-0 z-30 border-b border-line bg-bg/95 backdrop-blur-sm">
-  <div class="mx-auto flex max-w-content items-center gap-4 xl:gap-6 px-4 py-3 sm:px-6">
+  <div class="mx-auto flex max-w-content items-center gap-1 px-3 sm:gap-4 xl:gap-6 py-3 sm:px-6">
     <Logo />
     <nav aria-label={t.mainNav} class="ml-auto hidden xl:block">
       <ul class="flex items-center gap-1">
@@ -33,7 +33,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
       </ul>
     </nav>
     <nav aria-label={t.language} class="ml-auto flex items-center gap-1.5 xl:ml-0">
-      <Icon name="globe" class="size-5 text-muted" />
+      <Icon name="globe" class="size-5 text-muted max-sm:hidden" />
       <ul class="flex rounded-full border border-line-strong p-0.5 text-sm font-bold">
         {
           langs.map((code) => (
@@ -45,7 +45,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
                 title={langNames[code]}
                 aria-current={code === lang ? 'true' : undefined}
                 data-set-lang={code}
-                class="grid h-9 min-w-11 place-items-center rounded-full px-2.5 uppercase text-muted no-underline hover:not-aria-[current=true]:text-primary aria-[current=true]:bg-primary aria-[current=true]:text-on-primary"
+                class="grid h-9 min-w-9 place-items-center rounded-full px-1.5 sm:min-w-11 sm:px-2.5 uppercase text-muted no-underline hover:not-aria-[current=true]:text-primary aria-[current=true]:bg-primary aria-[current=true]:text-on-primary"
               >
                 <span aria-hidden="true">{code}</span>
                 <span class="sr-only">{langNames[code]}</span>

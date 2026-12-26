@@ -12,7 +12,7 @@ interface Props {
 
 const { title, lead } = Astro.props;
 const lang = getLang(Astro.url);
-const links = nav[lang];
+const links = nav[lang].flatMap((link) => [link, ...(link.children ?? [])]);
 const path = stripLang(Astro.url.pathname.replace(/\/$/, ''));
 const segments = path.split('/').filter(Boolean);
 const crumbs = [

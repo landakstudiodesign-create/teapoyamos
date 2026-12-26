@@ -59,7 +59,7 @@ export const nav: Record<Lang, NavLink[]> = {
         { label: 'CIIS', href: '/investigacion' },
         { label: 'Grupo AINCU', href: '/investigacion/aincu' },
         { label: 'Producción y participaciones', href: '/investigacion/produccion' },
-        { label: 'Proyectos', href: '/investigacion/proyectos' },
+        { label: 'Proyectos y eventos', href: '/investigacion/proyectos' },
       ],
     },
     {
@@ -108,7 +108,7 @@ export const nav: Record<Lang, NavLink[]> = {
         { label: 'CIIS', href: '/investigacion' },
         { label: 'Grupo AINCU', href: '/investigacion/aincu' },
         { label: 'Publications and talks', href: '/investigacion/produccion' },
-        { label: 'Projects', href: '/investigacion/proyectos' },
+        { label: 'Projects and events', href: '/investigacion/proyectos' },
       ],
     },
     {
