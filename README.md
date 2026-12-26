@@ -37,6 +37,13 @@ archivo de `src/pages/[...lang]/`.
   hay español ni inglés) y redirige. Al usar el selector del encabezado la elección se guarda en `localStorage`
   (`lang`) y manda sobre el navegador. Los bots no se redirigen.
 
+## SEO
+
+- Títulos y descripciones para buscadores: `src/data/seo.ts` (por idioma y ruta). Si una ruta no está, usa los de la página.
+- `sitemap-index.xml`, `robots.txt`, canonical y Schema.org se generan en el build con el dominio de producción de Vercel.
+- En `vercel.json`, las rutas con tildes van codificadas (`%C3%B3`); con la letra sin codificar Vercel responde 404.
+- Al lanzar: quitar `noindex` de `src/layouts/Layout.astro` y el encabezado `X-Robots-Tag` de `vercel.json`.
+
 ## Contenido
 
 - Datos estructurados: `src/data/` (fundación, equipo, aliados, producción, recursos).

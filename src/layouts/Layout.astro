@@ -4,18 +4,25 @@ import FloatingActions from '../components/FloatingActions.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import ThemeBar from '../components/ThemeBar.astro';
+import { seo } from '../data/seo';
 import { site, siteText } from '../data/site';
-import { getLang, switchLang, ui } from '../lib/i18n';
+import { getLang, stripLang, switchLang, ui } from '../lib/i18n';
 import '../styles/global.css';
 
 interface Props {
   title?: string;
   description?: string;
+  schema?: Record<string, unknown>;
 }
 
 const lang = getLang(Astro.url);
 const t = ui[lang];
-const { title, description = siteText[lang].description } = Astro.props;
+const { schema } = Astro.props;
+const isNotFound = Astro.url.pathname.startsWith('/404');
+const override = seo[lang][stripLang(Astro.url.pathname)];
+const title = override?.title ?? Astro.props.title;
+const description = override?.description ?? Astro.props.description ?? siteText[lang].description;
+const canonical = new URL(Astro.url.pathname, Astro.site);
 const fullTitle = title ? `${title} · ${site.name}` : siteText[lang].title;
 const alternates = [
   { hreflang: 'es', href: new URL(switchLang(Astro.url.pathname, 'es'), Astro.site) },
@@ -66,11 +73,29 @@ const alternates = [
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
-    <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
+    {
+      !isNotFound && (
+        <>
+          <link rel="canonical" href={canonical} />
+          {alternates.map((a) => (
+            <link rel="alternate" hreflang={a.hreflang} href={a.href} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
+        </>
+      )
+    }
+    {
+      schema && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify({ '@context': 'https://schema.org', ...schema }).replace(/</g, '\\u003c')}
+        />
+      )
+    }
     <meta property="og:locale" content={lang === 'es' ? 'es_CO' : 'en_US'} />
     <meta property="og:site_name" content="Fundación TEApoyamos" />
-    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL('/og.jpg?v=3', Astro.site)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
