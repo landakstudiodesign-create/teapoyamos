@@ -86,22 +86,9 @@
  * Motion is progressive: the visible state is the base state. Effects run only when the browser supports
  * scroll timelines, the user has not asked for reduced motion and calm mode is off.
  */
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-}
-
 @keyframes marquee {
   to {
     transform: translateX(-50%);
-  }
-}
-
-@keyframes grow-x {
-  from {
-    transform: scaleX(0);
   }
 }
 
@@ -111,46 +98,19 @@
   }
 }
 
-.read-progress {
-  display: none;
-}
-
 /* Timelines go through variables so the minifier cannot fold them into the `animation` shorthand, which rejects them. */
 @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
   :root {
-    --view-timeline: view();
     --root-timeline: scroll(root);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    html:not([data-calm="on"]) .reveal {
-      animation-name: reveal;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: var(--view-timeline);
-      animation-range: entry 0% entry 55%;
-    }
-
     html:not([data-calm="on"]) .site-header {
       animation-name: header-lift;
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: var(--root-timeline);
       animation-range: 0 6rem;
-    }
-
-    html:not([data-calm="on"]) .read-progress {
-      display: block;
-      position: fixed;
-      inset: 0 0 auto;
-      z-index: 40;
-      height: 3px;
-      background: var(--t-primary);
-      transform-origin: 0 50%;
-      animation-name: grow-x;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: var(--root-timeline);
     }
   }
 }
@@ -323,7 +283,19 @@ a {
   text-decoration: none;
   transition:
     background-color 160ms var(--ease-out),
-    color 160ms var(--ease-out);
+    color 160ms var(--ease-out),
+    scale 120ms var(--ease-out);
+  &:active {
+    scale: 0.98;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:active {
+      scale: none;
+    }
+  }
+  [data-calm="on"] &:active {
+    scale: none;
+  }
 }
 
 @utility btn-primary {
@@ -349,13 +321,29 @@ a {
   }
 }
 
-/* Shared building blocks. */
-@layer components {
-  .action-card:hover,
-  .action-card:focus-visible {
+/* Outside any layer: the border and background utilities on the cards would win otherwise. */
+.action-card:focus-visible {
+  border-color: var(--t-primary);
+}
+
+.action-card:active {
+  background: var(--t-soft);
+}
+
+/* Touch screens keep :hover after a tap, so the highlight would stay stuck. */
+@media (hover: hover) {
+  .action-card:hover {
     border-color: var(--t-primary);
   }
+}
 
+/* The open menu needs the whole screen; the floating buttons would cover its links. */
+body:has(.mobile-menu[open]) :is(.social-rail, .support-float) {
+  visibility: hidden;
+}
+
+/* Shared building blocks. */
+@layer components {
   .tile-icon {
     display: grid;
     place-items: center;
@@ -382,6 +370,10 @@ a {
     display: none;
   }
 
+  .marquee-toggle > * {
+    grid-area: 1 / 1;
+  }
+
   .marquee-track,
   .marquee-list {
     display: flex;
@@ -399,9 +391,8 @@ a {
   @media (prefers-reduced-motion: no-preference) {
     .action-card {
       transition:
-        transform 220ms var(--ease-out),
-        border-color 220ms var(--ease-out),
-        box-shadow 220ms var(--ease-out);
+        background-color 160ms var(--ease-out),
+        border-color 160ms var(--ease-out);
     }
 
     html:not([data-calm="on"]) .marquee {
@@ -420,27 +411,13 @@ a {
       animation-play-state: paused;
     }
 
+    /* Both labels share one cell, so the button keeps its width when the text changes. */
     html:not([data-calm="on"]) .marquee-toggle {
-      display: inline-flex;
+      display: inline-grid;
     }
 
-    .action-card .action-arrow,
     .accordion summary .size-5 {
       transition: transform 220ms var(--ease-out);
-    }
-
-    .action-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 28px -18px rgb(35 50 79 / 0.4);
-    }
-
-    .action-card:active {
-      transform: translateY(-1px);
-      transition-duration: 80ms;
-    }
-
-    .action-card:hover .action-arrow {
-      transform: translateX(4px);
     }
 
     /* Accordions open and close smoothly where the browser can animate to `auto` height. */

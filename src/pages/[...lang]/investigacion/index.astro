@@ -156,7 +156,7 @@ const lineItems = researchLines.map((l) => ({ title: l.name, text: l.text }));
   <section aria-label={t.chGallery} class="mt-20 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
     {
       gallery.map((g) => (
-        <figure class="reveal relative overflow-hidden rounded-theme-lg bg-soft">
+        <figure class="relative overflow-hidden rounded-theme-lg bg-soft">
           <Image src={g.src} alt={g.alt} widths={[400, 700]} sizes="(min-width: 1024px) 25vw, 50vw" class="aspect-[4/3] size-full object-cover" />
         </figure>
       ))

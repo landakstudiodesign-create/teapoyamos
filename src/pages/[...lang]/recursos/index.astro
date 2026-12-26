@@ -289,7 +289,7 @@ const groups = t.groups.map((g) => ({ ...g, links: g.links.map((l) => ({ ...l, h
   </ul>
   {
     groups.map((g) => (
-      <section id={`re-b-${g.id}`} aria-labelledby={`re-b-${g.id}-t`} class="reveal mt-16">
+      <section id={`re-b-${g.id}`} aria-labelledby={`re-b-${g.id}-t`} class="mt-16">
         <p class="font-semibold text-primary">{g.need}</p>
         <h2 id={`re-b-${g.id}-t`} class="mt-1 text-[clamp(1.5rem,2.6vw,2rem)]">
           {g.title}

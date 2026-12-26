@@ -38,10 +38,10 @@ const list = allies(lang);
   <button
     type="button"
     data-marquee-toggle
-    data-play={t.play}
-    class="marquee-toggle min-h-11 cursor-pointer items-center rounded-theme border border-line-strong px-4 text-sm font-semibold hover:border-primary hover:text-primary"
+    class="marquee-toggle min-h-11 cursor-pointer place-items-center rounded-theme border border-line-strong px-4 text-sm font-semibold hover:border-primary hover:text-primary"
   >
-    {t.pause}
+    <span data-label>{t.pause}</span>
+    <span data-label class="invisible">{t.play}</span>
   </button>
 </div>
 <div class="marquee mt-4">
@@ -87,8 +87,6 @@ const list = allies(lang);
 
   button?.addEventListener('click', () => {
     marquee?.toggleAttribute('data-paused');
-    const { play = '' } = button.dataset;
-    button.dataset.play = button.textContent?.trim();
-    button.textContent = play;
+    for (const label of button.querySelectorAll('[data-label]')) label.classList.toggle('invisible');
   });
 </script>
