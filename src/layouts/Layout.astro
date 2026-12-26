@@ -24,7 +24,7 @@ const alternates = [
 ---
 
 <!doctype html>
-<html lang={lang === 'es' ? 'es-CO' : 'en'} data-layout="a" data-calm="off">
+<html lang={lang === 'es' ? 'es-CO' : 'en'} data-calm="off">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -32,17 +32,11 @@ const alternates = [
     <script is:inline>
       (() => {
         const root = document.documentElement;
-        const valid = ['a', 'b', 'c'];
         const params = new URLSearchParams(location.search);
-        const fromUrl = params.get('opcion');
-        let option = valid.includes(fromUrl) ? fromUrl : null;
         try {
-          if (option) localStorage.setItem('opcion', option);
-          else option = localStorage.getItem('opcion');
           if (params.has('calma')) localStorage.setItem('calma', params.get('calma') === '1' ? '1' : '0');
           if (localStorage.getItem('calma') === '1') root.dataset.calm = 'on';
         } catch {}
-        if (valid.includes(option)) root.dataset.layout = option;
 
         let lang = null;
         try {

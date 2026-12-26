@@ -5,10 +5,11 @@ import { foundation } from '../../data/foundation';
 import { nav, site } from '../../data/site';
 import { getLang, localize } from '../../lib/i18n';
 import type { IconName } from '../../lib/icons';
+import ActionCards from '../ActionCards.astro';
 import EventCards from '../EventCards.astro';
 import Icon from '../Icon.astro';
-import ActionCards from '../options/ActionCards.astro';
 import Photo from '../Photo.astro';
+import AlliesList from './AlliesList.astro';
 import BlogTeasers from './BlogTeasers.astro';
 
 const lang = getLang(Astro.url);
@@ -84,6 +85,7 @@ const es = {
   photoAlt: 'Familias, niñas, niños y equipo de TEApoyamos al aire libre con la pancarta de la fundación.',
   aboutTitle: 'Quiénes somos, en una pantalla',
   aboutCta: 'Conoce la fundación',
+  alliesTitle: 'Trabajamos con',
   supportTitle: 'Sostener esta red depende de todas y todos',
   supportText:
     'Cada aporte se convierte en orientación para familias, formación para docentes e investigación con la comunidad.',
@@ -158,6 +160,7 @@ const en: typeof es = {
   photoAlt: 'Families, children and the TEApoyamos team outdoors with the foundation’s banner.',
   aboutTitle: 'About us, on one screen',
   aboutCta: 'About the foundation',
+  alliesTitle: 'We work with',
   supportTitle: 'This network depends on all of us',
   supportText:
     'Every contribution becomes guidance for families, training for teachers and research with the community.',
@@ -185,7 +188,7 @@ const resources = (nav[lang].find((n) => n.href === '/recursos')?.children ?? []
 );
 ---
 
-<div class="home-b">
+<div>
   <section class="mx-auto max-w-content px-4 pt-14 pb-16 sm:px-6 lg:pt-20">
     <div class="max-w-3xl">
       <p class="font-semibold text-primary">{t.eyebrow}</p>
@@ -322,6 +325,11 @@ const resources = (nav[lang].find((n) => n.href === '/recursos')?.children ?? []
         </a>
       </div>
     </div>
+  </section>
+
+  <section aria-labelledby="b-aliados" class="mx-auto mt-20 max-w-content px-4 sm:px-6">
+    <h2 id="b-aliados" class="text-[clamp(1.8rem,3.4vw,2.5rem)]">{t.alliesTitle}</h2>
+    <AlliesList />
   </section>
 
   <section aria-labelledby="b-apoyo" class="mx-auto mt-20 max-w-content px-4 sm:px-6">

@@ -8,7 +8,9 @@ export default defineConfig({
     : 'https://www.fundacionteapoyamos.org',
   devToolbar: { enabled: false },
   redirects: {
-    '/direcciones': '/opciones',
+    '/direcciones': '/',
+    '/opciones': '/',
+    '/en/opciones': '/en',
   },
   fonts: [
     {

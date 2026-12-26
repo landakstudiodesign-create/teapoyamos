@@ -11,9 +11,6 @@ import apps from '../../../assets/wix/herramientas/tarjeta-productos-digitales.p
 import videos from '../../../assets/wix/herramientas/tarjeta-videos.png';
 import emociones from '../../../assets/wix/reconocimiento/popup-alegria.png';
 import situaciones from '../../../assets/wix/situaciones/situacion-ansioso.png';
-import Icon from '../../../components/Icon.astro';
-import Chapter from '../../../components/options/Chapter.astro';
-import DocLayout from '../../../components/options/DocLayout.astro';
 import Photo from '../../../components/Photo.astro';
 import Page from '../../../layouts/Page.astro';
 import { getLang, localize } from '../../../lib/i18n';
@@ -275,91 +272,42 @@ const groups = t.groups.map((g) => ({ ...g, links: g.links.map((l) => ({ ...l, h
     <span class="mt-2 block text-muted">{t.intro}</span>
   </p>
 
-  <div class="only-a">
-    <DocLayout chapters={groups.map((g) => ({ id: `re-a-${g.id}`, title: g.title }))}>
-      {
-        groups.map((g, i) => (
-          <Chapter id={`re-a-${g.id}`} n={i + 1} title={g.title}>
-            {g.intro && <p class="mt-4 max-w-[68ch] leading-relaxed text-muted">{g.intro}</p>}
-            <ul class="mt-8 border-t border-line">
-              {g.links.map((l) => (
-                <li class="group relative grid items-center gap-5 border-b border-line py-5 sm:grid-cols-[10rem_1fr_auto]">
-                  <Photo src={l.image} alt={l.alt} class="aspect-[3/2]" sizes="10rem" />
-                  <span>
-                    <a href={l.href} class="text-xl font-bold text-ink no-underline after:absolute after:inset-0 group-hover:text-primary">
-                      {l.title}
-                    </a>
-                    <span class="mt-1 block leading-relaxed text-muted">{l.text}</span>
-                  </span>
-                  <Icon name="arrow-right" class="hidden size-6 text-primary sm:inline-flex" />
-                </li>
-              ))}
-            </ul>
-          </Chapter>
-        ))
-      }
-    </DocLayout>
-  </div>
-
-  <div class="only-b">
-    <h2 class="text-[clamp(1.6rem,3vw,2.2rem)]">{t.needToday}</h2>
-    <ul class="mt-6 flex flex-wrap gap-2" aria-label={t.groupNav}>
-      {
-        groups.map((g) => (
-          <li>
-            <a
-              href={`#re-b-${g.id}`}
-              class="inline-flex min-h-11 items-center rounded-full border border-line-strong px-4 font-semibold text-ink no-underline hover:border-primary hover:text-primary"
-            >
-              {g.need}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+  <h2 class="text-[clamp(1.6rem,3vw,2.2rem)]">{t.needToday}</h2>
+  <ul class="mt-6 flex flex-wrap gap-2" aria-label={t.groupNav}>
     {
       groups.map((g) => (
-        <section id={`re-b-${g.id}`} aria-labelledby={`re-b-${g.id}-t`} class="reveal mt-16">
-          <p class="font-semibold text-primary">{g.need}</p>
-          <h2 id={`re-b-${g.id}-t`} class="mt-1 text-[clamp(1.5rem,2.6vw,2rem)]">
-            {g.title}
-          </h2>
-          <ul class="mt-6 grid gap-4 md:grid-cols-2">
-            {g.links.map((l) => (
-              <li>
-                <a href={l.href} class="action-card grid h-full grid-cols-[6rem_1fr] items-start gap-5 rounded-theme-lg border border-line bg-bg p-4 text-ink no-underline">
-                  <Photo src={l.image} alt="" class="aspect-square" sizes="6rem" />
-                  <span>
-                    <span class="block text-lg font-bold">{l.title}</span>
-                    <span class="mt-1 line-clamp-3 block text-[0.95rem] leading-snug text-muted">{l.text}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <li>
+          <a
+            href={`#re-b-${g.id}`}
+            class="inline-flex min-h-11 items-center rounded-full border border-line-strong px-4 font-semibold text-ink no-underline hover:border-primary hover:text-primary"
+          >
+            {g.need}
+          </a>
+        </li>
       ))
     }
-  </div>
-
-  <div class="only-c">
-    <ul class="bento">
-      {
-        groups
-          .flatMap((g) => g.links.map((l) => ({ ...l, group: g.title })))
-          .map((l, i) => (
-            <li class:list={['tile reveal', i === 0 && 'sm:col-span-2 sm:row-span-2']}>
-              <a href={l.href} class="tile-link gap-4">
-                <Photo src={l.image} alt={l.alt} class="aspect-[16/9]" sizes="(min-width: 1024px) 40vw, 100vw" />
+  </ul>
+  {
+    groups.map((g) => (
+      <section id={`re-b-${g.id}`} aria-labelledby={`re-b-${g.id}-t`} class="reveal mt-16">
+        <p class="font-semibold text-primary">{g.need}</p>
+        <h2 id={`re-b-${g.id}-t`} class="mt-1 text-[clamp(1.5rem,2.6vw,2rem)]">
+          {g.title}
+        </h2>
+        <ul class="mt-6 grid gap-4 md:grid-cols-2">
+          {g.links.map((l) => (
+            <li>
+              <a href={l.href} class="action-card grid h-full grid-cols-[6rem_1fr] items-start gap-5 rounded-theme-lg border border-line bg-bg p-4 text-ink no-underline">
+                <Photo src={l.image} alt="" class="aspect-square" sizes="6rem" />
                 <span>
-                  <span class="block text-sm font-semibold text-primary">{l.group}</span>
-                  <span class="mt-1 block text-xl font-bold">{l.title}</span>
-                  <span class="mt-2 line-clamp-3 block leading-snug text-muted">{l.text}</span>
+                  <span class="block text-lg font-bold">{l.title}</span>
+                  <span class="mt-1 line-clamp-3 block text-[0.95rem] leading-snug text-muted">{l.text}</span>
                 </span>
               </a>
             </li>
-          ))
-      }
-    </ul>
-  </div>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
 </Page>
