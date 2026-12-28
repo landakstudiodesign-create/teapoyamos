@@ -112,10 +112,13 @@ const socials = [
     color: var(--t-ink);
   }
 
-  /* Small screens: a slimmer rail without the title, so it covers little more than the page margin. */
+  /* Small screens: a slimmer rail without the title, low enough to leave the reading area free. */
   @media (max-width: 639px) {
     .social-rail {
+      top: auto;
+      bottom: 5rem;
       padding: 6px 2px;
+      transform: none;
     }
 
     .social-rail-title {
