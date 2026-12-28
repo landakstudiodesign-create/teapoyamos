@@ -181,6 +181,9 @@ importers:
       astro:
         specifier: ^7.5.2
         version: 7.5.2(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)
+      nodemailer:
+        specifier: ^11.4.1
+        version: 11.4.1
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -194,6 +197,9 @@ importers:
       '@types/node':
         specifier: ^22.20.8
         version: 22.20.8
+      '@types/nodemailer':
+        specifier: ^8.0.2
+        version: 8.0.2
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -1077,6 +1083,9 @@ packages:
   '@types/node@22.20.8':
     resolution: {integrity: sha512-HIbu2jGjtyPQptTmB/D/rtGXwdz5ZRxQ9AkMJCT/t7jNNg/+91X+pOBGV9/PC1Qt78QXrnptUfkssoDQyWgsAA==}
 
+  '@types/nodemailer@8.0.2':
+    resolution: {integrity: sha512-c7M5ox8p0nEOfbJ2E9Qcmt8/QCu/VzsiAhzBiZbvky2PhKZDHpKB3sQHBM5MEZNkCfBOaS6S9//AGPRTNB7IaA==}
+
   '@types/sax@1.2.7':
     resolution: {integrity: sha512-rO73L89PJxeYM3s3pPPjiPgVVcymqU490g0YO5n5By0k2Erzj6tay/4lr1CHAAU4JyOWd1rpQ8bCf6cZfHU96A==}
 
@@ -1573,6 +1582,10 @@ packages:
 
   node-mock-http@1.0.5:
     resolution: {integrity: sha512-KQyt/wLjG3TAc7DOUhpqWzgd4ERxR80JOlTK5VE5R1S12IaPVN5qkj4klBce9HPG1Njuup4Sb5bljaT34lIyjw==}
+
+  nodemailer@11.4.1:
+    resolution: {integrity: sha512-Vfj6SpGMgdMBoWm9YD3Z90aNNc8Aln5fUYFeaBebKzcAsgTJ1oBqqW/QqtQOHVbBlyMkl+6W/1ms2B7tz7K+zg==}
+    engines: {node: '>=20.0.0'}
 
   normalize-path@3.0.0:
     resolution: {integrity: sha512-6eZs5Ls3WtCisHWp9S2GUy8dqkpGi4BVSz3GaqiE6ezub0512ESztXUwUB6C6IKbQkY2Pnb/mD4WYojCRwcwLA==}
@@ -2819,6 +2832,10 @@ snapshots:
     dependencies:
       undici-types: 6.21.0
 
+  '@types/nodemailer@8.0.2':
+    dependencies:
+      '@types/node': 22.20.8
+
   '@types/sax@1.2.7':
     dependencies:
       '@types/node': 22.20.8
@@ -3339,6 +3356,8 @@ snapshots:
   node-fetch-native@1.6.7: {}
 
   node-mock-http@1.0.5: {}
+
+  nodemailer@11.4.1: {}
 
   normalize-path@3.0.0: {}
 

@@ -19,13 +19,15 @@ const es = {
   profiles: ['Familia o cuidador', 'Colegio o institución', 'Profesional', 'Universidad o aliado'],
   message: 'Cuéntanos',
   send: 'Enviar',
-  demo: 'Formulario de demostración: aún no envía mensajes.',
+  sending: 'Enviando…',
+  privacy: 'Usamos tus datos solo para responderte.',
+  trap: 'Deja este campo vacío',
   photoAlt:
     'Un niño sonriente sostiene un marco con la palabra TEApoyamos frente a una pared con el logo de la fundación.',
   management: 'gerencia',
   invalid: 'Revisa los campos: nombre, un correo válido y tu mensaje son necesarios.',
-  demoSent:
-    'Esta es una versión de demostración: el mensaje no se envió. En el sitio final llegará al correo de la fundación.',
+  sent: 'Recibimos tu mensaje. Te responderemos al correo que nos dejaste.',
+  failed: `No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos a ${site.email}.`,
 };
 
 const en: typeof es = {
@@ -37,12 +39,14 @@ const en: typeof es = {
   profiles: ['Family member or caregiver', 'School or institution', 'Professional', 'University or ally'],
   message: 'Tell us more',
   send: 'Send',
-  demo: 'Demo form: it does not send messages yet.',
+  sending: 'Sending…',
+  privacy: 'We only use your details to reply to you.',
+  trap: 'Leave this field empty',
   photoAlt: 'A smiling boy holds a frame with the word TEApoyamos in front of a wall with the foundation’s logo.',
   management: 'management',
   invalid: 'Please check the fields: your name, a valid email and your message are required.',
-  demoSent:
-    'This is a demo version: your message was not sent. On the final site it will go to the foundation’s email.',
+  sent: 'We received your message. We will reply to the email address you gave us.',
+  failed: `We could not send your message. Please try again or write to ${site.email}.`,
 };
 
 const t = { es, en }[lang];
@@ -53,14 +57,28 @@ const fieldClass =
 
 <Page title={t.title} lead={t.lead}>
   <div class="grid gap-14 lg:grid-cols-[1.2fr_1fr]">
-    <form class="grid gap-6" data-demo-form data-invalid={t.invalid} data-sent={t.demoSent} novalidate>
+    <form
+      method="post"
+      action="/api/contact"
+      class="grid gap-6"
+      data-contact-form
+      data-invalid={t.invalid}
+      data-sending={t.sending}
+      data-sent={t.sent}
+      data-failed={t.failed}
+      novalidate
+    >
+      <div class="hidden">
+        <label for="website">{t.trap}</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
       <div>
         <label for="nombre" class="font-semibold">{t.name}</label>
-        <input id="nombre" name="nombre" type="text" autocomplete="name" required class={fieldClass} />
+        <input id="nombre" name="name" type="text" maxlength="100" autocomplete="name" required class={fieldClass} />
       </div>
       <div>
         <label for="correo" class="font-semibold">{t.email}</label>
-        <input id="correo" name="correo" type="email" autocomplete="email" required class={fieldClass} />
+        <input id="correo" name="email" type="email" maxlength="200" autocomplete="email" required class={fieldClass} />
       </div>
       <fieldset>
         <legend class="font-semibold">{t.profile}</legend>
@@ -68,7 +86,7 @@ const fieldClass =
           {
             t.profiles.map((label, i) => (
               <label class="cursor-pointer">
-                <input type="radio" name="perfil" value={label} checked={i === 0} class="peer sr-only" />
+                <input type="radio" name="profile" value={label} checked={i === 0} class="peer sr-only" />
                 <span class="block rounded-theme border border-line px-4 py-2 peer-checked:border-primary peer-checked:bg-primary peer-checked:text-on-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary">
                   {label}
                 </span>
@@ -79,11 +97,11 @@ const fieldClass =
       </fieldset>
       <div>
         <label for="mensaje" class="font-semibold">{t.message}</label>
-        <textarea id="mensaje" name="mensaje" rows="6" required class={fieldClass}></textarea>
+        <textarea id="mensaje" name="message" rows="6" maxlength="5000" required class={fieldClass}></textarea>
       </div>
       <div class="flex flex-wrap items-center gap-4">
-        <button type="submit" class="btn btn-primary cursor-pointer">{t.send} <Icon name="arrow-right" /></button>
-        <p class="text-sm text-muted">{t.demo}</p>
+        <button type="submit" class="btn btn-primary cursor-pointer disabled:cursor-wait disabled:opacity-60">{t.send} <Icon name="arrow-right" /></button>
+        <p class="text-sm text-muted">{t.privacy}</p>
       </div>
       <p role="status" class="hidden rounded-theme bg-soft px-4 py-3" data-form-status></p>
     </form>
@@ -121,19 +139,37 @@ const fieldClass =
 </Page>
 
 <script>
-  const form = document.querySelector<HTMLFormElement>('[data-demo-form]');
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
   const status = document.querySelector<HTMLElement>('[data-form-status]');
+  const button = form?.querySelector<HTMLButtonElement>('[type="submit"]');
 
-  form?.addEventListener('submit', (event) => {
+  const send = async (data: FormData) => {
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(data)),
+      });
+      return response.ok;
+    } catch {
+      return false;
+    }
+  };
+
+  form?.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (!status) return;
-    status.hidden = false;
+    if (!status || !button || button.disabled) return;
     status.classList.remove('hidden');
     if (!form.checkValidity()) {
       status.textContent = form.dataset.invalid ?? '';
-      form.querySelector<HTMLElement>(':invalid')?.focus();
+      form.querySelector<HTMLElement>('input:invalid, textarea:invalid')?.focus();
       return;
     }
-    status.textContent = form.dataset.sent ?? '';
+    button.disabled = true;
+    status.textContent = form.dataset.sending ?? '';
+    const sent = await send(new FormData(form));
+    status.textContent = (sent ? form.dataset.sent : form.dataset.failed) ?? '';
+    button.disabled = false;
+    if (sent) form.reset();
   });
 </script>

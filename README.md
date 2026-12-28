@@ -37,6 +37,12 @@ archivo de `src/pages/[...lang]/`.
   hay español ni inglés) y redirige. Al usar el selector del encabezado la elección se guarda en `localStorage`
   (`lang`) y manda sobre el navegador. Los bots no se redirigen.
 
+## Formulario de contacto
+
+`api/contact.ts` es una función de Vercel que envía el mensaje al Gmail de la fundación. Necesita dos variables de
+entorno en Vercel: `GMAIL_USER` (el correo que envía y recibe) y `GMAIL_APP_PASSWORD` (contraseña de aplicación de
+Google, no la contraseña normal). `astro dev` no ejecuta esta función. Pruebas: `pnpm test`.
+
 ## SEO
 
 - Títulos y descripciones para buscadores: `src/data/seo.ts` (por idioma y ruta). Si una ruta no está, usa los de la página.
