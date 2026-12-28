@@ -5,8 +5,8 @@ actual, con la estructura elegida por la fundación (opción B, Rutas). Spec y p
 
 ## Stack
 
-Astro 7 (estático) · TypeScript estricto · Tailwind CSS 4 · Biome · pnpm. Despliegue en Vercel con `noindex`
-(`vercel.json`, que también trae las redirecciones 301 desde las URLs de Wix).
+Astro 7 (estático) · TypeScript estricto · Tailwind CSS 4 · Biome · pnpm. Despliegue en Vercel
+(`vercel.json` trae las redirecciones 301 desde las URLs de Wix).
 
 ```sh
 pnpm dev         # http://localhost:4321
@@ -46,9 +46,8 @@ Google, no la contraseña normal). `astro dev` no ejecuta esta función. Pruebas
 ## SEO
 
 - Títulos y descripciones para buscadores: `src/data/seo.ts` (por idioma y ruta). Si una ruta no está, usa los de la página.
-- `sitemap-index.xml`, `robots.txt`, canonical y Schema.org se generan en el build con el dominio de producción de Vercel.
+- `sitemap-index.xml`, `robots.txt`, canonical y Schema.org se generan en el build con el `site` de `astro.config.mjs`.
 - En `vercel.json`, las rutas con tildes van codificadas (`%C3%B3`); con la letra sin codificar Vercel responde 404.
-- Al lanzar: quitar `noindex` de `src/layouts/Layout.astro` y el encabezado `X-Robots-Tag` de `vercel.json`.
 
 ## Contenido
 
