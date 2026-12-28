@@ -1,6 +1,6 @@
 ---
 import familiesPhoto from '../../assets/wix/inicio/hero-grupo-familias-pancarta-teapoyamos.jpeg';
-import { events } from '../../data/events';
+import { getFeatured } from '../../data/events';
 import { foundation } from '../../data/foundation';
 import { nav, site } from '../../data/site';
 import { getLang, localize } from '../../lib/i18n';
@@ -9,7 +9,6 @@ import ActionCards from '../ActionCards.astro';
 import EventCards from '../EventCards.astro';
 import Icon from '../Icon.astro';
 import Photo from '../Photo.astro';
-import AlliesList from './AlliesList.astro';
 import BlogTeasers from './BlogTeasers.astro';
 
 const lang = getLang(Astro.url);
@@ -74,7 +73,8 @@ const es = {
   resourcesLead: 'Gratuitos, para usar en casa o en el colegio.',
   eventsTitle: 'Lo que hemos hecho',
   eventsLead: 'Encuentros y programas con familias, universidades y entidades de la región.',
-  eventsCta: 'Ver todos los eventos',
+  projectsCta: 'Ver proyectos',
+  eventsCta: 'Ver eventos',
   allResources: 'Todos los recursos',
   researchTitle: 'También investigamos',
   researchText:
@@ -85,7 +85,6 @@ const es = {
   photoAlt: 'Familias, niñas, niños y equipo de TEApoyamos al aire libre con la pancarta de la fundación.',
   aboutTitle: 'Quiénes somos, en una pantalla',
   aboutCta: 'Conoce la fundación',
-  alliesTitle: 'Trabajamos con',
   supportTitle: 'Sostener esta red depende de todas y todos',
   supportText:
     'Cada aporte se convierte en orientación para familias, formación para docentes e investigación con la comunidad.',
@@ -149,7 +148,8 @@ const en: typeof es = {
   resourcesLead: 'Free, to use at home or at school.',
   eventsTitle: 'What we have done',
   eventsLead: 'Meetings and programs with families, universities and organizations in the region.',
-  eventsCta: 'See all events',
+  projectsCta: 'See projects',
+  eventsCta: 'See events',
   allResources: 'All resources',
   researchTitle: 'We also do research',
   researchText:
@@ -160,7 +160,6 @@ const en: typeof es = {
   photoAlt: 'Families, children and the TEApoyamos team outdoors with the foundation’s banner.',
   aboutTitle: 'About us, on one screen',
   aboutCta: 'About the foundation',
-  alliesTitle: 'We work with',
   supportTitle: 'This network depends on all of us',
   supportText:
     'Every contribution becomes guidance for families, training for teachers and research with the community.',
@@ -169,14 +168,13 @@ const en: typeof es = {
 
 const t = { es, en }[lang];
 
-const featuredEvents = events[lang].filter((event) => event.featured);
+const featuredEvents = getFeatured(lang);
 
 const resourceIcons: Record<string, IconName> = {
   '/recursos/comunicacion-caa': 'chat-circle-dots',
   '/recursos/comunicacion-pragmatica': 'chat-circle-dots',
   '/recursos/emociones': 'smiley',
   '/recursos/situaciones': 'question',
-  '/recursos/estilos-de-aprendizaje': 'student',
   '/recursos/actividades': 'users-three',
   '/recursos/material-didactico': 'download-simple',
   '/recursos/videos': 'play-circle',
@@ -227,7 +225,7 @@ const resources = (nav[lang].find((n) => n.href === '/recursos')?.children ?? []
   <section aria-labelledby="b-recursos" class="mx-auto max-w-content px-4 py-20 sm:px-6">
     <h2 id="b-recursos" class="text-[clamp(1.8rem,3.4vw,2.5rem)]">{t.resourcesTitle}</h2>
     <p class="mt-2 text-muted">{t.resourcesLead}</p>
-    <ul class="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
+    <ul class="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
       {
         resources.map((r) => (
           <li>
@@ -243,7 +241,7 @@ const resources = (nav[lang].find((n) => n.href === '/recursos')?.children ?? []
           </li>
         ))
       }
-      <li>
+      <li class="col-span-2 md:col-span-1">
         <a
           href={localize('/recursos', lang)}
           class="flex h-full items-center justify-center gap-2 rounded-theme-lg border border-dashed border-line-strong p-4 font-semibold text-primary no-underline sm:p-6"
@@ -260,9 +258,14 @@ const resources = (nav[lang].find((n) => n.href === '/recursos')?.children ?? []
         <h2 id="b-eventos" class="text-[clamp(1.8rem,3.4vw,2.5rem)]">{t.eventsTitle}</h2>
         <p class="mt-2 text-muted">{t.eventsLead}</p>
       </div>
-      <a href={localize('/investigacion/proyectos', lang)} class="inline-flex items-center gap-2 font-semibold text-primary">
-        {t.eventsCta} <Icon name="arrow-right" />
-      </a>
+      <div class="flex flex-wrap gap-x-6 gap-y-2">
+        <a href={localize('/investigacion/proyectos', lang)} class="inline-flex items-center gap-2 font-semibold text-primary">
+          {t.projectsCta} <Icon name="arrow-right" />
+        </a>
+        <a href={localize('/investigacion/eventos', lang)} class="inline-flex items-center gap-2 font-semibold text-primary">
+          {t.eventsCta} <Icon name="arrow-right" />
+        </a>
+      </div>
     </div>
     <EventCards items={featuredEvents} />
   </section>
@@ -324,11 +327,6 @@ const resources = (nav[lang].find((n) => n.href === '/recursos')?.children ?? []
         </a>
       </div>
     </div>
-  </section>
-
-  <section aria-labelledby="b-aliados" class="mx-auto mt-20 max-w-content px-4 sm:px-6">
-    <h2 id="b-aliados" class="text-[clamp(1.8rem,3.4vw,2.5rem)]">{t.alliesTitle}</h2>
-    <AlliesList />
   </section>
 
   <section aria-labelledby="b-apoyo" class="mx-auto mt-20 max-w-content px-4 sm:px-6">

@@ -86,12 +86,6 @@
  * Motion is progressive: the visible state is the base state. Effects run only when the browser supports
  * scroll timelines, the user has not asked for reduced motion and calm mode is off.
  */
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @keyframes header-lift {
   to {
     box-shadow: 0 8px 24px -18px rgb(35 50 79 / 0.45);
@@ -354,36 +348,6 @@ body:has(.mobile-menu[open]) :is(.social-rail, .support-float) {
     color: var(--t-primary);
   }
 
-  /* Ally logos: two identical lists slide left forever; the second copy is hidden from assistive tech. */
-  .marquee {
-    overflow-x: auto;
-    scrollbar-width: none;
-    mask-image: linear-gradient(90deg, transparent, black 3rem, black calc(100% - 3rem), transparent);
-  }
-
-  .marquee::-webkit-scrollbar {
-    display: none;
-  }
-
-  /* Only offered while the logos actually move. */
-  .marquee-toggle {
-    display: none;
-  }
-
-  .marquee-toggle > * {
-    grid-area: 1 / 1;
-  }
-
-  .marquee-track,
-  .marquee-list {
-    display: flex;
-    width: max-content;
-  }
-
-  .marquee-list[aria-hidden="true"] {
-    display: none;
-  }
-
   .accordion[open] {
     border-color: var(--t-line-strong);
   }
@@ -393,27 +357,6 @@ body:has(.mobile-menu[open]) :is(.social-rail, .support-float) {
       transition:
         background-color 160ms var(--ease-out),
         border-color 160ms var(--ease-out);
-    }
-
-    html:not([data-calm="on"]) .marquee {
-      overflow: hidden;
-    }
-
-    html:not([data-calm="on"]) .marquee-list[aria-hidden="true"] {
-      display: flex;
-    }
-
-    html:not([data-calm="on"]) .marquee-track {
-      animation: marquee 45s linear infinite;
-    }
-
-    html:not([data-calm="on"]) .marquee[data-paused] .marquee-track {
-      animation-play-state: paused;
-    }
-
-    /* Both labels share one cell, so the button keeps its width when the text changes. */
-    html:not([data-calm="on"]) .marquee-toggle {
-      display: inline-grid;
     }
 
     .accordion summary .size-5 {

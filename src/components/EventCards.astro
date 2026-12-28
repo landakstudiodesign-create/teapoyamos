@@ -13,7 +13,7 @@ const { items, heading: Heading = 'h3' } = Astro.props;
 const lang = getLang(Astro.url);
 ---
 
-<ul class="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+<ul class:list={['grid gap-x-8 gap-y-12 md:grid-cols-2', items.length % 3 === 0 && 'lg:grid-cols-3']}>
   {
     items.map((event) => (
       <li class="group relative flex flex-col">

@@ -15,9 +15,6 @@ const es = {
   heading: 'Revisa las opciones que tenemos',
   educational: 'Educativa',
   educationalText: 'Inclusión educativa para familias, colegios y profesionales.',
-  specialized: 'Especializada',
-  specializedText:
-    'Pendiente: la fundación debe definir qué incluye y a quién va dirigida. En el sitio actual el botón no lleva a ninguna página.',
 };
 const en: typeof es = {
   title: 'Advisory services',
@@ -26,9 +23,6 @@ const en: typeof es = {
   heading: 'See the options we offer',
   educational: 'Educational',
   educationalText: 'Inclusive education for families, schools and professionals.',
-  specialized: 'Specialized',
-  specializedText:
-    'Pending: the foundation still needs to define what this includes and who it is for. On the current site the button does not lead to any page.',
 };
 const t = { es, en }[lang];
 ---
@@ -50,10 +44,6 @@ const t = { es, en }[lang];
             </span>
             <Icon name="arrow-right" class="size-6" />
           </a>
-        </li>
-        <li class="rounded-theme-lg border-2 border-dashed border-line p-6">
-          <span class="display block text-2xl">{t.specialized}</span>
-          <span class="mt-1 block text-muted">{t.specializedText}</span>
         </li>
       </ul>
     </div>

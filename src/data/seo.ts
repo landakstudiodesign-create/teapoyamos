@@ -67,6 +67,14 @@ export const seo: Record<Lang, Record<string, SeoText>> = {
       description:
         'Investigaciones sobre autismo e inclusión en las que ha participado la Fundación TEApoyamos con universidades, grupos y estudiantes.',
     },
+    '/investigacion/proyectos': {
+      description:
+        'Proyectos de la Fundación TEApoyamos: las mesas de trabajo sobre la Ley 2628 de autismo y el programa Lab ZFC 4.0 con jóvenes.',
+    },
+    '/investigacion/eventos': {
+      description:
+        'Encuentros de la Fundación TEApoyamos en Cali: desayuno de familias, grupo AINCU, Saberes del cuidado y eventos académicos.',
+    },
     '/investigacion/proyectos/lab-zfc': { title: 'Lab ZFC 4.0: trabajo en equipo y juego' },
     '/investigacion/proyectos/mesas-ley-2628': {
       title: 'Ley 2628 de autismo: mesas de trabajo',
@@ -188,6 +196,14 @@ export const seo: Record<Lang, Record<string, SeoText>> = {
     '/investigacion/produccion': {
       description:
         'Research on autism and inclusion that the TEApoyamos Foundation has taken part in with universities, research groups and students.',
+    },
+    '/investigacion/proyectos': {
+      description:
+        'TEApoyamos Foundation projects: the working groups on Colombia’s autism law and the Lab ZFC 4.0 program with young people.',
+    },
+    '/investigacion/eventos': {
+      description:
+        'TEApoyamos Foundation meetings in Cali: family breakfast, AINCU research group, knowledge from caregiving and academic events.',
     },
     '/investigacion/proyectos/lab-zfc': { title: 'Lab ZFC 4.0: teamwork through play' },
     '/investigacion/proyectos/mesas-ley-2628': {

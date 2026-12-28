@@ -1,10 +1,12 @@
 import type { Lang } from '../lib/i18n';
+import type { IconName } from '../lib/icons';
 
 export interface Entry {
   year: string;
   where: string;
   title: string;
   text?: string;
+  href?: string;
 }
 
 export interface Group {
@@ -14,7 +16,15 @@ export interface Group {
   entries: Entry[];
 }
 
-export const production: Record<Lang, Group[]> = {
+export interface ResearchModule {
+  id: string;
+  title: string;
+  text: string;
+  icon: IconName;
+  groups: Group[];
+}
+
+const groups: Record<Lang, Group[]> = {
   es: [
     {
       id: 'alianza',
@@ -156,6 +166,7 @@ export const production: Record<Lang, Group[]> = {
           year: 'Oct–dic 2024',
           where: 'Dirección de Sostenibilidad, Zona Franca del Cauca',
           title: 'Programa de fortalecimiento de habilidades de equipo: Lab ZFC 4.0',
+          href: '/investigacion/proyectos/lab-zfc',
           text: 'Programa de cuatro sesiones grupales con metodología de Aprendizaje Basado en Juegos y una fase de pruebas neuropsicológicas individualizadas, con jóvenes de 10 a 15 años. Diseñado y facilitado por el equipo de TEApoyamos junto al psicólogo Luis Abdel Rodríguez, experto en aprendizaje basado en juegos.',
         },
         {
@@ -318,6 +329,7 @@ export const production: Record<Lang, Group[]> = {
           year: 'Oct–Dec 2024',
           where: 'Sustainability Department, Zona Franca del Cauca',
           title: 'Team skills program: Lab ZFC 4.0',
+          href: '/investigacion/proyectos/lab-zfc',
           text: 'A program of four group sessions using Game-Based Learning, plus a phase of individual neuropsychological testing, with young people aged 10 to 15. Designed and run by the TEApoyamos team together with psychologist Luis Abdel Rodríguez, an expert in game-based learning.',
         },
         {
@@ -330,3 +342,76 @@ export const production: Record<Lang, Group[]> = {
     },
   ],
 };
+
+interface ModuleInfo extends Omit<ResearchModule, 'groups'> {
+  groupIds: string[];
+}
+
+const modules: Record<Lang, ModuleInfo[]> = {
+  es: [
+    {
+      id: 'investigaciones',
+      title: 'Investigaciones',
+      text: 'Estudios propios y en alianza con universidades.',
+      icon: 'flask',
+      groupIds: ['investigacion-propia', 'propia', 'alianza'],
+    },
+    {
+      id: 'trabajos-de-grado',
+      title: 'Trabajos de grado',
+      text: 'Los que dirigimos y los que acompañamos como asesores.',
+      icon: 'graduation-cap',
+      groupIds: ['direccion', 'asesoria'],
+    },
+    {
+      id: 'divulgacion',
+      title: 'Ponencias y divulgación',
+      text: 'Conocimiento compartido con la academia y las familias.',
+      icon: 'chat-circle-dots',
+      groupIds: ['ponencias', 'apropiacion'],
+    },
+    {
+      id: 'programas-evaluados',
+      title: 'Programas',
+      text: 'Programas con jóvenes y colegios, con evaluación.',
+      icon: 'users-three',
+      groupIds: ['programas'],
+    },
+  ],
+  en: [
+    {
+      id: 'investigaciones',
+      title: 'Research studies',
+      text: 'Our own studies and those done with universities.',
+      icon: 'flask',
+      groupIds: ['investigacion-propia', 'propia', 'alianza'],
+    },
+    {
+      id: 'trabajos-de-grado',
+      title: 'Degree projects',
+      text: 'The ones we supervise and the ones we advise.',
+      icon: 'graduation-cap',
+      groupIds: ['direccion', 'asesoria'],
+    },
+    {
+      id: 'divulgacion',
+      title: 'Talks and outreach',
+      text: 'Knowledge shared with universities and families.',
+      icon: 'chat-circle-dots',
+      groupIds: ['ponencias', 'apropiacion'],
+    },
+    {
+      id: 'programas-evaluados',
+      title: 'Programs',
+      text: 'Programs with young people and schools, with evaluation.',
+      icon: 'users-three',
+      groupIds: ['programas'],
+    },
+  ],
+};
+
+export const getResearchModules = (lang: Lang): ResearchModule[] =>
+  modules[lang].map(({ groupIds, ...info }) => ({
+    ...info,
+    groups: groupIds.flatMap((id) => groups[lang].filter((group) => group.id === id)),
+  }));

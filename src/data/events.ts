@@ -29,8 +29,8 @@ export interface EventDetail {
 }
 
 export interface FoundationEvent {
-  /** Left out until the foundation confirms it. */
-  date?: string;
+  kind: 'project' | 'event';
+  date: string;
   place: string;
   title: string;
   summary: string;
@@ -45,14 +45,15 @@ export type DetailedEvent = FoundationEvent & { detail: EventDetail };
 
 export const hasDetail = (event: FoundationEvent): event is DetailedEvent => event.detail !== undefined;
 
-export const eventMeta = (event: FoundationEvent) => [event.date, event.place].filter(Boolean).join(' · ');
+export const eventMeta = (event: FoundationEvent) => `${event.date} · ${event.place}`;
 
 export const eventHref = (event: FoundationEvent) =>
-  `/investigacion/proyectos${event.detail ? `/${event.detail.slug}` : ''}`;
+  `/investigacion/${event.kind === 'project' ? 'proyectos' : 'eventos'}${event.detail ? `/${event.detail.slug}` : ''}`;
 
-export const events: Record<Lang, FoundationEvent[]> = {
+const allEvents: Record<Lang, FoundationEvent[]> = {
   es: [
     {
+      kind: 'project',
       featured: true,
       date: '15 de diciembre de 2026',
       place: 'Universidad Icesi, Cali',
@@ -126,13 +127,40 @@ export const events: Record<Lang, FoundationEvent[]> = {
       },
     },
     {
-      date: 'Diciembre de 2026',
+      kind: 'event',
+      date: '19 de diciembre de 2026',
       place: 'Cali',
       title: 'Primer encuentro del grupo AINCU',
-      summary: 'El equipo del grupo de investigación AINCU se reunió para conversar y planear el trabajo en conjunto.',
+      summary:
+        'El primer encuentro presencial del grupo: compartimos perspectivas e intereses y revisamos oportunidades de financiación para proyectos de investigación.',
       photo: { src: aincuMeeting, alt: 'Siete integrantes del grupo AINCU sonríen alrededor de una mesa de madera.' },
+      detail: {
+        slug: 'encuentro-aincu',
+        sections: [
+          {
+            title: 'Los dos temas principales',
+            items: [
+              {
+                title: 'Construcción de una agenda de investigación',
+                text: 'Se discutieron propuestas relacionadas con la Rehabilitación Basada en la Comunidad (RBC), el empoderamiento comunitario, la inclusión social y el fortalecimiento de los sistemas de apoyo para personas con discapacidad y neurodivergencias.',
+              },
+              {
+                title: 'Cuidado, familias y participación comunitaria',
+                text: 'Se planteó la necesidad de desarrollar iniciativas integrales para orientar la crianza y el cuidado, fortalecer las redes de apoyo y reconocer las necesidades tanto de las personas con discapacidad como de sus familias y personas cuidadoras.',
+              },
+            ],
+          },
+          {
+            title: 'En qué avanzamos',
+            text: 'También se avanzó en la identificación de oportunidades de financiación y en la definición de compromisos para consolidar el trabajo interdisciplinario del grupo.',
+          },
+        ],
+        gallery: [],
+      },
     },
     {
+      kind: 'event',
+      date: '4 de junio de 2026',
       place: 'Fundación TEApoyamos, Cali',
       title: 'Desayuno de familias',
       summary: 'Una mañana para encontrarnos y recordar que juntas formamos la red que nos sostiene.',
@@ -142,6 +170,7 @@ export const events: Record<Lang, FoundationEvent[]> = {
       },
     },
     {
+      kind: 'event',
       featured: true,
       date: 'Octubre de 2025',
       place: 'Cali',
@@ -154,6 +183,7 @@ export const events: Record<Lang, FoundationEvent[]> = {
       },
     },
     {
+      kind: 'event',
       date: '2025',
       place: 'Universidad de San Buenaventura, Cali',
       title: 'II Encuentro entre la Diversidad, la Discapacidad y la Enfermedad',
@@ -165,6 +195,7 @@ export const events: Record<Lang, FoundationEvent[]> = {
       },
     },
     {
+      kind: 'project',
       featured: true,
       date: 'Octubre a diciembre de 2024',
       place: 'Zona Franca del Cauca',
@@ -218,6 +249,7 @@ export const events: Record<Lang, FoundationEvent[]> = {
   ],
   en: [
     {
+      kind: 'project',
       featured: true,
       date: 'December 15, 2026',
       place: 'Universidad Icesi, Cali',
@@ -291,19 +323,47 @@ export const events: Record<Lang, FoundationEvent[]> = {
       },
     },
     {
-      date: 'December 2026',
+      kind: 'event',
+      date: 'December 19, 2026',
       place: 'Cali',
       title: 'First meeting of the AINCU group',
-      summary: 'The AINCU research group team met to talk and plan their work together.',
+      summary:
+        'The group’s first in-person meeting: we shared perspectives and interests and reviewed funding opportunities for research projects.',
       photo: { src: aincuMeeting, alt: 'Seven members of the AINCU group smile around a wooden table.' },
+      detail: {
+        slug: 'encuentro-aincu',
+        sections: [
+          {
+            title: 'The two main topics',
+            items: [
+              {
+                title: 'Building a research agenda',
+                text: 'The group discussed proposals on Community-Based Rehabilitation (CBR), community empowerment, social inclusion and stronger support systems for people with disabilities and neurodivergent people.',
+              },
+              {
+                title: 'Care, families and community participation',
+                text: 'The group raised the need for comprehensive initiatives to guide parenting and care, strengthen support networks and recognize the needs of people with disabilities, their families and their caregivers.',
+              },
+            ],
+          },
+          {
+            title: 'What we moved forward',
+            text: 'The group also identified funding opportunities and agreed on commitments to consolidate its interdisciplinary work.',
+          },
+        ],
+        gallery: [],
+      },
     },
     {
+      kind: 'event',
+      date: 'June 4, 2026',
       place: 'TEApoyamos Foundation, Cali',
       title: 'Family breakfast',
       summary: 'A morning to meet and remember that together we are the network that holds us up.',
       photo: { src: familyBreakfast, alt: 'Families and the TEApoyamos team stand next to the foundation’s banner.' },
     },
     {
+      kind: 'event',
       featured: true,
       date: 'October 2025',
       place: 'Cali',
@@ -316,6 +376,7 @@ export const events: Record<Lang, FoundationEvent[]> = {
       },
     },
     {
+      kind: 'event',
       date: '2025',
       place: 'Universidad de San Buenaventura, Cali',
       title: 'Second Meeting on Diversity, Disability and Illness',
@@ -323,6 +384,7 @@ export const events: Record<Lang, FoundationEvent[]> = {
       photo: { src: usbTalk, alt: 'A speaker with a microphone on an auditorium stage, next to the event screen.' },
     },
     {
+      kind: 'project',
       featured: true,
       date: 'October to December 2024',
       place: 'Zona Franca del Cauca',
@@ -372,3 +434,18 @@ export const events: Record<Lang, FoundationEvent[]> = {
     },
   ],
 };
+
+export const getEvents = (lang: Lang, kind: FoundationEvent['kind']) =>
+  allEvents[lang].filter((event) => event.kind === kind);
+
+export const getFeatured = (lang: Lang) => allEvents[lang].filter((event) => event.featured);
+
+export const getDetailPaths = (kind: FoundationEvent['kind']) =>
+  (['es', 'en'] as const).flatMap((lang) =>
+    getEvents(lang, kind)
+      .filter(hasDetail)
+      .map((event) => ({
+        params: { lang: lang === 'en' ? 'en' : undefined, slug: event.detail.slug },
+        props: { event },
+      })),
+  );
