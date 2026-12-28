@@ -24,7 +24,6 @@ const es = {
   trap: 'Deja este campo vacío',
   photoAlt:
     'Un niño sonriente sostiene un marco con la palabra TEApoyamos frente a una pared con el logo de la fundación.',
-  management: 'gerencia',
   invalid: 'Revisa los campos: nombre, un correo válido y tu mensaje son necesarios.',
   sent: 'Recibimos tu mensaje. Te responderemos al correo que nos dejaste.',
   failed: `No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos a ${site.email}`,
@@ -43,7 +42,6 @@ const en: typeof es = {
   privacy: 'We only use your details to reply to you.',
   trap: 'Leave this field empty',
   photoAlt: 'A smiling boy holds a frame with the word TEApoyamos in front of a wall with the foundation’s logo.',
-  management: 'management',
   invalid: 'Please check the fields: your name, a valid email and your message are required.',
   sent: 'We received your message. We will reply to the email address you gave us.',
   failed: `We could not send your message. Please try again or write to ${site.email}`,
@@ -121,12 +119,6 @@ const fieldClass =
         <li>
           <a href={`mailto:${site.email}`} class="inline-flex items-center gap-3 text-ink">
             <Icon name="envelope-simple" class="size-6 shrink-0" /> <span class="min-w-0 wrap-anywhere">{site.email}</span>
-          </a>
-        </li>
-        <li>
-          <a href={`mailto:${site.managementEmail}`} class="inline-flex items-center gap-3 text-ink">
-            <Icon name="envelope-simple" class="size-6 shrink-0" />
-            <span class="min-w-0 wrap-anywhere">{site.managementEmail} <span class="text-muted">({t.management})</span></span>
           </a>
         </li>
         <li class="inline-flex items-center gap-3"><Icon name="map-pin" class="size-6" /> {site.location}</li>
