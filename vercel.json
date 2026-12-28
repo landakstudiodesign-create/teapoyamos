@@ -14,6 +14,16 @@
   ],
   "redirects": [
     {
+      "source": "/recursos/estilos-de-aprendizaje",
+      "destination": "/recursos",
+      "permanent": true
+    },
+    {
+      "source": "/en/recursos/estilos-de-aprendizaje",
+      "destination": "/en/recursos",
+      "permanent": true
+    },
+    {
       "source": "/home",
       "destination": "/",
       "permanent": true
@@ -85,12 +95,12 @@
     },
     {
       "source": "/estilos-de-aprendizaje",
-      "destination": "/recursos/estilos-de-aprendizaje",
+      "destination": "/recursos",
       "permanent": true
     },
     {
       "source": "/general-5",
-      "destination": "/recursos/estilos-de-aprendizaje",
+      "destination": "/recursos",
       "permanent": true
     },
     {
@@ -140,7 +150,7 @@
     },
     {
       "source": "/event-list",
-      "destination": "/",
+      "destination": "/investigacion/eventos",
       "permanent": true
     },
     {

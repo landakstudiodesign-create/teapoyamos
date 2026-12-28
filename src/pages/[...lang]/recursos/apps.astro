@@ -32,7 +32,7 @@ interface App {
   link: { label: string; href: string };
   icon: ImageMetadata;
   screenshot?: { src: ImageMetadata; alt: string };
-  pendingNote?: string;
+  cost?: string;
 }
 
 const es: {
@@ -42,6 +42,7 @@ const es: {
   explore: string;
   externalNote: string;
   topics: string;
+  cost: string;
   on: string;
   apps: App[];
   highlights: string[];
@@ -53,6 +54,7 @@ const es: {
   externalNote:
     'Los enlaces llevan a las tiendas de aplicaciones o a los sitios de sus desarrolladores. Los íconos y capturas son propiedad de cada desarrollador.',
   topics: 'Temas',
+  cost: 'Costo',
   on: 'en',
   apps: [
     {
@@ -107,12 +109,11 @@ const es: {
     {
       id: 'proloquo2go',
       name: 'Proloquo2Go',
-      text: 'Keedogo es un teclado para iPad diseñado para niños y jóvenes estudiantes que recién comienzan a leer, escribir y escribir.',
-      features: ['CAA', 'Escritura', 'Predicción de palabras', '9 idiomas diferentes'],
+      text: 'Es una app para iPhone y iPad que ayuda a comunicarse a personas que no hablan o hablan poco. Se tocan dibujos o se escribe, y la app lo dice en voz alta.',
+      features: ['CAA', 'Escritura', 'Predicción de palabras', 'Español, inglés, francés y holandés'],
+      cost: 'De pago. En diciembre de 2026 cuesta $999.900 en la App Store de Colombia, y tiene compras adicionales dentro de la app.',
       link: { label: 'Ver más', href: 'https://apps.apple.com/es/app/proloquo2go/id308368164' },
       icon: proloquo,
-      pendingNote:
-        'Pendiente: descripción propia de Proloquo2Go. El sitio anterior mostraba aquí el texto de Keedogo; se conserva mientras la fundación envía el texto correcto.',
     },
     {
       id: 'aba-planet',
@@ -178,6 +179,7 @@ const en: typeof es = {
   externalNote:
     'Links lead to app stores or to the developers’ websites. Icons and screenshots belong to each developer. Some apps are only available in Spanish.',
   topics: 'Topics',
+  cost: 'Cost',
   on: 'on',
   apps: [
     {
@@ -227,12 +229,11 @@ const en: typeof es = {
     {
       id: 'proloquo2go',
       name: 'Proloquo2Go',
-      text: 'Keedogo is an iPad keyboard designed for children and young students who are just starting to read and write.',
-      features: ['AAC', 'Writing', 'Word prediction', '9 different languages'],
+      text: 'An iPhone and iPad app that helps people who do not speak, or speak little, to communicate. They tap pictures or type, and the app says it out loud.',
+      features: ['AAC', 'Writing', 'Word prediction', 'Spanish, English, French and Dutch'],
+      cost: 'Paid. As of December 2026 it costs COP 999,900 on the Colombian App Store, with extra in-app purchases.',
       link: { label: 'See', href: 'https://apps.apple.com/es/app/proloquo2go/id308368164' },
       icon: proloquo,
-      pendingNote:
-        'Coming soon: a proper description of Proloquo2Go. Our old website showed the Keedogo text here. We are keeping it until the foundation sends the correct text.',
     },
     {
       id: 'aba-planet',
@@ -353,17 +354,13 @@ const storeName = (href: string): string => {
                 {a.name}
               </h2>
             </div>
-            {a.pendingNote && (
-              <p class="mt-5 max-w-[68ch] rounded-theme border border-line bg-soft px-4 py-3 text-sm font-semibold">
-                {a.pendingNote}
-              </p>
-            )}
             <p class="mt-5 max-w-[68ch] text-[1.05rem] leading-relaxed">{a.text}</p>
             <ul class="mt-4 max-w-[68ch] list-disc space-y-1 pl-5">
               {a.features.map((f) => (
                 <li>{f}</li>
               ))}
             </ul>
+            {a.cost && <p class="mt-4 max-w-[68ch]"><strong>{t.cost}:</strong> {a.cost}</p>}
             {a.tags && <p class="mt-4 text-sm text-muted">{t.topics}: {a.tags.join(' · ')}</p>}
             <a href={a.link.href} rel="noopener" class="btn btn-primary mt-6">
               {a.link.label} {a.name} {t.on} {storeName(a.link.href)}

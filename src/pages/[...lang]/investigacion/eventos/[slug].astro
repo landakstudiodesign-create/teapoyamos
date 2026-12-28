@@ -1,0 +1,12 @@
+---
+import EventDetail from '../../../../components/EventDetail.astro';
+import { type DetailedEvent, getDetailPaths } from '../../../../data/events';
+
+export const getStaticPaths = () => getDetailPaths('event');
+
+interface Props {
+  event: DetailedEvent;
+}
+---
+
+<EventDetail event={Astro.props.event} />

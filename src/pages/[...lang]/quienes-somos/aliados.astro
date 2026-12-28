@@ -1,6 +1,8 @@
 ---
 export { getStaticPaths } from '../../../lib/i18n';
 
+import { Image } from 'astro:assets';
+import icesi from '../../../assets/allies/icesi.png';
 import Icon from '../../../components/Icon.astro';
 import { allyGroups } from '../../../data/allies';
 import Page from '../../../layouts/Page.astro';
@@ -14,7 +16,6 @@ const es = {
   cta: '¿Te gustaría ser aliado?',
   ctaText: '¿Tu organización quiere trabajar con nosotros?',
   write: 'Escríbenos',
-  pending: 'Pendiente: logos de los aliados y permiso para usarlos.',
 };
 
 const en: typeof es = {
@@ -23,7 +24,6 @@ const en: typeof es = {
   cta: 'Would you like to be an ally?',
   ctaText: 'Does your organization want to work with us?',
   write: 'Write to us',
-  pending: 'Pending: allies’ logos and permission to use them.',
 };
 
 const t = { es, en }[lang];
@@ -42,7 +42,10 @@ const t = { es, en }[lang];
           <dl class="mt-6 grid gap-x-12 gap-y-6 md:grid-cols-2">
             {group.allies.map((ally) => (
               <div class="border-t border-line pt-4">
-                <dt class="text-xl font-bold">{ally.name}</dt>
+                <dt class="text-xl font-bold">
+                  {ally.name === 'Universidad Icesi' && <Image src={icesi} alt="" class="mb-3 h-14 w-auto" />}
+                  {ally.name}
+                </dt>
                 <dd class="mt-2 leading-relaxed text-muted">{ally.relation}</dd>
               </div>
             ))}
@@ -58,5 +61,4 @@ const t = { es, en }[lang];
     </div>
     <a href={localize('/contacto', lang)} class="btn btn-primary">{t.write} <Icon name="arrow-right" /></a>
   </section>
-  <p class="mt-8 text-muted">{t.pending}</p>
 </Page>
