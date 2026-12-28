@@ -225,7 +225,7 @@ const resources = (nav[lang].find((n) => n.href === '/recursos')?.children ?? []
   <section aria-labelledby="b-recursos" class="mx-auto max-w-content px-4 py-20 sm:px-6">
     <h2 id="b-recursos" class="text-[clamp(1.8rem,3.4vw,2.5rem)]">{t.resourcesTitle}</h2>
     <p class="mt-2 text-muted">{t.resourcesLead}</p>
-    <ul class="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
+    <ul class="resources mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
       {
         resources.map((r) => (
           <li>
@@ -233,7 +233,7 @@ const resources = (nav[lang].find((n) => n.href === '/recursos')?.children ?? []
               href={localize(r.href, lang)}
               class="action-card flex h-full flex-col gap-4 rounded-theme-lg border border-line bg-bg p-4 text-ink no-underline sm:p-6"
             >
-              <span class="action-icon card-icon grid size-11 place-items-center rounded-full bg-soft text-primary">
+              <span class="action-icon grid size-11 place-items-center rounded-full bg-soft text-primary">
                 <Icon name={resourceIcons[r.href] ?? 'book-open-text'} class="size-6" />
               </span>
               <span class="font-bold sm:text-lg">{r.label}</span>
@@ -359,19 +359,18 @@ const resources = (nav[lang].find((n) => n.href === '/recursos')?.children ?? []
     }
   }
 
+  /* Short cards: a narrower band keeps the highlight on one row at a time. */
+  .resources {
+    --card-range: cover 25% cover 75%;
+  }
+
   @keyframes draw-line {
     from {
       transform: scaleY(0);
     }
   }
 
-  @keyframes settle-icon {
-    from {
-      transform: scale(0.6);
-    }
-  }
-
-  /* Only the line and the icons move: the text is readable from the start and never shifts. */
+  /* Only the line moves: the text is readable from the start and never shifts. */
   @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
     @media (width < 48rem) and (prefers-reduced-motion: no-preference) {
       .step:not(:last-child)::after {
@@ -381,15 +380,6 @@ const resources = (nav[lang].find((n) => n.href === '/recursos')?.children ?? []
         animation-fill-mode: both;
         animation-timeline: var(--line-timeline);
         animation-range: entry 60% cover 65%;
-      }
-
-      .card-icon {
-        --icon-timeline: view();
-        animation-name: settle-icon;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: var(--icon-timeline);
-        animation-range: entry 0% cover 40%;
       }
     }
   }
