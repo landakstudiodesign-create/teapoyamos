@@ -38,7 +38,8 @@ test('labels the message and escapes visitor text in the email', async () => {
   const mail = sendMail.mock.calls[0]?.arguments[0];
   assert.match(String(mail?.text), /MENSAJE\n<img/);
   assert.match(String(mail?.html), />Mensaje<\/h2>/);
-  assert.doesNotMatch(String(mail?.html), /<img/);
+  assert.doesNotMatch(String(mail?.html), /<img src=x/);
+  assert.match(String(mail?.html), /href="mailto:ana@example\.com\?subject=/);
 });
 
 test('rejects invalid input without sending', async () => {

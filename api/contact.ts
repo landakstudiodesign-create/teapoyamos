@@ -38,6 +38,9 @@ const parseJson = (text: string): unknown => {
   }
 };
 
+const LOGO_URL = 'https://www.fundacionteapoyamos.org/apple-touch-icon.png';
+const BRAND_BLUE = '#155de9';
+
 const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
 
 export const buildEmail = ({ name, email, profile, message }: ContactMessage) => {
@@ -46,7 +49,8 @@ export const buildEmail = ({ name, email, profile, message }: ContactMessage) =>
     ['Correo', email],
     ['Escribe como', profile],
   ];
-  const hint = `Para contestar, usa el botón Responder: tu respuesta le llegará a ${email}`;
+  const hint = `Tu respuesta le llegará a ${email}`;
+  const replyLink = `mailto:${encodeURIComponent(email).replace('%40', '@')}?subject=${encodeURIComponent('Respuesta de la Fundación TEApoyamos')}`;
   const rows = fields
     .map(
       ([label, value]) =>
@@ -58,12 +62,14 @@ export const buildEmail = ({ name, email, profile, message }: ContactMessage) =>
     subject: `Mensaje de la página web: ${name} (${profile})`,
     text: `DATOS DE LA PERSONA\n${fields.map(([label, value]) => `${label}: ${value}`).join('\n')}\n\nMENSAJE\n${message}\n\n${hint}`,
     html: `<div style="max-width:600px;font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#222222">
+<p style="margin:0 0 20px;font-size:20px;font-weight:bold"><img src="${LOGO_URL}" width="56" height="56" alt="" style="vertical-align:middle;margin-right:10px">TEApoyamos</p>
 <h1 style="margin:0 0 24px;font-size:22px">Nuevo mensaje desde la página web</h1>
-<h2 style="margin:0 0 8px;font-size:17px">Datos de la persona</h2>
+<h2 style="margin:0 0 8px;font-size:17px;color:${BRAND_BLUE}">Datos de la persona</h2>
 <table role="presentation" cellpadding="0" cellspacing="0" style="font-size:16px">${rows}</table>
-<h2 style="margin:24px 0 8px;font-size:17px">Mensaje</h2>
+<h2 style="margin:24px 0 8px;font-size:17px;color:${BRAND_BLUE}">Mensaje</h2>
 <div style="padding:16px;border:1px solid #d9d9d9;border-radius:8px;background:#f6f6f6;white-space:pre-wrap;overflow-wrap:anywhere">${escapeHtml(message)}</div>
-<p style="margin:24px 0 0;font-size:14px;color:#595959">${escapeHtml(hint)}</p>
+<p style="margin:24px 0 0"><a href="${escapeHtml(replyLink)}" style="display:inline-block;padding:12px 20px;border-radius:8px;background:${BRAND_BLUE};color:#ffffff;font-weight:bold;text-decoration:none">Responder a ${escapeHtml(name)}</a></p>
+<p style="margin:12px 0 0;font-size:14px;color:#595959">${escapeHtml(hint)}</p>
 </div>`,
   };
 };
