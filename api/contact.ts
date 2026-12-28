@@ -1,0 +1,84 @@
+import nodemailer from 'nodemailer';
+
+interface ContactMessage {
+  name: string;
+  email: string;
+  profile: string;
+  message: string;
+}
+
+const MAX_BODY_LENGTH = 20_000;
+const EMAIL_PATTERN = /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/;
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
+const readText = (value: unknown, maxLength: number): string | null => {
+  if (typeof value !== 'string') return null;
+  const text = value.trim();
+  return text.length > 0 && text.length <= maxLength ? text : null;
+};
+
+const toSingleLine = (text: string) => text.replace(/\s+/g, ' ');
+
+const parseMessage = (body: Record<string, unknown>): ContactMessage | null => {
+  const name = readText(body.name, 100);
+  const email = readText(body.email, 200);
+  const profile = readText(body.profile, 60);
+  const message = readText(body.message, 5000);
+  if (!name || !email || !profile || !message || !EMAIL_PATTERN.test(email)) return null;
+  return { name: toSingleLine(name), email, profile: toSingleLine(profile), message };
+};
+
+const parseJson = (text: string): unknown => {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+};
+
+const reply = (status: number) => Response.json({ ok: status === 200 }, { status });
+
+// ponytail: honeypot only; add a Vercel Firewall rate limit if spam shows up.
+export async function POST(request: Request): Promise<Response> {
+  // Requiring JSON forces a CORS preflight, so other sites cannot post here from a visitor's browser.
+  if (!request.headers.get('content-type')?.startsWith('application/json')) return reply(415);
+
+  const text = await request.text();
+  if (text.length > MAX_BODY_LENGTH) return reply(413);
+
+  const body = parseJson(text);
+  if (!isRecord(body)) return reply(400);
+  if (body.website) return reply(200);
+
+  const contact = parseMessage(body);
+  if (!contact) return reply(400);
+
+  const { GMAIL_USER, GMAIL_APP_PASSWORD } = process.env;
+  if (!GMAIL_USER || !GMAIL_APP_PASSWORD) {
+    console.error('Contact form: GMAIL_USER or GMAIL_APP_PASSWORD is missing');
+    return reply(500);
+  }
+
+  try {
+    await nodemailer
+      .createTransport({
+        service: 'gmail',
+        auth: { user: GMAIL_USER, pass: GMAIL_APP_PASSWORD },
+        connectionTimeout: 8000,
+        socketTimeout: 8000,
+      })
+      .sendMail({
+        from: { name: 'Página web TEApoyamos', address: GMAIL_USER },
+        to: GMAIL_USER,
+        replyTo: { name: contact.name, address: contact.email },
+        subject: `Mensaje de la página web: ${contact.name}`,
+        text: `Nombre: ${contact.name}\nCorreo: ${contact.email}\nEscribe como: ${contact.profile}\n\n${contact.message}`,
+      });
+    return reply(200);
+  } catch (error: unknown) {
+    console.error('Contact form: delivery failed', error instanceof Error ? error.message : 'unknown error');
+    return reply(502);
+  }
+}
