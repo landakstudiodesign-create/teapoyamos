@@ -8,7 +8,7 @@ export interface NavLink {
 
 export const site = {
   name: 'Fundación TEApoyamos',
-  email: 'teapoyamos@gmail.com',
+  email: 'teapoyamoscali@gmail.com',
   managementEmail: 'gerenciateapoyamos@gmail.com',
   phone: '+57 321 415 3026',
   whatsapp: 'https://wa.me/573214153026',
