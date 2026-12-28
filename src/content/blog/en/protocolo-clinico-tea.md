@@ -13,8 +13,7 @@ LINK:
 
 ## 6 months old
 
-- Does not try to grab things within reach
-- Looking at the mother during breastfeeding
+- Does not try to grab things within reach looking at the mother during breastfeeding
 - Does not show affection for caregivers
 - Does not react to sounds nearby
 - Has trouble bringing things to the mouth

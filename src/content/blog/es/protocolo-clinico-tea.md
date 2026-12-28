@@ -13,8 +13,7 @@ LINK:
 
 ## 6 meses de edad
 
-- No trata de agarrar cosas que están a su alcance
-- Mirada a la madre durante la lactancia
+- No trata de agarrar cosas que están a su alcance mirada a la madre durante la lactancia
 - No demuestra afecto por quienes le cuidan
 - No reacciona ante los sonidos a su alrededor
 - Tiene dificultad para llevarse cosas a la boca
