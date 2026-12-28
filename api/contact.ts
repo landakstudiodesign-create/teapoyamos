@@ -38,6 +38,36 @@ const parseJson = (text: string): unknown => {
   }
 };
 
+const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
+
+export const buildEmail = ({ name, email, profile, message }: ContactMessage) => {
+  const fields = [
+    ['Nombre', name],
+    ['Correo', email],
+    ['Escribe como', profile],
+  ];
+  const hint = `Para contestar, usa el botón Responder: tu respuesta le llegará a ${email}`;
+  const rows = fields
+    .map(
+      ([label, value]) =>
+        `<tr><td style="padding:6px 16px 6px 0;color:#595959;white-space:nowrap;vertical-align:top">${label}</td><td style="padding:6px 0;font-weight:bold">${escapeHtml(value)}</td></tr>`,
+    )
+    .join('');
+
+  return {
+    subject: `Mensaje de la página web: ${name} (${profile})`,
+    text: `DATOS DE LA PERSONA\n${fields.map(([label, value]) => `${label}: ${value}`).join('\n')}\n\nMENSAJE\n${message}\n\n${hint}`,
+    html: `<div style="max-width:600px;font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#222222">
+<h1 style="margin:0 0 24px;font-size:22px">Nuevo mensaje desde la página web</h1>
+<h2 style="margin:0 0 8px;font-size:17px">Datos de la persona</h2>
+<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:16px">${rows}</table>
+<h2 style="margin:24px 0 8px;font-size:17px">Mensaje</h2>
+<div style="padding:16px;border:1px solid #d9d9d9;border-radius:8px;background:#f6f6f6;white-space:pre-wrap;overflow-wrap:anywhere">${escapeHtml(message)}</div>
+<p style="margin:24px 0 0;font-size:14px;color:#595959">${escapeHtml(hint)}</p>
+</div>`,
+  };
+};
+
 const reply = (status: number) => Response.json({ ok: status === 200 }, { status });
 
 // ponytail: honeypot only; add a Vercel Firewall rate limit if spam shows up.
@@ -73,8 +103,7 @@ export async function POST(request: Request): Promise<Response> {
         from: { name: 'Página web TEApoyamos', address: GMAIL_USER },
         to: GMAIL_USER,
         replyTo: { name: contact.name, address: contact.email },
-        subject: `Mensaje de la página web: ${contact.name}`,
-        text: `Nombre: ${contact.name}\nCorreo: ${contact.email}\nEscribe como: ${contact.profile}\n\n${contact.message}`,
+        ...buildEmail(contact),
       });
     return reply(200);
   } catch (error: unknown) {

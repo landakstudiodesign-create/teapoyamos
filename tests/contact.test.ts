@@ -33,6 +33,14 @@ test('delivers a valid message to the inbox with the visitor as reply-to', async
   assert.doesNotMatch(String(mail?.subject), /[\r\n]/);
 });
 
+test('labels the message and escapes visitor text in the email', async () => {
+  await post({ ...valid, message: '<img src=x onerror="a()"> & más' });
+  const mail = sendMail.mock.calls[0]?.arguments[0];
+  assert.match(String(mail?.text), /MENSAJE\n<img/);
+  assert.match(String(mail?.html), />Mensaje<\/h2>/);
+  assert.doesNotMatch(String(mail?.html), /<img/);
+});
+
 test('rejects invalid input without sending', async () => {
   const cases: [unknown, string | undefined, number][] = [
     [{ ...valid, email: 'a@b.co, c@d.co' }, undefined, 400],
