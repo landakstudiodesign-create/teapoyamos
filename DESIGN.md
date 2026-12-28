@@ -110,7 +110,8 @@ One family, Figtree. The logo wordmark alone uses Comfortaa, as in the official 
 
 Little and short: motion only answers an action or softens a change. Content never waits for an animation, so nothing
 fades in on scroll and there is no progress bar. Cards and links answer hover with color only, they do not move; buttons
-shrink 2% while pressed. Page changes cross-fade (220 ms), accordions open in 260 ms. Everything stops with
+and cards shrink 2% while pressed. The phone menu slides 12px out of the header (260 ms in, 160 ms out). On phones, two
+things on the home page follow the scroll: the line that joins the first steps and the resource icons; text never moves. Page changes cross-fade (220 ms), accordions open in 260 ms. Everything stops with
 `prefers-reduced-motion` or calm mode. No autoplay, loops, parallax or scroll-jacking.
 
 ## Low-stimulation mode

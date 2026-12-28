@@ -110,9 +110,41 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
   .mobile-menu[open] :global(.menu-close) {
     display: inline-flex;
   }
+
+  /* The menu slides out from under the header and leaves faster than it arrives. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-calm="on"])) .mobile-menu::details-content {
+      opacity: 0;
+      transition:
+        opacity 160ms var(--ease-out),
+        content-visibility 160ms allow-discrete;
+    }
+
+    :global(html:not([data-calm="on"])) .mobile-menu[open]::details-content {
+      opacity: 1;
+      transition-duration: 260ms;
+    }
+
+    :global(html:not([data-calm="on"])) .mobile-menu > nav {
+      transition: translate 260ms var(--ease-out);
+    }
+
+    :global(html:not([data-calm="on"])) .mobile-menu:not([open]) > nav {
+      translate: 0 -12px;
+    }
+
+    @starting-style {
+      :global(html:not([data-calm="on"])) .mobile-menu[open] > nav {
+        translate: 0 -12px;
+      }
+    }
+  }
 </style>
 
 <script>
+  // iOS Safari only applies :active on touch when the page listens for touches.
+  document.addEventListener('touchstart', () => {}, { passive: true });
+
   const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || !menu?.open) return;
