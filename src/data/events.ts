@@ -59,7 +59,7 @@ const allEvents: Record<Lang, FoundationEvent[]> = {
       place: 'Universidad Icesi, Cali',
       title: 'Mesas de trabajo sobre la Ley 2628 de 2026',
       summary:
-        'Familias, entidades públicas, organizaciones y academia se sentaron a la misma mesa para pensar cómo aplicar en Cali y el Valle la primera ley nacional de atención integral al autismo.',
+        'Familias, entidades públicas, organizaciones y universidades se reunieron para pensar cómo aplicar en Cali y el Valle la primera ley nacional de atención integral al autismo.',
       photo: {
         src: lawGroup,
         alt: 'Grupo de participantes de las mesas de trabajo, de pie y sentados frente a una pantalla.',
@@ -69,7 +69,7 @@ const allEvents: Record<Lang, FoundationEvent[]> = {
         sections: [
           {
             title: 'Por qué nos reunimos',
-            text: 'La Ley 2628 fue sancionada el 26 de agosto de 2026. Ordena a departamentos, distritos y municipios desarrollar su propia política pública y tener en cuenta los aportes de las organizaciones sociales. TEApoyamos, la Fundación AsesorArte y el Grupo de Acciones Públicas (GAPI) de la Universidad Icesi convocaron este primer espacio para empezar a construirla desde el territorio.',
+            text: 'La Ley 2628 fue sancionada el 26 de agosto de 2026. Ordena a departamentos, distritos y municipios desarrollar su propia política pública y tener en cuenta los aportes de las organizaciones sociales. TEApoyamos, la Fundación AsesorArte y el Grupo de Acciones Públicas (GAPI) de la Universidad Icesi convocaron este primer encuentro para empezar a construirla en la región.',
           },
           {
             title: 'Qué trabajó cada mesa',
@@ -90,7 +90,10 @@ const allEvents: Record<Lang, FoundationEvent[]> = {
             items: [
               { title: '19 de 21', text: 'hogares donde es la madre quien responde por el cuidado.' },
               { title: '10 de 21', text: 'familias que esperan más de tres meses por una terapia o una cita.' },
-              { title: '16 de 21', text: 'personas que ya son adolescentes o jóvenes: urge preparar la vida adulta.' },
+              {
+                title: '16 de 21',
+                text: 'personas que ya son adolescentes o jóvenes. Es urgente preparar su vida adulta.',
+              },
             ],
             note: 'Es un estudio exploratorio, con datos anónimos de una muestra pequeña. No representa a todas las familias de la ciudad.',
           },
@@ -176,7 +179,7 @@ const allEvents: Record<Lang, FoundationEvent[]> = {
       place: 'Cali',
       title: 'Encuentro Saberes del cuidado',
       summary:
-        'Quienes cuidan a personas autistas compartieron las estrategias que han creado en casa, en el colegio y en la calle. Es un conocimiento que pocas veces se reconoce como tal.',
+        'Quienes cuidan a personas autistas compartieron las estrategias que han creado en casa, en el colegio y en la calle. Es un conocimiento valioso que pocas veces se reconoce.',
       photo: {
         src: careCircle,
         alt: 'Cuidadoras y cuidadores sentados en círculo sobre una colchoneta de colores, con dibujos y hojas.',
@@ -255,7 +258,7 @@ const allEvents: Record<Lang, FoundationEvent[]> = {
       place: 'Universidad Icesi, Cali',
       title: 'Working groups on Law 2628 of 2026',
       summary:
-        'Families, public bodies, organizations and universities sat at the same table to discuss how Cali and Valle del Cauca can apply Colombia’s first national law on comprehensive autism care.',
+        'Families, public bodies, organizations and universities met to discuss how Cali and Valle del Cauca can apply Colombia’s first national law on comprehensive autism care.',
       photo: { src: lawGroup, alt: 'Participants in the working groups, standing and sitting in front of a screen.' },
       detail: {
         slug: 'mesas-ley-2628',
@@ -369,7 +372,7 @@ const allEvents: Record<Lang, FoundationEvent[]> = {
       place: 'Cali',
       title: 'Knowledge from caregiving',
       summary:
-        'People who care for autistic relatives shared the strategies they have created at home, at school and in public places. This knowledge is rarely recognized as such.',
+        'People who care for autistic relatives shared the strategies they have created at home, at school and in public places. This valuable knowledge is rarely recognized.',
       photo: {
         src: careCircle,
         alt: 'Caregivers sit in a circle on a colorful mat, with drawings and sheets of paper.',

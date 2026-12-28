@@ -21,7 +21,7 @@ const es = {
   support: [
     {
       title: 'Red de apoyo',
-      text: 'Encuentros entre familias, formación y acompañamiento. Nacimos así en 2017 y seguimos siéndolo.',
+      text: 'Encuentros entre familias, formación y acompañamiento. Así empezamos en 2017.',
       icon: 'users-three',
     },
     {
@@ -31,19 +31,19 @@ const es = {
     },
     {
       title: 'Acompañamiento en el PIAR',
-      text: 'El Plan Individual de Ajustes Razonables es obligatorio. Te ayudamos a que no sea solo un papel firmado.',
+      text: 'El Plan Individual de Ajustes Razonables es obligatorio. Te ayudamos a construirlo y a que se cumpla.',
       icon: 'student',
     },
     {
       title: 'Mediación con el colegio',
-      text: 'Cupos negados, ajustes que no se aplican, decisiones que se toman sin escuchar a la persona: buscamos acuerdos.',
+      text: 'Si el colegio niega el cupo, no aplica los ajustes o decide sin escuchar a la persona, te ayudamos a buscar un acuerdo.',
       icon: 'chat-circle-dots',
     },
   ] as { title: string; text: string; icon: IconName }[],
   legalIntro:
     'Entre la norma y el aula sigue habiendo una distancia que las familias conocen bien. Conocer la ley es el primer paso para acortarla.',
   lawsGuide: 'Guía de leyes y decretos',
-  stepsTitle: 'Así te acompañamos, paso a paso',
+  stepsTitle: 'Cómo te acompañamos',
   rightsTitle: 'Tus derechos',
   helpTitle: '¿Necesitas ayuda ahora?',
   helpText: 'Escríbenos. Te orientamos y, si lo necesitas, te conectamos con la red.',
@@ -57,7 +57,7 @@ const en: typeof es = {
   support: [
     {
       title: 'Support network',
-      text: 'Meetings between families, training and support. That is how we began in 2017, and it is still who we are.',
+      text: 'Meetings between families, training and support. That is how we began in 2017.',
       icon: 'users-three',
     },
     {
@@ -67,19 +67,19 @@ const en: typeof es = {
     },
     {
       title: 'Support with the PIAR',
-      text: 'The PIAR (individual reasonable-adjustments plan) is required by law. We help make sure it is more than a signed piece of paper.',
+      text: 'The PIAR (individual reasonable-adjustments plan) is required by law. We help you build it and make sure it is followed.',
       icon: 'student',
     },
     {
       title: 'Mediation with the school',
-      text: 'Refused enrollment, adjustments that are not applied, decisions made without listening to the person: we look for agreements.',
+      text: 'If the school refuses enrollment, does not apply the adjustments or decides without listening to the person, we help you find an agreement.',
       icon: 'chat-circle-dots',
     },
   ],
   legalIntro:
     'Families know there is still a gap between the law and the classroom. Knowing the law is the first step to closing it.',
   lawsGuide: 'Guide to laws and decrees',
-  stepsTitle: 'How we support you, step by step',
+  stepsTitle: 'How we support you',
   rightsTitle: 'Your rights',
   helpTitle: 'Need help now?',
   helpText: 'Write to us. We will guide you and, if you need it, connect you with the network.',
@@ -95,12 +95,12 @@ const legalItems = legalFramework.map((l) => ({ title: l.name, text: l.text }));
   <div class="grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:items-start">
     <div>
       <h2 class="text-[clamp(1.6rem,3vw,2.2rem)]">{t.stepsTitle}</h2>
-      <ol class="mt-8 grid gap-4">
+      <ul class="mt-8 grid gap-4">
         {
-          t.support.map((s, i) => (
+          t.support.map((s) => (
             <li class="grid grid-cols-[auto_1fr] gap-5 rounded-theme-lg border border-line p-6">
-              <span class="num grid size-10 place-items-center rounded-full bg-primary font-bold text-on-primary">
-                {i + 1}
+              <span class="grid size-11 place-items-center rounded-full bg-soft text-primary">
+                <Icon name={s.icon} class="size-6" />
               </span>
               <span>
                 <strong class="block text-xl">{s.title}</strong>
@@ -109,7 +109,7 @@ const legalItems = legalFramework.map((l) => ({ title: l.name, text: l.text }));
             </li>
           ))
         }
-      </ol>
+      </ul>
 
       <section aria-labelledby="fa-b-derechos" class="mt-16">
         <h2 id="fa-b-derechos" class="text-[clamp(1.6rem,3vw,2.2rem)]">{t.rightsTitle}</h2>
