@@ -125,5 +125,9 @@ const socials = [
     .social-rail-title {
       display: none;
     }
+
+    :global(body:has(main form:focus-within)) :is(.social-rail, .support-float) {
+      visibility: hidden;
+    }
   }
 </style>

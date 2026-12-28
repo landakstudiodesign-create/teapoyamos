@@ -56,7 +56,7 @@ const fieldClass =
 ---
 
 <Page title={t.title} lead={t.lead}>
-  <div class="grid gap-14 lg:grid-cols-[1.2fr_1fr]">
+  <div class="grid grid-cols-1 gap-14 lg:grid-cols-[1.2fr_1fr]">
     <form
       method="post"
       action="/api/contact"
@@ -120,17 +120,18 @@ const fieldClass =
         </li>
         <li>
           <a href={`mailto:${site.email}`} class="inline-flex items-center gap-3 text-ink">
-            <Icon name="envelope-simple" class="size-6" /> {site.email}
+            <Icon name="envelope-simple" class="size-6 shrink-0" /> <span class="min-w-0 wrap-anywhere">{site.email}</span>
           </a>
         </li>
         <li>
           <a href={`mailto:${site.managementEmail}`} class="inline-flex items-center gap-3 text-ink">
-            <Icon name="envelope-simple" class="size-6" /> {site.managementEmail} <span class="text-muted">({t.management})</span>
+            <Icon name="envelope-simple" class="size-6 shrink-0" />
+            <span class="min-w-0 wrap-anywhere">{site.managementEmail} <span class="text-muted">({t.management})</span></span>
           </a>
         </li>
         <li class="inline-flex items-center gap-3"><Icon name="map-pin" class="size-6" /> {site.location}</li>
       </ul>
-      <div class="flex gap-3">
+      <div class="flex flex-wrap gap-3">
         <a href={site.instagram} class="btn btn-ghost text-primary"><Icon name="instagram-logo" /> Instagram</a>
         <a href={site.facebook} class="btn btn-ghost text-primary"><Icon name="facebook-logo" /> Facebook</a>
       </div>

@@ -223,7 +223,7 @@ const host = (url: string): string => new URL(url).hostname.replace(/^www\./, ''
     <p class="mt-4 max-w-2xl text-sm text-muted">{t.externalNote}</p>
   </nav>
 
-  <div class="mt-14 grid gap-16">
+  <div class="mt-14 grid grid-cols-1 gap-16">
     {
       t.materials.map((m) => (
         <ResourceSheet id={m.id} title={m.title} cover={m.cover} detail={m.detail}>
@@ -232,7 +232,7 @@ const host = (url: string): string => new URL(url).hostname.replace(/^www\./, ''
           ))}
           <a slot="actions" href={m.download} rel="noopener" class="btn btn-primary">
               <Icon name="download-simple" />
-              {t.download}<span class="sr-only">: {m.title},</span> {t.on} {host(m.download)}
+              <span class="min-w-0 wrap-anywhere">{t.download}<span class="sr-only">: {m.title},</span> {t.on} {host(m.download)}</span>
             <Icon name="arrow-up-right" />
           </a>
         </ResourceSheet>

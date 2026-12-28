@@ -239,6 +239,7 @@ a {
   & a {
     color: var(--t-primary);
     text-decoration: underline;
+    overflow-wrap: anywhere;
   }
   & strong {
     font-weight: 700;
