@@ -16,8 +16,8 @@ const lang = getLang(Astro.url);
   {
     items.map((item) => (
       <li>
-        <a href={localize(item.href, lang)} class="action-card flex h-full flex-col rounded-theme-lg border border-line bg-bg p-6 text-ink no-underline">
-          <span class="grid size-12 place-items-center rounded-full bg-soft text-primary">
+        <a href={localize(item.href, lang)} class="action-card path-card flex h-full flex-col rounded-theme-lg border border-line bg-bg p-6 text-ink no-underline">
+          <span class="action-icon path-icon grid size-12 place-items-center rounded-full bg-soft text-primary">
             <Icon name={item.icon} class="size-6" />
           </span>
           <span class="mt-5 text-xl font-bold">{item.title}</span>
@@ -30,3 +30,56 @@ const lang = getLang(Astro.url);
     ))
   }
 </ul>
+
+<style>
+  @keyframes highlight-card {
+    0%,
+    34%,
+    66%,
+    100% {
+      border-color: var(--t-line);
+      box-shadow: 0 0 0 1px transparent, 0 14px 30px -12px transparent;
+    }
+    42%,
+    58% {
+      border-color: var(--t-primary);
+      box-shadow: var(--card-highlight);
+    }
+  }
+
+  @keyframes highlight-icon {
+    0%,
+    34%,
+    66%,
+    100% {
+      background: var(--t-soft);
+      color: var(--t-primary);
+    }
+    42%,
+    58% {
+      background: var(--t-primary);
+      color: var(--t-on-primary);
+    }
+  }
+
+  /* Phones have no hover: the card at the middle of the screen takes the highlight instead. */
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+    @media (width < 40rem) and (prefers-reduced-motion: no-preference) {
+      .path-card {
+        --card-timeline: --path-card;
+        view-timeline-name: --path-card;
+        animation-name: highlight-card;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: var(--card-timeline);
+      }
+
+      .path-icon {
+        animation-name: highlight-icon;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: var(--card-timeline);
+      }
+    }
+  }
+</style>

@@ -233,7 +233,7 @@ const resources = (nav[lang].find((n) => n.href === '/recursos')?.children ?? []
               href={localize(r.href, lang)}
               class="action-card flex h-full flex-col gap-4 rounded-theme-lg border border-line bg-bg p-4 text-ink no-underline sm:p-6"
             >
-              <span class="card-icon grid size-11 place-items-center rounded-full bg-soft text-primary">
+              <span class="action-icon card-icon grid size-11 place-items-center rounded-full bg-soft text-primary">
                 <Icon name={resourceIcons[r.href] ?? 'book-open-text'} class="size-6" />
               </span>
               <span class="font-bold sm:text-lg">{r.label}</span>
