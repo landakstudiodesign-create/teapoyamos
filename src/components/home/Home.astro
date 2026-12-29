@@ -204,15 +204,17 @@ const resources = (nav[lang].find((n) => n.href === '/recursos')?.children ?? []
       <ol class="steps mt-10 grid gap-6 md:grid-cols-3">
         {
           t.steps.map((s, i) => (
-            <li class="relative rounded-theme-lg bg-bg p-7">
+            <li class="step relative rounded-theme-lg bg-bg p-5 max-md:grid max-md:grid-cols-[auto_1fr] max-md:gap-x-4 md:p-7">
               <span class="num grid size-10 place-items-center rounded-full bg-primary font-bold text-on-primary">
                 {i + 1}
               </span>
-              <h3 class="mt-5 text-xl">{s.title}</h3>
-              <p class="mt-2 leading-relaxed text-muted">{s.text}</p>
-              <a href={localize(s.href, lang)} class="mt-4 inline-flex items-center gap-2 font-semibold text-primary">
-                {s.cta} <Icon name="arrow-right" />
-              </a>
+              <div>
+                <h3 class="mt-1.5 text-xl md:mt-5">{s.title}</h3>
+                <p class="mt-2 leading-relaxed text-muted">{s.text}</p>
+                <a href={localize(s.href, lang)} class="mt-4 inline-flex items-center gap-2 font-semibold text-primary">
+                  {s.cta} <Icon name="arrow-right" />
+                </a>
+              </div>
             </li>
           ))
         }
@@ -223,7 +225,7 @@ const resources = (nav[lang].find((n) => n.href === '/recursos')?.children ?? []
   <section aria-labelledby="b-recursos" class="mx-auto max-w-content px-4 py-20 sm:px-6">
     <h2 id="b-recursos" class="text-[clamp(1.8rem,3.4vw,2.5rem)]">{t.resourcesTitle}</h2>
     <p class="mt-2 text-muted">{t.resourcesLead}</p>
-    <ul class="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
+    <ul class="resources mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
       {
         resources.map((r) => (
           <li>
@@ -231,7 +233,7 @@ const resources = (nav[lang].find((n) => n.href === '/recursos')?.children ?? []
               href={localize(r.href, lang)}
               class="action-card flex h-full flex-col gap-4 rounded-theme-lg border border-line bg-bg p-4 text-ink no-underline sm:p-6"
             >
-              <span class="grid size-11 place-items-center rounded-full bg-soft text-primary">
+              <span class="action-icon grid size-11 place-items-center rounded-full bg-soft text-primary">
                 <Icon name={resourceIcons[r.href] ?? 'book-open-text'} class="size-6" />
               </span>
               <span class="font-bold sm:text-lg">{r.label}</span>
@@ -340,4 +342,45 @@ const resources = (nav[lang].find((n) => n.href === '/recursos')?.children ?? []
   </section>
 </div>
 
+<style>
+  /* Phones stack the steps, so a line joins each number to the next one. */
+  @media (width < 48rem) {
+    .step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 4.25rem;
+      bottom: -2.25rem;
+      left: calc(2.5rem - 1px);
+      z-index: 1;
+      width: 2px;
+      border-radius: 2px;
+      background: var(--t-primary);
+      transform-origin: top;
+    }
+  }
 
+  /* Short cards: a narrower band keeps the highlight on one row at a time. */
+  .resources {
+    --card-range: cover 25% cover 75%;
+  }
+
+  @keyframes draw-line {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  /* Only the line moves: the text is readable from the start and never shifts. */
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+    @media (width < 48rem) and (prefers-reduced-motion: no-preference) {
+      .step:not(:last-child)::after {
+        --line-timeline: view();
+        animation-name: draw-line;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: var(--line-timeline);
+        animation-range: entry 60% cover 65%;
+      }
+    }
+  }
+</style>

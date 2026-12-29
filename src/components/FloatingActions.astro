@@ -112,13 +112,12 @@ const socials = [
     color: var(--t-ink);
   }
 
-  /* Small screens: a horizontal strip above the Apóyanos button so it never covers text. */
+  /* Small screens: a slimmer rail without the title, low enough to leave the reading area free. */
   @media (max-width: 639px) {
     .social-rail {
       top: auto;
       bottom: 5rem;
-      flex-direction: row;
-      padding: 4px 6px;
+      padding: 6px 2px;
       transform: none;
     }
 

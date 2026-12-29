@@ -49,8 +49,7 @@ export const buildEmail = ({ name, email, profile, message }: ContactMessage) =>
     ['Correo', email],
     ['Escribe como', profile],
   ];
-  const hint = `Tu respuesta le llegará a ${email}`;
-  const replyLink = `mailto:${encodeURIComponent(email).replace('%40', '@')}?subject=${encodeURIComponent('Respuesta de la Fundación TEApoyamos')}`;
+  const hint = `Para contestar, usa el botón Responder de Gmail: tu respuesta le llegará a ${email}`;
   const rows = fields
     .map(
       ([label, value]) =>
@@ -67,9 +66,8 @@ export const buildEmail = ({ name, email, profile, message }: ContactMessage) =>
 <h2 style="margin:0 0 8px;font-size:17px;color:${BRAND_BLUE}">Datos de la persona</h2>
 <table role="presentation" cellpadding="0" cellspacing="0" style="font-size:16px">${rows}</table>
 <h2 style="margin:24px 0 8px;font-size:17px;color:${BRAND_BLUE}">Mensaje</h2>
-<div style="padding:16px;border:1px solid #d9d9d9;border-radius:8px;background:#f6f6f6;white-space:pre-wrap;overflow-wrap:anywhere">${escapeHtml(message)}</div>
-<p style="margin:24px 0 0"><a href="${escapeHtml(replyLink)}" style="display:inline-block;padding:12px 20px;border-radius:8px;background:${BRAND_BLUE};color:#ffffff;font-weight:bold;text-decoration:none">Responder a ${escapeHtml(name)}</a></p>
-<p style="margin:12px 0 0;font-size:14px;color:#595959">${escapeHtml(hint)}</p>
+<div style="white-space:pre-wrap;overflow-wrap:anywhere">${escapeHtml(message)}</div>
+<p style="margin:32px 0 0;font-size:14px;color:#595959">${escapeHtml(hint)}</p>
 </div>`,
   };
 };
